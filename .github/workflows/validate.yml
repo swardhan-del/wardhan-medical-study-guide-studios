@@ -34,8 +34,9 @@ jobs:
           tests/e2e/connective-bone.spec.ts tests/e2e/epithelial-junction.spec.ts
           tests/e2e/ovarian-practical.spec.ts tests/e2e/female-practical.spec.ts
           tests/e2e/liver-depth.spec.ts tests/e2e/placenta-depth.spec.ts
+          tests/e2e/blood-marrow.spec.ts
           --project=desktop --project=mobile
-          --grep 'Specimen regions keep|Image failure and JavaScript absence|independent specimen controls|specimen regions and local answer|physiology Full Course|Deep tissue save/remove|accessibility, saved resource persistence|Liver accessibility'
+          --grep 'Specimen regions keep|Image failure and JavaScript absence|independent specimen controls|specimen regions and local answer|physiology Full Course|Deep tissue save/remove|accessibility, saved resource persistence|Liver accessibility|Blood lesson save/remove'
           --output="${{ runner.temp }}/checkpoint-regressions"
       - name: Package the checked build for browser shards
         run: tar --exclude=.next/cache -czf "$RUNNER_TEMP/study-library-build.tar.gz" .next
