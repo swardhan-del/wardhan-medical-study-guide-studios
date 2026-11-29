@@ -3,6 +3,20 @@
   margin-inline: auto;
   padding: 1rem;
 }
+.workspace .workspace { padding: 0; }
+:global(.study-page).sessionPage :global(.study-hero) { margin-block: .25rem .5rem; }
+:global(.study-page).sessionPage :global(.study-hero) h1 { font-size: clamp(1.4rem, 3vw, 2rem); margin-block: .4rem; }
+.sessionPage :global(.study-hero) > :global(.eyebrow),
+.sessionPage :global(.study-hero) > :global(.interior-lede) { display: none; }
+.sessionPage summary { min-height: 44px; padding-block: .4rem; }
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; margin-block: .4rem; }
+.tabs button { width: 100%; min-width: 0; min-height: 48px; padding: .45rem; font: 600 .85rem/1.3 var(--sans); letter-spacing: 0; text-transform: none; background: var(--paper); color: var(--ink); border: 1px solid var(--teal); }
+.tabs button[aria-pressed="true"] { background: var(--teal); color: white; }
+:global(.study-page) .deckTitle { font-size: 1.15rem; margin-block: .5rem; }
+.sessionPage :global(.study-reel) { padding: .7rem; }
+.sessionPage :global(.reel-frame) { margin-block: .4rem; padding: 1rem; }
+.sessionPage :global(.reel-frame) h3 { font-size: 1.15rem; margin-block: .4rem; }
+.sessionPage :global(.reel-counter) { margin-block: .25rem; }
 .controls {
   display: flex;
   flex-wrap: wrap;

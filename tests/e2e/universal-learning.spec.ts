@@ -16,7 +16,10 @@ async function openDeckControls(page: Page) {
 test("flashcards genuinely reveal, schedule, restore, filter and navigate", async ({
   page,
 }) => {
+  await page.goto("/flashcards");
+  await expect(page.locator("#recap").getByRole("button", { name: "Reveal answer", exact: true })).toBeInViewport({ ratio: 1 });
   await page.goto(route);
+  await expect(page.locator("#recap").getByRole("button", { name: "Reveal answer", exact: true })).toBeInViewport({ ratio: 1 });
   const reel = page.locator("#recap"),
     answer = reel.locator('[id$="-answer"]');
   await expect(answer).toBeHidden();

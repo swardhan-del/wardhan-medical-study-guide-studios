@@ -37,7 +37,7 @@ export function UniversalLearningWorkspace({
   }
   return (
     <div className={styles.workspace}>
-      <nav className="action-row" aria-label="Learning tools">
+      <nav className={styles.tabs} aria-label="Learning tools">
         <button
           className="button button-secondary"
           aria-pressed={mode === "flashcards"}
@@ -94,8 +94,8 @@ export function UniversalLearningWorkspace({
         </p>
       ) : mode === "flashcards" && chosenModule ? (
         <>
-          <h2>{chosenModule.title}</h2>
-          <p>{chosenModule.objective}</p>
+          <h2 className={styles.deckTitle}>{chosenModule.title}</h2>
+          <p className="visually-hidden">{chosenModule.objective}</p>
           <StudyReel
             key={chosenModule.subject + chosenModule.id}
             title="Illustrated flashcards"

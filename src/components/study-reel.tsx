@@ -161,26 +161,21 @@ export function StudyReel({
       className="study-reel study-panel"
       id="recap"
       aria-labelledby={id}
+      data-persistent-recall={deckId ? "true" : undefined}
     >
-      <p className="eyebrow">Active recall · answer before revealing</p>
+      {!deckId && (
+        <p className="eyebrow">Active recall · answer before revealing</p>
+      )}
       <h2 id={id} className={deckId ? "visually-hidden" : undefined}>
         {title}
       </h2>
-      <p>
-        {deckId
-          ? "Recall the answer, then reveal and schedule your next review."
-          : "Use the published explanations as model answers. Practise explaining each idea before comparing your response."}
-      </p>
-      {deckId && (
-        <p role="status">
-          {!ready
-            ? "Loading your flashcard reviews…"
-            : persistent
-              ? "Reviews save in this browser."
-              : "Storage is unavailable: reviews last only for this open session."}{" "}
-          Ratings are self-assessment, separate from quiz scores.
+      {!deckId && (
+        <p>
+          Use the published explanations as model answers. Practise explaining
+          each idea before comparing your response.
         </p>
       )}
+
       {deckId && (
         <details data-deck-controls>
           <summary>Deck controls</summary>
@@ -324,30 +319,32 @@ export function StudyReel({
           </div>
         </details>
       )}
-      <div className="action-row">
-        {!practice && (
-          <button
-            className="button button-primary"
-            onClick={() => startRound(slides.map((_, i) => i))}
-          >
-            Practise these cards
-          </button>
-        )}
-        {practice && (
-          <button
-            className="button button-secondary"
-            onClick={() => {
-              focusRequested.current = true;
-              setPractice(false);
-              setFinished(false);
-              setIndex(0);
-              setRevealed(false);
-            }}
-          >
-            Browse the cards
-          </button>
-        )}
-      </div>
+      {!deckId && (
+        <div className="action-row">
+          {!practice && (
+            <button
+              className="button button-primary"
+              onClick={() => startRound(slides.map((_, i) => i))}
+            >
+              Practise these cards
+            </button>
+          )}
+          {practice && (
+            <button
+              className="button button-secondary"
+              onClick={() => {
+                focusRequested.current = true;
+                setPractice(false);
+                setFinished(false);
+                setIndex(0);
+                setRevealed(false);
+              }}
+            >
+              Browse the cards
+            </button>
+          )}
+        </div>
+      )}
       {finished ? (
         <div className="reel-frame">
           <h3 ref={heading} tabIndex={-1}>
@@ -589,6 +586,16 @@ export function StudyReel({
             )}
           </div>
         </>
+      )}
+      {deckId && (
+        <p role="status">
+          {!ready
+            ? "Loading your flashcard reviews…"
+            : persistent
+              ? "Reviews save in this browser."
+              : "Storage is unavailable: reviews last only for this open session."}{" "}
+          Ratings are self-assessment, separate from quiz scores.
+        </p>
       )}
       <p className="muted-note">
         The cards advance only when you choose. Return after a break for another

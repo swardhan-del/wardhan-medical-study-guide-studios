@@ -33,7 +33,7 @@ export default async function StudySessionPage({ searchParams }: Props) {
       : "flashcards";
   return (
     <div
-      className={`site-container study-page ${styles.workspace} ${compactStyles.page}`}
+      className={`site-container study-page ${styles.workspace} ${compactStyles.page} ${styles.sessionPage}`}
     >
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link href="/study">My Study</Link>

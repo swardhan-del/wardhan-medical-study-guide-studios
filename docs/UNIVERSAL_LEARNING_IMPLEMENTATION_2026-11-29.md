@@ -42,6 +42,7 @@ The published portable question bank contains very few multiple-select, boolean,
 Local candidate checked on 30 November 2026 (Europe/Budapest):
 
 - `npm test`: 195 passed; lint, typecheck, content/rights/privacy and production-build checks passed. Production dependency audit reports zero vulnerabilities.
+- At 390 × 844, the default and representative Biochemistry first question and complete reveal control are visible without scrolling. A browser regression asserts this on both routes.
 - Scoped Chromium: 20 passed across desktop and 390-pixel mobile emulation. Scoped WebKit 26.6: 20 passed across desktop/mobile emulation. Real Safari/iPhone/iPad/Android/Edge/Firefox device testing and assistive-technology user studies were not performed.
 - Public build audit: 717 routes and HTTP destinations, zero broken internal links/anchors, metadata/image-accessibility or HTTP failures. The separate scoped browser checks exercise mobile overflow, keyboard and axe checks. No Lighthouse/Core Web Vitals field-performance claim is made.
 - Complete-subject PDF downloads: all ten passed, with exactly 834 pages for 834 subject-view cards in total. Subject page counts: Anatomy 289, Histology I 37, Histology II 43, Cell Biology 55, Biochemistry 59, Physiology 102, Genetics 48, Immunology 37, Biophysics 117, Biostatistics 47. Histology exports exceed Vercel's buffered-response limit, so hosted streaming must be checked before release.
@@ -76,6 +77,8 @@ Hosted CI, exact preview, PR/merge identity and production-alias verification ar
 | 20. QA | Automated unit/browser/PDF/accessibility/source checks; exact counts below. WebKit testing is emulation, not real iPhone/iPad/Safari hardware testing or qualified academic review. |
 | 21. Deliverables | Working common modules, source schemas, tests, documentation and this recovery checkpoint. Owner's complete platform specification remains partially implemented. |
 | 22. Long-term ecosystem | Foundation delivered; full curriculum, independent educational evidence and student-acquisition validation remain ongoing work. |
+
+Card identities retain the existing module plus source-order position. Treat published positions as append-only: do not insert/reorder cards under an existing ID; a future incompatible content revision needs an explicit identity migration. Question identities remain canonical.
 
 Canonical counts at the source-adapter checkpoint: 359 subject/topic views over 358 canonical modules; **832 unique recall-card IDs**, 834 subject-view cards (two cards intentionally reuse one canonical source across subjects), and **551 existing portable question IDs**. These are reused published questions and recall prompts, not 551 newly authored examination questions. The existing 1,967-question registry remains intact; context-dependent practical questions are not stripped from their original controls. All 110 existing subject/body-system combinations have a registered visual in the shared adapter; this does not make every additional topic illustrated or complete a university syllabus.
 
