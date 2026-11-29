@@ -345,6 +345,10 @@ export function UniversalExamination({
               </p>
               <UniversalIllustration
                 illustration={active.module.illustration}
+                labelled={
+                  active.module.illustration?.kind !== "anatomy" ||
+                  (!!submitted && !session.delayed)
+                }
               />
               {submitted ? (
                 <div className="study-panel">
