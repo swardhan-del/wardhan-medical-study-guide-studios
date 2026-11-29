@@ -16,7 +16,7 @@ test("all subject and body-system routes contain their existing visual teaching"
     await expect(page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "My Study", exact: true })).toHaveClass(/is-active/);
     await expect(page.locator("[data-adaptive-activity]").first()).toBeVisible();
     const visual = page.locator('section[aria-labelledby="adaptive-visual-heading"]');
-    await expect(visual.getByRole("heading", { name: "Learn with a visual and checkpoint" })).toBeVisible();
+    await expect(visual.locator("#adaptive-visual-heading")).toBeVisible();
     expect(await visual.locator("figure").count(), scope.id).toBeGreaterThan(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), scope.id).toBe(true);
     if (["physiology", "system-cardiovascular"].includes(scope.id)) {
@@ -129,7 +129,7 @@ test("every subject starts teaching before its route menus, with all 11 system c
   await page.screenshot({ path: test.info().outputPath("learning-first-home.png") });
 });
 
-test("subject/system choices retain both dimensions and disclose missing dedicated coverage", async ({ page }) => {
+test("subject/system choices retain both dimensions and now open full applied teaching instead of a foundation gap", async ({ page }) => {
   await page.goto("/subjects/physiology");
   await page.getByRole("navigation", { name: "Body systems in this subject", exact: true }).getByRole("link", { name: /^Urinary/ }).click();
   await expect(page).toHaveURL(/scope=physiology&system=urinary/);
@@ -139,11 +139,11 @@ test("subject/system choices retain both dimensions and disclose missing dedicat
   await page.getByRole("combobox", { name: "Subject", exact: true }).selectOption("biochemistry");
   await page.getByRole("button", { name: "Choose study route", exact: true }).click();
   await expect(page).toHaveURL(/scope=biochemistry&system=urinary/);
-  await expect(page.locator("[data-system-coverage]")).toHaveAttribute("data-system-coverage", "foundation");
-  await expect(page.locator("[data-system-coverage]")).toContainText("is not yet published");
-  await expect(page.getByRole("region", { name: "First-session checkpoint", exact: true })).toBeVisible();
+  await expect(page.locator("[data-system-coverage]")).toHaveAttribute("data-system-coverage", "applied");
+  await expect(page.locator("[data-system-application]")).toContainText("Urea reporting");
+  await expect(page.getByRole("region", { name: "Applied subject checkpoints sequence", exact: true })).toBeVisible();
   await expect(page.getByRole("combobox", { name: "Body system", exact: true })).toHaveValue("urinary");
-  await page.screenshot({ path: test.info().outputPath("shared-foundation-coverage.png") });
+  await page.screenshot({ path: test.info().outputPath("applied-system-teaching.png") });
   await page.goto("/subjects/histology-ii");
   await page.getByRole("navigation", { name: "Body systems in this subject", exact: true }).getByRole("link", { name: /^Endocrine/ }).click();
   await expect(page.locator("[data-system-coverage]")).toHaveAttribute("data-system-coverage", "linked");
@@ -165,7 +165,7 @@ test("an inline attempt keeps the original history and changes adaptive review w
   expect(original.firstCorrect).toBe(false);
   await page.goto("/learn/first-session/biochemistry");
   await expect(checkpoint).toContainText("first attempt incorrect");
-  await page.goto("/study/adaptive?scope=biochemistry&system=urinary");
+  await page.goto("/study/adaptive?scope=biochemistry");
   await expect(page.locator(`[data-adaptive-activity="${session.lesson}"]`)).toContainText("Review a gap");
   expect(await page.evaluate(id => JSON.parse(localStorage.getItem("wardhan-learning:v1")!).answers[id], item.id)).toEqual(original);
 });

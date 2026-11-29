@@ -1,11 +1,15 @@
 name: Validate study library
 on:
   push:
+    branches: [main]
   pull_request:
+concurrency:
+  group: validate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
-  validate:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,14 +34,60 @@ jobs:
           --project=desktop --project=mobile
           --grep 'Specimen regions keep|Image failure and JavaScript absence|independent specimen controls|specimen regions and local answer|physiology Full Course'
           --output="${{ runner.temp }}/checkpoint-regressions"
-      - run: npm run test:e2e
+      - name: Package the checked build for browser shards
+        run: tar --exclude=.next/cache -czf "$RUNNER_TEMP/study-library-build.tar.gz" .next
+      - uses: actions/upload-artifact@v4
+        with:
+          name: study-library-build
+          path: ${{ runner.temp }}/study-library-build.tar.gz
+          retention-days: 1
       - name: Preserve failing browser evidence
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: browser-failure-evidence
+          name: checkpoint-failure-evidence
           path: |
             ${{ runner.temp }}/checkpoint-regressions
             test-results
           retention-days: 7
           if-no-files-found: ignore
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: study-library-build
+          path: ${{ runner.temp }}
+      - run: tar -xzf "$RUNNER_TEMP/study-library-build.tar.gz"
+      - run: npx playwright install --with-deps chromium
+      # Every test remains in the suite; shards reuse the same checked build.
+      - run: npm run test:e2e -- --shard=${{ matrix.shard }}/4
+      - name: Preserve failing browser evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-failure-evidence-${{ matrix.shard }}
+          path: test-results
+          retention-days: 7
+          if-no-files-found: ignore
+  validate:
+    if: always()
+    needs: [build, browser]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the build and every browser shard
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+          BROWSER_RESULT: ${{ needs.browser.result }}
+        run: test "$BUILD_RESULT" = success && test "$BROWSER_RESULT" = success

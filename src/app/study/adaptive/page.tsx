@@ -3,9 +3,10 @@ import { AdaptiveStudy } from "@/components/adaptive-study";
 import { AnatomySystemDiagram } from "@/components/anatomy-system-diagram";
 import { AnatomySystemExplorer } from "@/components/anatomy-system-explorer";
 import { FirstSessionActivity } from "@/components/first-session-activity";
-import { PracticeQuestion } from "@/components/practice-question";
+import { SystemApplicationLesson } from "@/components/system-application-lesson";
+import { NativeSystemTeaching } from "@/components/native-system-teaching";
 import { StudyVisual } from "@/components/study-visual";
-import { anatomySystems, anatomySystemHref, anatomySystemPractice, anatomySystemSources } from "@/content/anatomy-systems";
+import { anatomySystems, anatomySystemSources } from "@/content/anatomy-systems";
 import { firstSessionFor } from "@/content/first-study-sessions";
 import { activitiesForScope, adaptiveScope } from "@/lib/adaptive-catalog";
 import { adaptiveSubjects, subjectScope, systemStudySelection } from "@/lib/system-study";
@@ -26,11 +27,10 @@ export default async function AdaptiveStudyPage({ searchParams }: Props) {
   const selection = system ? systemStudySelection(scope.id, system.id) : undefined;
   const activities = selection?.activities ?? activitiesForScope(scope.id);
   const session = firstSessionFor(scope.id)!;
-  const first = activities[0];
   return <div className={`site-container study-page ${styles.page}`}>
     <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/study">My Study</Link><span aria-current="page"> / Adaptive study</span></nav>
     <header className="study-hero"><p className="eyebrow">Learn, check, revisit</p><h1>Adaptive study</h1><p className="interior-lede">Learn here, then choose the next activity from your saved progress. Explore each subject across all 11 body systems.</p></header>
-    <form className={`study-panel study-form ${styles.form}`} action="/study/adaptive">
+    <form className={`study-panel study-form ${styles.form}`} action="/study/adaptive#system-teaching">
       <div><label htmlFor="adaptive-subject">Subject</label>
       <select id="adaptive-subject" name="scope" defaultValue={scope.id}>
         {adaptiveSubjects.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
@@ -43,28 +43,18 @@ export default async function AdaptiveStudyPage({ searchParams }: Props) {
       <button className="button button-primary" type="submit">Choose study route</button>
     </form>
     {typeof query.system === "string" && query.system && !system && <p role="status">That body system is unavailable. Showing the subject introduction.</p>}
-    <h2>{scope.title}{system ? " · " + system.name : ""}</h2>
-    {selection && <section className="study-panel" aria-labelledby="system-subject-coverage" data-system-coverage={selection.coverage}>
-      <h3 id="system-subject-coverage">{selection.coverage === "linked" ? "Available subject activities" : "Shared foundations · system lesson still needed"}</h3>
-      <p>{selection.coverage === "linked" ? `${activities.length} linked ${activities.length === 1 ? "activity is" : "activities are"} available for this subject and system. This is a starting route, not complete system coverage.` : `A dedicated ${scope.title} activity for the ${system!.name.toLowerCase()} system is not yet published in this subject track. Study the shared subject foundation below, or change subject to explore the available system teaching.`}</p>
-      {first && <Link className="button button-primary" href={first.href}>{selection.coverage === "linked" ? "Open the subject activity" : "Open the shared foundation"}: {first.title}</Link>}
-    </section>}
-    <section aria-labelledby="adaptive-visual-heading">
-      <h2 id="adaptive-visual-heading">Learn with a visual and checkpoint</h2>
-      {system ? <>
-        {selection?.coverage === "foundation" && <section aria-labelledby="shared-foundation-title">
-          <h3 id="shared-foundation-title">Shared {scope.title} foundation: {session.title}</h3>
-          <p>{session.objective}</p>
-          <FirstSessionActivity session={session} idPrefix="adaptive-" heading="h3" />
-          <p><Link href={`/library/${session.lesson}#lesson-source`}>Sources for the shared foundation</Link></p>
-        </section>}
-        <p>This is an Anatomy orientation model for {system.name.toLowerCase()}. The subject activities above and below retain their own explanations and questions.</p>
+    <section id="system-teaching" aria-labelledby="adaptive-visual-heading" data-system-teaching={selection ? scope.id + ":" + system!.id : undefined}>
+      <h2 id="adaptive-visual-heading">{system ? scope.title + " · " + system.name : "Learn with a visual and checkpoint"}</h2>
+      {selection && system ? <>
+        <p className="eyebrow" data-system-coverage={selection.coverage}>{selection.coverage === "applied" ? "Applied subject/system module" : "Published subject teaching, in context"}</p>
+        <p><a href="#adaptive-next-title">Your next recommended activity</a></p>
+        {selection.application ? <SystemApplicationLesson application={selection.application}/> : <NativeSystemTeaching system={system!} activities={activities}/>}
+        {scope.id !== "anatomy" && <details className="study-details"><summary>Optional Anatomy orientation for this system</summary>
         <StudyVisual className={anatomyStyles.page} title={system.title} alt={system.landmarks.map(landmark => landmark.name + ": " + landmark.detail).join(" ")} caption={system.view} observe={system.observe}
           credit="Existing original website teaching schematic; simplified relationships, not a specimen image." sources={anatomySystemSources(system)}>
           <AnatomySystemExplorer landmarks={system.landmarks}><AnatomySystemDiagram id={system.id} /></AnatomySystemExplorer>
         </StudyVisual>
-        <PracticeQuestion item={anatomySystemPractice(system)[0]} title="Anatomy orientation checkpoint" />
-        <p><Link href={anatomySystemHref(system.id)}>Explore the complete labelled model and questions</Link></p>
+        </details>}
       </> : <>
         <h3>{session.title}</h3>
         <p>{session.objective}</p>

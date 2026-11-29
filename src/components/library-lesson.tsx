@@ -88,7 +88,8 @@ import { SaveButton } from "./save-button";
 import { ConceptCheck } from "./concept-check";
 import type { ReactNode } from "react";
 
-export function LibraryLesson({ lesson, reviewVisuals }: { lesson: Lesson; reviewVisuals?: ReactNode }) {
+export function LibraryLesson({ lesson, reviewVisuals, embedded = false }: { lesson: Lesson; reviewVisuals?: ReactNode; embedded?: boolean }) {
+  const Title = embedded ? "h2" : "h1";
   const editorialRecorded = !qualityForLesson(lesson.id) || hasRecordedReview(lesson.id, "editorial");
   const clinicallyReviewed = qualityForLesson(lesson.id)?.contentStatus === "independently-clinically-reviewed";
   const navigation = orderedLessonNavigation(lesson.subject, lesson.id);
@@ -122,14 +123,14 @@ export function LibraryLesson({ lesson, reviewVisuals }: { lesson: Lesson; revie
     citation: [`${source.title}. ${source.edition}. ${lesson.section}.`, ...(reference ? [reference.url, ...(reference.supportingReferences ?? []).map(r => r.url)] : [])],
   }, getSiteUrl());
   return (
-    <article className="site-container concept-page">
-      <StructuredData data={schema} />
-      <ResourceBreadcrumbs id={lesson.id} />
+    <article className={embedded ? "concept-page" : "site-container concept-page"}>
+      {!embedded && <StructuredData data={schema} />}
+      {!embedded && <ResourceBreadcrumbs id={lesson.id} />}
       <header className="concept-heading">
         <p className="eyebrow">
           {subject.title} · {lesson.minutes} minute {lesson.workedExample ? "guided lesson" : "concept introduction"}
         </p>
-        <h1>{lesson.title}</h1>
+        <Title>{lesson.title}</Title>
         <p className="interior-lede">{lesson.summary}</p>
         <p className="muted-note">
           Read the explanation, check your understanding and revisit the recap. Further reading and editorial notes are included below.

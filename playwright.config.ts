@@ -2,7 +2,7 @@ import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: false,
-  workers: 1,
+  workers: process.env.CI ? 2 : 1,
   use: {
     browserName: "chromium",
     launchOptions: { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH },
@@ -13,7 +13,7 @@ export default defineConfig({
     {
       name: "desktop",
       testMatch:
-        /(?:adaptive-study|universal-checkpoints|retinal-depth|vestibular-depth|nerve-practical|foundations-guided-path|ovarian-practical|female-practical|mammary-depth|reproductive-depth|brain-csf-depth|neurulation-depth|placenta-depth|muscle-vessel-depth|audiometry-depth|pdh-mechanism|lymphoid-comparison|lymphoid-specimen|blood-marrow|connective-bone|epithelial-junction|liver-depth|physiology-curriculum|gi-depth|system-depth|learning-activities|visual-studio|histology-depth|endocrine-architecture|sampling-rna-tcell|subject-route-depth|allele-counts|case-control|pentose-ledgers|physiology-transfer|lung-observation|serine-reaction-roles|ganglia-nerves|vascular-network|ocular-motor|antibody-diversification|genetics-sequence|protein-sorting|reproductive|auditory|adenylate|biostatistics|content-quality|roadmap-release|prelaunch|measurement|search-visibility|waitlist|student-flow|visual-learning|subject-learning-paths|security|printable-guides|resource-access|biophysics|first-visit|figures|public|student-audit|learning-continuity|directory|authored-guides|anatomy-foundations|anatomy-systems|histology-resources|thorax|study-depth)\.spec\.ts/,
+        /(?:system-applications|adaptive-study|universal-checkpoints|retinal-depth|vestibular-depth|nerve-practical|foundations-guided-path|ovarian-practical|female-practical|mammary-depth|reproductive-depth|brain-csf-depth|neurulation-depth|placenta-depth|muscle-vessel-depth|audiometry-depth|pdh-mechanism|lymphoid-comparison|lymphoid-specimen|blood-marrow|connective-bone|epithelial-junction|liver-depth|physiology-curriculum|gi-depth|system-depth|learning-activities|visual-studio|histology-depth|endocrine-architecture|sampling-rna-tcell|subject-route-depth|allele-counts|case-control|pentose-ledgers|physiology-transfer|lung-observation|serine-reaction-roles|ganglia-nerves|vascular-network|ocular-motor|antibody-diversification|genetics-sequence|protein-sorting|reproductive|auditory|adenylate|biostatistics|content-quality|roadmap-release|prelaunch|measurement|search-visibility|waitlist|student-flow|visual-learning|subject-learning-paths|security|printable-guides|resource-access|biophysics|first-visit|figures|public|student-audit|learning-continuity|directory|authored-guides|anatomy-foundations|anatomy-systems|histology-resources|thorax|study-depth)\.spec\.ts/,
       use: {
         baseURL: "http://127.0.0.1:3101",
         viewport: { width: 1440, height: 1000 },
@@ -22,7 +22,7 @@ export default defineConfig({
     {
       name: "mobile",
       testMatch:
-        /(?:adaptive-study|universal-checkpoints|retinal-depth|vestibular-depth|nerve-practical|foundations-guided-path|ovarian-practical|female-practical|mammary-depth|reproductive-depth|brain-csf-depth|neurulation-depth|placenta-depth|muscle-vessel-depth|audiometry-depth|pdh-mechanism|lymphoid-comparison|lymphoid-specimen|blood-marrow|connective-bone|epithelial-junction|liver-depth|physiology-curriculum|gi-depth|system-depth|learning-activities|visual-studio|histology-depth|endocrine-architecture|sampling-rna-tcell|subject-route-depth|allele-counts|case-control|pentose-ledgers|physiology-transfer|lung-observation|serine-reaction-roles|ganglia-nerves|vascular-network|ocular-motor|antibody-diversification|genetics-sequence|protein-sorting|reproductive|auditory|adenylate|biostatistics|content-quality|roadmap-release|prelaunch|measurement|search-visibility|waitlist|student-flow|visual-learning|subject-learning-paths|security|printable-guides|resource-access|biophysics|first-visit|figures|public|student-audit|learning-continuity|directory|authored-guides|anatomy-foundations|anatomy-systems|histology-resources|thorax|study-depth)\.spec\.ts/,
+        /(?:system-applications|adaptive-study|universal-checkpoints|retinal-depth|vestibular-depth|nerve-practical|foundations-guided-path|ovarian-practical|female-practical|mammary-depth|reproductive-depth|brain-csf-depth|neurulation-depth|placenta-depth|muscle-vessel-depth|audiometry-depth|pdh-mechanism|lymphoid-comparison|lymphoid-specimen|blood-marrow|connective-bone|epithelial-junction|liver-depth|physiology-curriculum|gi-depth|system-depth|learning-activities|visual-studio|histology-depth|endocrine-architecture|sampling-rna-tcell|subject-route-depth|allele-counts|case-control|pentose-ledgers|physiology-transfer|lung-observation|serine-reaction-roles|ganglia-nerves|vascular-network|ocular-motor|antibody-diversification|genetics-sequence|protein-sorting|reproductive|auditory|adenylate|biostatistics|content-quality|roadmap-release|prelaunch|measurement|search-visibility|waitlist|student-flow|visual-learning|subject-learning-paths|security|printable-guides|resource-access|biophysics|first-visit|figures|public|student-audit|learning-continuity|directory|authored-guides|anatomy-foundations|anatomy-systems|histology-resources|thorax|study-depth)\.spec\.ts/,
       use: {
         baseURL: "http://127.0.0.1:3101",
         viewport: { width: 390, height: 844 },

@@ -6,7 +6,7 @@ import {learningLessonIds,learningQuestionIds,learningDraftIds,practiceItems} fr
 import {parseProgress,emptyProgress,gradeAttempt} from "../src/lib/learning-core.ts";
 
 test("the compact progress registry preserves every existing lesson, question and draft identifier",()=>{
-  const questionLessons = Object.fromEntries(practiceItems.filter(item => item.href.startsWith("/library/") || item.href.startsWith("/learn/renal/")).map(item => [item.id, item.topic]));
+  const questionLessons = Object.fromEntries(practiceItems.filter(item => item.href.startsWith("/library/") || item.href.startsWith("/learn/renal/") || item.href.startsWith("/study/adaptive?")).map(item => [item.id, item.topic]));
   assert.deepEqual(registry,{learningLessonIds,learningQuestionIds,learningDraftIds,questionLessons});
   for(const values of [registry.learningLessonIds, registry.learningQuestionIds, registry.learningDraftIds, Object.values(registry.questionLessons)])assert(values.every(id=>typeof id==="string"));
   for(const values of [registry.learningLessonIds, registry.learningQuestionIds, registry.learningDraftIds, Object.values(registry.questionLessons)])assert(values.every(id=>! /\s/.test(id)&&id.length<150));

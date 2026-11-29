@@ -10,7 +10,7 @@ export function ContinueLearning({ lessons }: { lessons: ResumeLesson[] }) {
   const { ready, persistent, data } = useLearning();
   const last = lessons.find(lesson => lesson.id === data.resume?.lesson);
   const completed = !!last && data.lessons.includes(last.id);
-  const href = data.resume ? (last?.href ? `${last.href}${data.resume.stage === "practice" ? "#lesson-quiz" : ""}` : resumeHref(data.resume)) : "/start";
+  const href = data.resume ? (last?.href ? data.resume.stage === "practice" ? last.practiceHref ?? last.href + "#lesson-quiz" : last.href : resumeHref(data.resume)) : "/start";
   const practical = data.practicals[spinalCordPractical.id];
   const stationsComplete = practical?.solved.length ?? 0;
   const practicalComplete = stationsComplete === spinalCordPractical.stationCount;

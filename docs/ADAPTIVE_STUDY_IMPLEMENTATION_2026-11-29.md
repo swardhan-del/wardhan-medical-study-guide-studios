@@ -1,37 +1,55 @@
-# Adaptive study: first implementation
+# Learning-first adaptive study and body-system teaching
 
-This change adds one recommendation service for ten subject tracks and all eleven existing introductory body-system models. It reuses released questions, visual exercises, sources, routes and browser progress. It adds no source manuscript, question, illustration, scientific approval, storage key or clinical/mastery prediction.
+The November 29 owner request is to finish the subject/body-system teaching, reduce navigation before learning and retain scientific visuals, questions and feedback. The change stays in PR #114 and the existing checkout. The earlier 41-linked/69-shared-foundation candidate was navigation coverage only; the final implementation removes those 69 generic fallbacks.
 
-The /study/adaptive route groups existing checkpoints by their canonical activity. It recommends explicitly available prerequisites of a missed activity, latest mistakes/self-review needs, due questions and introductory/unchecked activities. A new activity remains visible alongside a long review backlog. Objective correctness and written self-assessment remain separate. Activities already checked and not due are not manufactured into additional work. Unknown scopes fall back safely; no arbitrary path is used.
+## Implemented teaching coverage
 
-Opening the canonical activity preserves the diagram, data, original grading and existing 1/3/7/14/30-day scheduling. Returning reads the same browser store and updates recommendations. The service neither awards mastery nor treats an immediate retry as independent learning. Older progress requires no migration because no schema changes are introduced.
+Every one of the ten existing subject tracks now has an immediately rendered teaching entry for all eleven existing body systems: 110 combinations. Forty-one combinations reuse complete published native teaching; sixty-nine contain distinct applied modules. This is complete entry-module coverage of this matrix, not a claim that every topic in a medical degree has been authored or independently reviewed.
 
-All STEM-style layouts in this increment already exist in the website. Some subjects use process/quantitative layouts rather than anatomical images. The additional Dropbox STEM Visualizer candidates require exact-version source, scientific, rights and public-release reconciliation before integration. An initial module in each subject/system is not full curriculum completion.
+| Subject track | Reused native entries | New applied modules |
+| --- | ---: | ---: |
+| Anatomy and Embryology | 11 | 0 |
+| Histology I | 10 | 1 |
+| Histology II | 2 | 9 |
+| Molecular Cell Biology | 0 | 11 |
+| Biochemistry | 0 | 11 |
+| Physiology | 9 | 2 |
+| Genetics | 1 | 10 |
+| Immunology | 2 | 9 |
+| Biophysics | 6 | 5 |
+| Biostatistics | 0 | 11 |
+| Total | 41 | 69 |
 
-The scope mirrors existing taxonomy for Histology I/II and Genetics/Immunology, keeping shared lessons and progress identities. No other draft PR is merged or silently superseded.
+The eleven systems are integumentary, skeletal, muscular, nervous, endocrine, cardiovascular, lymphatic, respiratory, digestive, urinary and reproductive. Subject and system selections remain separate and retained together. Selecting a route jumps to its teaching on the same page. The default subject session and legacy system URLs still work.
 
-Next educational increment: reconcile the existing held drafts and the proposed all-subject plan in the established curation register; obtain review of new teaching/assets; add independently reviewed transfer tasks and learner validation. Do not bulk-import Dropbox or create a second question/progress bank.
+Each applied module supplies a specific objective, an original synthetic case with explicit assumptions, a scientific process/comparison or zero-based quantitative model with reference and changed conditions, a worked interpretation, source-linked mechanism teaching and three explained checkpoints. Two checkpoints are objectively marked; the written explanation is self-reviewed. This adds 138 objective variants and 69 written reflections, rather than copying an old question under a new title. Cases include receptor delivery versus polarity, assay readouts versus function, genetic phase, risk denominators, organ-specific barriers and quantitative physical models.
 
-Launch preparation: select the final owned domain, verify DNS/TLS and the canonical site origin, redirect the alternate hostname, validate sitemap/robots/social previews and register the correct Search Console property. Do not activate unconfigured signup or measurement, purchase a domain, or claim traction from local usage counts. Track actual consenting visitor starts, completed study sessions and return visits against a baseline.
+`src/content/system-applications/` contains subject data once. `system-applications.ts` exposes source and checkpoint metadata to the existing practice registry. `system-study.ts` provides the explicit subject/system crosswalk. Shared server renderers embed native Library, Anatomy and Renal teaching; the original routes use the same content. Common mechanisms intentionally point to their existing canonical explanations. Native entries can share a relevant model, such as biomechanics, without pretending that a duplicate lesson was created.
 
-The separately mentioned ChatGPT app requires its exact name/link and implementation identity before quality or integration can be assessed.
+Four older native lessons gained original source-linked comparison visuals at their canonical identities: autonomic signalling, digestive control, blackbody radiation and biomechanics. These cover five previously nonvisual entries in the matrix. Existing image bytes, published specimen placements and learner exercises remain intact. Quantitative tables scroll within a labelled, keyboard-focusable region at narrow widths and enlarged text; both model conditions and worked reasoning remain readable without JavaScript.
 
-## Learning-first and subject/system follow-up
+## Learning before navigation
 
-The subsequent owner request identifies too much navigation before learning and asks for all body systems in every subject. This iteration stays in PR #114. Main and the earlier draft proposals were reconciled first; it reuses the two filtered-document link corrections from PR #110, with the rest of that proposal left separate.
+The same existing first-session visual, task, worked explanation and checkpoint now render directly on all ten subject directories and aggregate study hubs, before route menus. Homepage teaching precedes the subject picker. Visible same-page links reach subject choice and topic search without an intermediate route. Search retains lesson-text matching and spelling recovery. The Histology II endocrine association reuses the already-public thyroid/parathyroid, adrenal and pituitary resources within the established course structure.
 
-| Weakness | Previous candidate / production journey | New candidate behavior |
-| --- | --- | --- |
-| Choices before teaching | Subject directories and hubs began with route menus and course alternatives. The five-minute session was a separate destination. | The same existing visual, task, worked explanation and checkpoint render directly on all ten subject-track directories and the aggregate study hubs, before route menus. Starting the displayed activity requires no further route navigation. |
-| Mobile home choice burden | The search and subject picker preceded the hero and slide challenge. | The learning example appears first, with a visible same-page shortcut to choose another subject. Search and the subject picker remain available. |
-| Subject and system disconnected | One list mixed ten subjects with eleven Anatomy systems. | Separate subject and system controls retain both selections. Each subject has eleven system links: 110 combinations, with legacy system URLs still usable. |
-| Coverage could be mistaken for completeness | An introductory Anatomy system model did not establish equivalent teaching in other subjects. | Explicit system-to-existing-activity links are intersected with the established subject/course identities. Forty-one combinations have linked subject activities; sixty-nine use a clearly labelled shared foundation because a dedicated system activity is not available in that track. An Anatomy orientation model is labelled separately. These counts are navigation coverage, not curriculum completion. |
-| Progress fragmented by entry point | The first-session route already had valid questions and follow-up behavior. | The shared renderer preserves the existing question IDs and context on subject pages, the session route and adaptive entry. A mistake changes the same recommendation/history; no duplicate question or progress bank is added. |
+## Adaptive behavior and preservation
 
-`src/lib/system-study.ts` is the explicit navigation crosswalk. It preserves existing activity order, canonical teaching links and prerequisite availability. It does not use keyword similarity to manufacture a system lesson. Molecular Cell Biology, Biochemistry and Biostatistics currently use shared foundations across these system choices; presenting those as complete organ-specific modules would overstate the available teaching. Histology I and II retain their distinct published subsets. Missing cells must advance through the existing source/coverage/review register, rather than producing copies of a general lesson under eleven names.
+There is one recommendation service and one browser progress store. It prioritises explicitly available prerequisites after mistakes, gaps, due questions and unchecked activities while retaining new material beside a backlog. Source prerequisites are available for applied modules when present in the selected course. Review intervals remain 1/3/7/14/30 days. Immediate corrected retries retain the first-attempt error and assisted status; written self-review cannot become objective correctness or a mastery claim.
 
-The Histology II directory now links the three already-public thyroid/parathyroid, adrenal and pituitary resources through one endocrine topic node. Its existing course description already includes endocrine organs, but these canonical IDs were absent from the course's resource set. The association reuses published teaching and source/figure/question identities; it does not import, copy, rewrite or confer new clinical approval on those lessons.
+Original 308 lesson identities, all 1,760 original question identities and their order, 1,149 draft identities and 1,676 existing question/source contexts are preserved. The compact registry now has 377 activity identities and 1,967 questions, with 207 appended application checkpoints. Resume links retain both subject and system, practice stage and the same saved answers. No storage-key or schema migration, second question bank, AI service, remote answer collection or new analytics recipient is introduced.
 
-The immediate learning examples, scientific text, sources, public figures and answer keys are reused without a new content release. No raw Dropbox source is imported. The first-session renderer is extracted once and used at each entry point, rather than maintaining parallel versions of its teaching. Browser checks must cover an inline attempt followed by its original session and adaptive route, both subject/system controls, no-script access, narrow/enlarged text and the retained subject routes.
+## Curation and release boundaries
 
-This improves access to retrieval practice and corrective feedback. It does not prove better learning outcomes. Keep the original audit ratings separate from this candidate until consenting students complete unassisted navigation, unseen application and delayed-retention tasks. No new mastery score, examination-readiness claim or analytics collection is introduced. Production release still requires the separate decision in PRELAUNCH_CHECKLIST.md.
+Current repository/main/PR identities and the established curation rules and selection register were reconciled before authoring. The current curation register was remotely downloaded and hash-verified. The new cases use already-published native explanations, open scientific references and original synthetic models. No raw private manuscript, restricted Biostatistics source, held draft, third-party diagram or unreviewed Dropbox asset is copied into the repository. This work is not a fresh review of every archive source. Originals and historical curation reports remain preserved.
+
+Scientific references support the stated mechanisms; synthetic counts and assay conditions are not patient datasets. Two older NCBI reference pages presented access challenges during this check; their existing citations remain, with accessible OpenStax support added for the new visual comparisons. Independent subject-specialist sign-off and consenting student outcome studies remain outstanding and visibly disclosed. Rule-based recommendations and passing browser checks do not establish clinical accuracy, retention improvement or examination readiness.
+
+The production release must follow exact-commit technical checks and protected preview validation. The owner's November 29 instruction to complete the website work supersedes the older instruction to leave this implementation as a draft-only handoff; it does not confer scientific approval, source rights, provider activation, domain purchase or unrelated task authority. Record actual merge, deployment and production-alias evidence in the completion report, without treating a READY preview as production.
+
+## Verification and operational scope
+
+Validation covers the complete 110-route matrix on desktop and mobile, question grading in every applied subject, wrong-answer/correction/prerequisite history, homepage resume, no-script route selection, 320px layout, enlarged text, model tables and automated accessibility checks. Existing first-visitor, navigation, figure, renal and source/privacy regressions remain required. Record executed results and exact commit in the completion report.
+
+CI retains the full browser suite and all content, unit, lint, build, type and dependency checks. Pull requests run validation once instead of duplicating the same head on both push and pull_request events; main pushes still validate. New heads supersede only their own workflow group. Four browser shards reuse one checked build with two isolated workers each; the final validation gate requires the build and every shard to pass. This removes redundant builds and duplicate workflow runs without skipping checks.
+
+A custom domain still requires the chosen owned domain, correct DNS/TLS, canonical origin and redirects. Do not activate unconfigured waitlist or measurement providers or claim traction from browser-local counters. The separate ChatGPT app requires its exact name/link and implementation identity before it can be evaluated; its quality is not established by this website change.

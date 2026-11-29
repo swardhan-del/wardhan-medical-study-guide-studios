@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { adaptiveSubjects, subjectScope, subjectSystemHref, systemStudySelection } from "../src/lib/system-study.ts";
 import { activitiesForScope } from "../src/lib/adaptive-catalog.ts";
 import { anatomySystems } from "../src/content/anatomy-systems.ts";
-import { firstSessionFor } from "../src/content/first-study-sessions.ts";
+import { applicationId } from "../src/content/system-applications.ts";
 
 test("all 110 subject/system selections preserve canonical subject content and source order", () => {
   assert.equal(adaptiveSubjects.length, 10);
@@ -16,34 +16,34 @@ test("all 110 subject/system selections preserve canonical subject content and s
       assert.equal(subjectSystemHref(subject.id, system.id), `/study/adaptive?scope=${subject.id}&system=${system.id}`);
       const positions = selection.activities.map(row => canonical.findIndex(original => original.id === row.id));
       assert(positions.every(index => index >= 0));
-      assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
+      if (selection.coverage === "linked") assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
       for (const row of selection.activities) {
         const original = canonical.find(original => original.id === row.id);
         assert.equal(row.href, original.href);
         assert.deepEqual(row.questionIds, original.questionIds);
         assert(row.prerequisites.every(id => selection.activities.some(other => other.id === id)));
       }
-      if (selection.coverage === "foundation") {
-        assert.equal(selection.activities.length, 1);
-        assert(selection.activities[0].questionIds.includes(firstSessionFor(subject.id).question));
+      if (selection.coverage === "applied") {
+        assert.equal(selection.activities[0].id, applicationId(selection.application));
+        assert.equal(selection.activities[0].questionIds.length, 3);
       }
     }
     assert.equal(JSON.stringify(canonical), before);
   }
 });
 
-test("systems distinguish organ teaching from shared foundations rather than manufacture coverage", () => {
+test("all former foundation gaps now have source-linked applied teaching", () => {
   const renal = systemStudySelection("physiology", "urinary");
   assert.equal(renal.coverage, "linked");
   assert(renal.activities.some(row => row.id === "filtration-and-clearance"));
   assert(!renal.activities.some(row => row.id === "cardiac-cycle"));
   assert.equal(systemStudySelection("histology-i", "urinary").coverage, "linked");
-  assert.equal(systemStudySelection("histology-ii", "urinary").coverage, "foundation");
+  assert.equal(systemStudySelection("histology-ii", "urinary").coverage, "applied");
   assert.deepEqual(new Set(systemStudySelection("histology-ii", "endocrine").activities.map(row => row.id)), new Set([
     "thyroid-parathyroid-pattern-reasoning", "adrenal-layers-signals-reasoning", "pituitary-glandular-neural-orientation",
   ]));
-  assert.equal(systemStudySelection("biostatistics", "cardiovascular").coverage, "foundation");
-  assert.equal(systemStudySelection("biochemistry", "cardiovascular").coverage, "foundation");
+  assert.equal(systemStudySelection("biostatistics", "cardiovascular").coverage, "applied");
+  assert.equal(systemStudySelection("biochemistry", "cardiovascular").coverage, "applied");
 });
 
 test("unknown selections cannot become paths and the aggregate Histology route keeps its established entry", () => {

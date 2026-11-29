@@ -1,5 +1,5 @@
 import { anatomySystems } from "../content/anatomy-systems.ts";
-import { firstSessionFor } from "../content/first-study-sessions.ts";
+import { applicationFor, applicationId } from "../content/system-applications.ts";
 import { activitiesForScope, adaptiveScopes } from "./adaptive-catalog.ts";
 
 export const adaptiveSubjects = adaptiveScopes.filter(scope => !scope.id.startsWith("system-"));
@@ -28,15 +28,17 @@ export function systemStudySelection(subject: string, systemId: string) {
   const scope = subjectScope(subject), system = anatomySystems.find(system => system.id === systemId);
   if (!scope || !system) return undefined;
   const available = subjectActivities.get(scope.id)!;
+  const application = applicationFor(scope.id, system.id);
   const linkedIds = new Set(resourcesBySystem[system.id]);
   if (scope.id === "anatomy") linkedIds.add("anatomy-system-" + system.id);
   const linked = available.filter(activity => linkedIds.has(activity.id));
-  const session = firstSessionFor(scope.id);
-  const foundation = available.find(activity => session && activity.questionIds.includes(session.question)) ?? available.find(activity => activity.start) ?? available[0];
-  const selected = linked.length ? linked : foundation ? [foundation] : [];
+  const applied = application ? available.find(activity => activity.id === applicationId(application)) : undefined;
+  const source = application ? available.find(activity => activity.id === application.lesson) : undefined;
+  const selected = applied ? [applied, ...(source ? [source] : [])] : linked;
+  if (!selected.length) throw new Error("Missing subject-system teaching: " + scope.id + "/" + system.id);
   const selectedIds = new Set(selected.map(activity => activity.id));
   return {
-    scope, system, coverage: linked.length ? "linked" as const : "foundation" as const,
+    scope, system, application, coverage: applied ? "applied" as const : "linked" as const,
     activities: selected.map((activity, index) => ({ ...activity, start: index === 0, prerequisites: activity.prerequisites.filter(id => selectedIds.has(id)) })),
   };
 }

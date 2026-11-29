@@ -1,0 +1,22 @@
+.lesson { scroll-margin-top: 1rem; min-width: 0; overflow-wrap: anywhere; }
+.experiment { margin: 1rem 0; border: 1px solid var(--line); border-radius: .6rem; padding: clamp(.7rem, 2vw, 1.3rem); background: var(--paper); }
+.controls { display: flex; flex-wrap: wrap; gap: .7rem; margin-block: 1rem; }
+.controls button { background: white; border: 1px solid #206962; color: #16352e; min-height: 44px; padding: .65rem .8rem; font: inherit; white-space: normal; overflow-wrap: anywhere; }
+.controls button[aria-pressed=true] { background: #206962; color: white; }
+.controls button:focus-visible { outline: 3px solid #9a5423; outline-offset: 3px; }
+.modelStatus { font-weight: 600; }
+.barChart { margin-block: 1rem; }
+.barRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; gap: .65rem; align-items: center; margin-block: 1rem; }
+.barRow svg { width: 100%; height: 36px; min-width: 0; }
+.nodes { display: grid; gap: 1.1rem; list-style: none; padding: 0; margin-block: 1rem; }
+.nodes li { position: relative; border: 1px solid #206962; background: #e8f1ee; padding: .8rem 1rem; border-radius: .5rem; color: #18312c; }
+.nodes li p { margin-block: .4rem 0; }
+.sequence { gap: 2.1rem; }
+.sequence li:not(:last-child)::after { content: "↓"; position: absolute; bottom: -1.9rem; left: 48%; font-size: 1.5rem; color: #206962; }
+.tableWrap { overflow-x: auto; max-width: 100%; }
+.tableWrap table { border-collapse: collapse; width: 100%; min-width: 34rem; }
+.tableWrap th, .tableWrap td { text-align: left; vertical-align: top; padding: .6rem; border: 1px solid var(--line); overflow-wrap: normal; }
+.tableWrap caption { text-align: left; padding-block: .6rem; }
+.objectives { border-inline-start: 3px solid var(--teal); padding-inline-start: 1rem; }
+.sources { font-size: .9rem; }
+@media (scripting: none) { .controls { display: none; } }

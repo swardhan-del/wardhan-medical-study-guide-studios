@@ -3,9 +3,14 @@ import { test, expect } from '@playwright/test';
 import taxonomy from '../../src/content/library-taxonomy.json';
 import catalog from '../../src/content/public-catalog.json';
 
-test('search is visible before scrolling and finds lesson text with spelling recovery', async ({page}, info) => {
+test('search is visible on desktop and one jump away on mobile, with lesson text and spelling recovery', async ({page}, info) => {
   await page.goto('/');
   const search = page.getByRole('searchbox', {name:'What do you want to understand?'});
+  if (info.project.name === 'mobile') {
+    const shortcut = page.getByRole('link', {name:'Search topics', exact:true});
+    await expect(shortcut).toBeInViewport();
+    await shortcut.click();
+  }
   await expect(search).toBeInViewport();
   await search.fill('axillary artery');
   await page.getByRole('button', {name:'Search', exact:true}).click();

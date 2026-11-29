@@ -1,6 +1,7 @@
 import { practiceItems } from "../content/practice-registry.ts";
 import { anatomySystems } from "../content/anatomy-systems.ts";
 import { firstStudySessions } from "../content/first-study-sessions.ts";
+import { applicationById } from "../content/system-applications.ts";
 import { checkpointFor } from "./checkpoint-adapter.ts";
 import taxonomy from "../content/library-taxonomy.json" with { type: "json" };
 import quality from "../content/lesson-quality.json" with { type: "json" };
@@ -41,14 +42,15 @@ export function activitiesForScope(scope: string): AdaptiveActivity[] {
     const checkpoint = checkpointFor(item);
     if (!checkpoint) continue;
     const lesson = checkpoint.metadata.lesson;
-    const matches = system ? item.topic === "anatomy-system-" + system.id || item.topic === system.lesson.id || lesson === system.lesson.id
+    const application = applicationById(item.topic);
+    const matches = application ? application.subject === scope : system ? item.topic === "anatomy-system-" + system.id || item.topic === system.lesson.id || lesson === system.lesson.id
       : ["histology-i", "histology-ii", "genetics", "immunology"].includes(scope)
         ? item.subject === parent && (ids.has(item.topic) || ids.has(lesson))
         : item.subject === parent;
     if (!matches) continue;
     const href = item.href.split("#")[0];
     // A legacy topic may contain several different interactive contexts.
-    const id = href.includes("?") ? item.topic + "?" + href.split("?")[1] : item.topic;
+    const id = !application && href.includes("?") ? item.topic + "?" + href.split("?")[1] : item.topic;
     const context = new URL(href, "https://study.invalid").searchParams.get("topic");
     const current = grouped.get(id);
     if (current) {

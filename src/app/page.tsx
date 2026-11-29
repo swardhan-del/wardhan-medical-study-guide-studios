@@ -36,6 +36,7 @@ export default function Home() {
               <a className="button button-primary" href="#home-study-activity">Try the slide challenge</a>
               <a className="text-link" href="#choose-subject">Choose a different subject</a>
               <Link className="text-link" href={firstSessionsPath}>Try a five-minute study session</Link>
+              <a className="text-link" href="#quick-concept">Search topics</a>
             </div>
           </div>
           <HomeStudyActivity />

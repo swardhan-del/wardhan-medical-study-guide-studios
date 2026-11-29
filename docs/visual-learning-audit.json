@@ -1675,11 +1675,15 @@
       "route": "/library/biophysics-thermal-radiation",
       "title": "Blackbody radiation and thermal imaging",
       "kind": "Study lesson",
-      "action": "retain-text-practice",
-      "components": [],
-      "visualIds": [],
+      "action": "new-comparison-or-flow",
+      "components": [
+        "LessonVisuals"
+      ],
+      "visualIds": [
+        "thermal-peak-versus-power"
+      ],
       "figureIds": [],
-      "rationale": "Retain the explained steps and worked questions for this task: Relate a temperature distribution to emitted power and spectral shape. An additional static illustration is optional for this entry lesson; do not insert a decorative or unverified image."
+      "rationale": "29 November 2026 addition: a source-linked original mechanism comparison makes the existing native lesson immediately visual within the subject/body-system study route. The existing explanation and assessment identities remain available. Independent specialist review is still outstanding."
     },
     {
       "id": "biophysics-molecular-interactions",
@@ -2125,11 +2129,15 @@
       "route": "/library/biophysics-biomechanics",
       "title": "Stress, strain and viscoelastic tissues",
       "kind": "Study lesson",
-      "action": "retain-text-practice",
-      "components": [],
-      "visualIds": [],
+      "action": "new-comparison-or-flow",
+      "components": [
+        "LessonVisuals"
+      ],
+      "visualIds": [
+        "mechanical-test-controls"
+      ],
       "figureIds": [],
-      "rationale": "Retain the explained steps and worked questions for this task: Distinguish material stiffness from geometry and time-dependent response. An additional static illustration is optional for this entry lesson; do not insert a decorative or unverified image."
+      "rationale": "29 November 2026 addition: a source-linked original mechanism comparison makes the existing native lesson immediately visual within the subject/body-system study route. The existing explanation and assessment identities remain available. Independent specialist review is still outstanding."
     },
     {
       "id": "biophysics-energy-first-law",
@@ -2845,11 +2853,15 @@
       "route": "/library/autonomic-signalling",
       "title": "Autonomic signals: receptor before response",
       "kind": "Study lesson",
-      "action": "retain-text-practice",
-      "components": [],
-      "visualIds": [],
+      "action": "new-comparison-or-flow",
+      "components": [
+        "LessonVisuals"
+      ],
+      "visualIds": [
+        "autonomic-receptor-effector-map"
+      ],
       "figureIds": [],
-      "rationale": "Retain the explained steps and worked questions for this task: Use receptor location and intracellular signalling to predict an autonomic response without memorising one effect for every organ. An additional static illustration is optional for this entry lesson; do not insert a decorative or unverified image."
+      "rationale": "29 November 2026 addition: a source-linked original mechanism comparison makes the existing native lesson immediately visual within the subject/body-system study route. The existing explanation and assessment identities remain available. Independent specialist review is still outstanding."
     },
     {
       "id": "fluid-and-membrane-transport",
@@ -2871,11 +2883,15 @@
       "route": "/library/digestive-control",
       "title": "Digestion: coordinate movement and secretion",
       "kind": "Study lesson",
-      "action": "retain-text-practice",
-      "components": [],
-      "visualIds": [],
+      "action": "new-comparison-or-flow",
+      "components": [
+        "LessonVisuals"
+      ],
+      "visualIds": [
+        "meal-signal-secretion-map"
+      ],
       "figureIds": [],
-      "rationale": "Retain the explained steps and worked questions for this task: Connect enteric circuits, local signals and gastrointestinal hormones to explain how a meal is processed. An additional static illustration is optional for this entry lesson; do not insert a decorative or unverified image."
+      "rationale": "29 November 2026 addition: a source-linked original mechanism comparison makes the existing native lesson immediately visual within the subject/body-system study route. The existing explanation and assessment identities remain available. Independent specialist review is still outstanding."
     },
     {
       "id": "ecg-time-and-vectors",
