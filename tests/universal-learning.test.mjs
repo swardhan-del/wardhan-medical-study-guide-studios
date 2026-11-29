@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import fontkit from "@pdf-lib/fontkit";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -211,4 +213,10 @@ test("performance requires independent delayed evidence and never certifies mast
   assert.deepEqual(parsed, [attempt]);
   const progress = { ...emptyProgress(), examAttempts: parsed };
   assert.deepEqual(mergeProgress(progress, progress).examAttempts, parsed);
+});
+
+test("PDF text and math fonts cover every character in the published shared catalog", () => {
+  const fonts = ["noto-sans/noto-sans-regular.ttf", "noto-sans-math/noto-sans-math-regular.ttf"].map(p => fontkit.create(readFileSync(new URL("../public/fonts/" + p, import.meta.url))));
+  const characters = new Set(Array.from(JSON.stringify(universalLearningModules)).filter(c => c.codePointAt(0) > 31));
+  for (const c of characters) assert(fonts.some(f => f.hasGlyphForCodePoint(c.codePointAt(0))), "Missing PDF glyph: U+" + c.codePointAt(0).toString(16));
 });

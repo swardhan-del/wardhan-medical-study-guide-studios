@@ -84,7 +84,7 @@ export function UniversalIllustration({
                 <tr key={i}>
                   {row.map((cell, j) => (
                     <td key={j}>
-                      {!labelled && j === row.length - 1
+                      {!labelled && j > 0
                         ? "Explain this relationship"
                         : cell}
                     </td>
@@ -94,7 +94,7 @@ export function UniversalIllustration({
             </tbody>
           </table>
         </div>
-        <figcaption>{illustration.caption}</figcaption>
+        <figcaption>{labelled ? illustration.caption : "Recall the missing relationships before revealing the model."}</figcaption>
       </figure>
     );
   if (
@@ -109,6 +109,20 @@ export function UniversalIllustration({
       high = Math.max(1, ...values),
       position = (value: number) => 25 + ((value - low) / (high - low)) * 285,
       zero = position(0);
+    if (!labelled)
+      return (
+        <figure className={styles.figure}>
+          <ol className={styles.nodes} aria-label="Scientific model relationships">
+            {visual.labels.map((_, i) => (
+              <li key={i}>
+                <strong>Feature {i + 1}</strong>
+                <p>Recall its reference value and the changed condition.</p>
+              </li>
+            ))}
+          </ol>
+          <figcaption>Values and labels appear when you reveal the answer.</figcaption>
+        </figure>
+      );
     return (
       <figure className={styles.figure}>
         <p>
@@ -180,7 +194,7 @@ export function UniversalIllustration({
         {nodes.map((node, i) => (
           <li key={i}>
             <strong>{labelled ? node.title : "Relationship " + (i + 1)}</strong>
-            <p>{node.detail}</p>
+            <p>{labelled ? node.detail : "Recall this relationship."}</p>
           </li>
         ))}
       </ol>

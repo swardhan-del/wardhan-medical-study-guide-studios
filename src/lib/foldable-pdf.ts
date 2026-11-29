@@ -14,8 +14,46 @@ export type PrintableCard = {
   module: UniversalLearningModule;
   card: RecallCard;
 };
-const widthCaches = new WeakMap<PDFFont, Map<string, number>>();
-function textWidth(font: PDFFont, text: string, size: number) {
+type PrintFonts = {
+  main: PDFFont;
+  math: PDFFont;
+  mainChars: Set<number>;
+  mathChars: Set<number>;
+};
+const widthCaches = new WeakMap<PrintFonts, Map<string, number>>();
+function textRuns(fonts: PrintFonts, text: string) {
+  const runs: { font: PDFFont; text: string }[] = [];
+  for (const character of text) {
+    const point = character.codePointAt(0)!;
+    const font = fonts.mainChars.has(point)
+      ? fonts.main
+      : fonts.mathChars.has(point)
+        ? fonts.math
+        : null;
+    if (!font)
+      throw new Error("The PDF request contains an unsupported character.");
+    const last = runs[runs.length - 1];
+    if (last?.font === font) last.text += character;
+    else runs.push({ font, text: character });
+  }
+  return runs;
+}
+function drawText(
+  page: PDFPage,
+  fonts: PrintFonts,
+  text: string,
+  x: number,
+  y: number,
+  size: number,
+) {
+  for (const run of textRuns(fonts, text)) {
+    page.drawText(run.text, {
+      x, y, size, font: run.font, color: rgb(0.08, 0.15, 0.15),
+    });
+    x += run.font.widthOfTextAtSize(run.text, size);
+  }
+}
+function textWidth(font: PrintFonts, text: string, size: number) {
   let cache = widthCaches.get(font);
   if (!cache) {
     cache = new Map();
@@ -23,13 +61,15 @@ function textWidth(font: PDFFont, text: string, size: number) {
   }
   let units = cache.get(text);
   if (units === undefined) {
-    units = font.widthOfTextAtSize(text, 1);
+    units = textRuns(font, text).reduce(
+      (sum, run) => sum + run.font.widthOfTextAtSize(run.text, 1), 0,
+    );
     if (cache.size >= 50000) cache.clear();
     cache.set(text, units);
   }
   return units * size;
 }
-function lines(text: string, font: PDFFont, size: number, width: number) {
+function lines(text: string, font: PrintFonts, size: number, width: number) {
   const result: string[] = [];
   for (const paragraph of text.split("\n")) {
     let line = "";
@@ -53,7 +93,7 @@ function lines(text: string, font: PDFFont, size: number, width: number) {
 }
 function textBlock(
   page: PDFPage,
-  font: PDFFont,
+  font: PrintFonts,
   text: string,
   x: number,
   y: number,
@@ -74,7 +114,7 @@ function textBlock(
         "”. Shorten its reviewed print adaptation before export.",
     );
   for (const line of wrapped) {
-    page.drawText(line, { x, y, font, size, color: rgb(0.08, 0.15, 0.15) });
+    drawText(page, font, line, x, y, size);
     y -= size * 1.35;
   }
   return y;
@@ -87,12 +127,23 @@ export async function foldablePdf(
     throw new Error("Select between 1 and 2000 distinct cards.");
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
-  const font = await doc.embedFont(
+  const main = await doc.embedFont(
     await readFile(
       path.join(process.cwd(), "public/fonts/noto-sans/noto-sans-regular.ttf"),
     ),
     { subset: false },
   );
+  const math = await doc.embedFont(
+    await readFile(path.join(
+      process.cwd(), "public/fonts/noto-sans-math/noto-sans-math-regular.ttf",
+    )),
+    { subset: false },
+  );
+  const font: PrintFonts = {
+    main, math,
+    mainChars: new Set(main.getCharacterSet()),
+    mathChars: new Set(math.getCharacterSet()),
+  };
   doc.setTitle("Foldable medical flashcards");
   doc.setAuthor("Wardhan Medical Study Guide Studios");
   const images = new Map<string, Awaited<ReturnType<typeof doc.embedPng>>>();
@@ -186,18 +237,13 @@ export async function foldablePdf(
               x: lx - 3,
               y: ly - 2,
               width: side
-                ? Math.min(95, font.widthOfTextAtSize(landmark.name, 7) + 5)
+                ? Math.min(95, textWidth(font, landmark.name, 7) + 5)
                 : 13,
               height: 11,
               color: rgb(1, 1, 1),
               borderWidth: 0.5,
             });
-            page.drawText(side ? landmark.name : String(i + 1), {
-              font,
-              size: 7,
-              x: lx,
-              y: ly,
-            });
+            drawText(page, font, side ? landmark.name : String(i + 1), lx, ly, 7);
           }
         }
         y -= drawHeight + 14;
@@ -219,7 +265,7 @@ export async function foldablePdf(
           chunk = width / illustration.headers.length;
         for (const [r, row] of rows.entries()) {
           const values = row.map((cell, i) =>
-            !side && r > 0 && i === row.length - 1
+            !side && r > 0 && i > 0
               ? "Explain this relationship"
               : cell,
           );
@@ -271,7 +317,7 @@ export async function foldablePdf(
           (node, i) =>
             (side ? node.title : "Relationship " + (i + 1)) +
             "\n" +
-            node.detail,
+            (side ? node.detail : "Recall this relationship."),
         );
         const modelHeight =
           Math.max(
@@ -346,10 +392,9 @@ export async function foldablePdf(
           7.5,
         );
       }
-      page.drawText(
-        "A4 landscape · Single-sided · Fold on dashed line · " +
-          doc.getPageCount(),
-        { font, size: 7, x, y: 20 },
+      drawText(page, font,
+        "A4 landscape · Single-sided · Fold on dashed line · " + doc.getPageCount(),
+        x, 20, 7,
       );
     }
   }

@@ -23,10 +23,12 @@ test("flashcards genuinely reveal, schedule, restore, filter and navigate", asyn
   const reel = page.locator("#recap"),
     answer = reel.locator('[id$="-answer"]');
   await expect(answer).toBeHidden();
+  await expect(reel.locator("figure")).not.toContainText("0.168");
   await reel
     .getByRole("button", { name: "Reveal answer", exact: true })
     .click();
   await expect(answer).toBeVisible();
+  await expect(reel.locator("figure")).toContainText("0.168");
   await reel.getByRole("button", { name: "Hide answer", exact: true }).click();
   await expect(answer).toBeHidden();
   await reel
