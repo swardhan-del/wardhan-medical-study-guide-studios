@@ -31,8 +31,10 @@ jobs:
           tests/e2e/brain-csf-depth.spec.ts tests/e2e/lymphoid-specimen.spec.ts
           tests/e2e/mammary-depth.spec.ts tests/e2e/reproductive-depth.spec.ts
           tests/e2e/physiology-curriculum.spec.ts
+          tests/e2e/connective-bone.spec.ts tests/e2e/epithelial-junction.spec.ts
+          tests/e2e/ovarian-practical.spec.ts
           --project=desktop --project=mobile
-          --grep 'Specimen regions keep|Image failure and JavaScript absence|independent specimen controls|specimen regions and local answer|physiology Full Course'
+          --grep 'Specimen regions keep|Image failure and JavaScript absence|independent specimen controls|specimen regions and local answer|physiology Full Course|Deep tissue save/remove|accessibility, saved resource persistence'
           --output="${{ runner.temp }}/checkpoint-regressions"
       - name: Package the checked build for browser shards
         run: tar --exclude=.next/cache -czf "$RUNNER_TEMP/study-library-build.tar.gz" .next
