@@ -2,7 +2,7 @@ import "server-only";
 import { getPublicRecord } from "./catalog";
 import { resourceHref } from "./catalog-types";
 import release from "@/content/public-release.json";
-import registry from "@/content/learning-registry.json";
+import registry from "@/content/learning-registry.json" with { type: "json" };
 
 export type CourseLessonLink = {
   progressId: string;
