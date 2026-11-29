@@ -25,6 +25,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   outputFileTracingExcludes: { "/*": ["./.private/**/*", "./.private/catalog.json"] },
+  outputFileTracingIncludes: { "/api/study/flashcards": ["./public/fonts/noto-sans/*", "./public/images/figures/*"] },
   async redirects() {
     return [
       { source: "/images/anatomy/volume-1.png", destination: "/images/anatomy/mediastinal-plane.svg", permanent: true },

@@ -1,5 +1,8 @@
 import { spinalCordPractical } from "../content/spinal-cord-practical.ts";
 import type { CheckpointRecord } from "./conceptual-checkpoint.ts";
+import { parseRecall, type RecallReviews } from "./recall-schedule.ts";
+import { parseExamAttempts } from "./universal-exam.ts";
+import type { ExamAttempt, ActiveExam } from "./universal-learning-types.ts";
 export type Attempt = {
   attempts: number;
   correct: number;
@@ -13,6 +16,9 @@ export type Attempt = {
 };
 export type LearningProgress = {
   version: 2;
+  recall?: RecallReviews;
+  examAttempts?: ExamAttempt[];
+  activeExam?: ActiveExam;
   lessons: string[];
   answers: Record<string, Attempt>;
   checkpoints: Record<string, CheckpointRecord>;
@@ -53,10 +59,14 @@ export function parseProgress(
   draftIds: string[] = [],
 ): LearningProgress {
   const clean = emptyProgress();
-  if (!raw || raw.length > 1000000) return clean;
+  if (!raw || raw.length > 5000000) return clean;
   try {
     const value = JSON.parse(raw);
     if (!value || ![1, 2].includes(value.version)) return clean;
+    if (value.recall) clean.recall = parseRecall(value.recall, lessons);
+    if (value.examAttempts) clean.examAttempts = parseExamAttempts(value.examAttempts, questions);
+    const exam=value.activeExam;
+    if(exam&&typeof exam.id==="string"&&/^[a-zA-Z0-9-]{1,50}$/.test(exam.id)&&Array.isArray(exam.ids)&&exam.ids.length>0&&exam.ids.length<=50&&new Set(exam.ids).size===exam.ids.length&&exam.ids.every((id:unknown)=>typeof id==="string"&&questions.includes(id))&&finiteInt(exam.started,8640000000000000)&&(exam.deadline===null||finiteInt(exam.deadline,8640000000000000)&&exam.deadline>=exam.started&&exam.deadline-exam.started<=86400000)&&typeof exam.delayed==="boolean"&&typeof exam.finished==="boolean"&&(exam.current===null||exam.ids.includes(exam.current)))clean.activeExam={id:exam.id,ids:[...exam.ids],started:exam.started,deadline:exam.deadline,delayed:exam.delayed,current:exam.current,finished:exam.finished};
     const practical = value.practicals?.[spinalCordPractical.id];
     if (Array.isArray(practical?.solved) && practical.solved.length <= spinalCordPractical.stationCount &&
         practical.solved.every((station: unknown) => finiteInt(station, spinalCordPractical.stationCount - 1)) &&

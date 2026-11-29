@@ -35,6 +35,9 @@ add("/privacy", "Privacy in the study library", "Learn how browser-based study p
 add("/contact", "Questions, feedback and corrections", "Ask a question, suggest a sourced correction or report an accessibility issue in the medical study library.", false, "Contact utility");
 add("/study", "My Study: saved lessons and practice", "Return to resources saved in this browser, review previous practice and choose your next study topic.", false, "Personal browser state");
 add("/study/adaptive", "Adaptive study: subjects and body systems", "Choose available teaching from your saved mistakes, prerequisites and due reviews, with existing visual exercises.", false, "Personal browser state and introductory teaching coverage");
+add("/study/session", "Interactive medical flashcards and adaptive examinations", "Study illustrated recall cards, take adaptive practice rounds and review your private performance evidence.", false, "Private learning workspace and unverified examination boundaries");
+add("/study/print", "Foldable medical flashcards", "Print source-linked medical recall cards as upright A4 landscape foldable sheets.", false, "Selected duplicate of published educational content");
+add("/flashcards", "Medical flashcards", "Open the interactive flashcard workspace.", false, "Redirect", {canonical:"/study/session",redirect:"/study/session?mode=flashcards"});
 add("/study/planner", "My renal revision planner", "Plan renal revision sessions using the course topics and your locally saved practice. Your plan stays in this browser.", false, "Personal browser state");
 add("/study/map", "Medical-science study map and coverage", "Explore the subject sequence and distinguish available introductions from planned teaching topics.", false, "Includes planned and incomplete content");
 add("/reading-list", "Saved study resources", "Return to the saved-resource section of My Study.", false, "Redirect", { canonical: "/study", redirect: "/study#saved-learning" });

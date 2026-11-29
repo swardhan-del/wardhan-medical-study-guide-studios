@@ -1,0 +1,127 @@
+"use client";
+import { useState } from "react";
+import type { UniversalLearningModule } from "@/lib/universal-learning-types";
+import { StudyReel } from "./study-reel";
+import { UniversalExamination } from "./universal-examination";
+import { UniversalDashboard } from "./universal-dashboard";
+import styles from "./universal-learning.module.css";
+export function UniversalLearningWorkspace({
+  modules,
+  initialModule,
+  initialMode = "flashcards",
+}: {
+  modules: UniversalLearningModule[];
+  initialModule?: string;
+  initialMode?: string;
+}) {
+  const [chosen, setChosen] = useState(
+      modules.find((m) => m.id === initialModule)?.id ?? modules[0]?.id ?? "",
+    ),
+    [mode, setMode] = useState(initialMode),
+    [topic, setTopic] = useState("");
+  const visible = modules.filter((m) =>
+    (m.title + " " + m.objective).toLowerCase().includes(topic.toLowerCase()),
+  );
+  const chosenModule = visible.find((m) => m.id === chosen) ?? visible[0];
+  function chooseMode(value: string) {
+    setMode(value);
+    const url = new URL(location.href);
+    url.searchParams.set("mode", value);
+    history.replaceState(null, "", url);
+  }
+  function chooseDeck(value: string) {
+    setChosen(value);
+    const url = new URL(location.href);
+    url.searchParams.set("module", value);
+    history.replaceState(null, "", url);
+  }
+  return (
+    <div className={styles.workspace}>
+      <nav className="action-row" aria-label="Learning tools">
+        <button
+          className="button button-secondary"
+          aria-pressed={mode === "flashcards"}
+          onClick={() => chooseMode("flashcards")}
+        >
+          Flashcards
+        </button>
+        <button
+          className="button button-secondary"
+          aria-pressed={mode === "exam"}
+          onClick={() => chooseMode("exam")}
+        >
+          Adaptive examination
+        </button>
+        <button
+          className="button button-secondary"
+          aria-pressed={mode === "dashboard"}
+          onClick={() => chooseMode("dashboard")}
+        >
+          Performance dashboard
+        </button>
+      </nav>
+      <details>
+        <summary>Choose a topic or search</summary>
+        <div className={styles.controls}>
+          <label>
+            Filter topics
+            <input
+              type="search"
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+            />
+          </label>
+          {mode === "flashcards" && (
+            <label>
+              Topic / deck
+              <select
+                value={chosenModule?.id ?? ""}
+                onChange={(e) => chooseDeck(e.target.value)}
+              >
+                {visible.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+        </div>
+      </details>
+      {!visible.length ? (
+        <p role="status">
+          No published topics match. Clear the filter or choose another subject.
+        </p>
+      ) : mode === "flashcards" && chosenModule ? (
+        <>
+          <h2>{chosenModule.title}</h2>
+          <p>{chosenModule.objective}</p>
+          <StudyReel
+            key={chosenModule.subject + chosenModule.id}
+            title="Illustrated flashcards"
+            deckId={chosenModule.id}
+            subject={chosenModule.subject}
+            context={chosenModule.context}
+            cards={chosenModule.cards}
+            illustration={chosenModule.illustration}
+            slides={chosenModule.cards.map((c) => ({
+              title: c.title,
+              prompt: c.prompt,
+              body: c.answer,
+            }))}
+          />
+          <a href={chosenModule.href}>
+            Full teaching, practical context and source references
+          </a>
+        </>
+      ) : mode === "exam" ? (
+        <UniversalExamination
+          key={visible.map((m) => m.id).join("|")}
+          modules={visible}
+        />
+      ) : (
+        <UniversalDashboard modules={visible} />
+      )}
+    </div>
+  );
+}

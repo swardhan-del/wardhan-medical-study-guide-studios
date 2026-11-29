@@ -1,7 +1,7 @@
 import { parseProgress, type LearningProgress } from "./learning-core.ts";
 
 export function readTransfer(raw: string, lessons: string[], questions: string[], drafts: string[], resources: string[]) {
-  if (raw.length > 1000000) throw new Error("Choose a progress file smaller than 1 MB.");
+  if (raw.length > 5000000) throw new Error("Choose a progress file smaller than 5 MB.");
   let value;
   try { value = JSON.parse(raw); } catch { throw new Error("This file is not valid JSON. Choose a Wardhan progress export."); }
   const wrapped = value?.format === "wardhan-study-export";
@@ -18,6 +18,10 @@ export function mergeProgress(current: LearningProgress, incoming: LearningProgr
   const journey = { ...current.journey };
   const checkpoints = { ...current.checkpoints };
   const practicals = { ...current.practicals };
+  const recall = { ...current.recall };
+  for (const [id, entry] of Object.entries(incoming.recall ?? {})) {
+    if (!recall[id] || entry.at > recall[id].at) recall[id] = entry;
+  }
   for (const [id, entry] of Object.entries(incoming.practicals)) {
     if (!practicals[id] || entry.at > practicals[id].at) practicals[id] = entry;
   }
@@ -32,6 +36,9 @@ export function mergeProgress(current: LearningProgress, incoming: LearningProgr
   }
   return {
     version: 2,
+    ...(Object.keys(recall).length ? { recall } : {}),
+    ...((current.examAttempts || incoming.examAttempts) ? { examAttempts: [...new Map([...(incoming.examAttempts ?? []), ...(current.examAttempts ?? [])].map(a=>[a.id,a])).values()].sort((a,b)=>a.at-b.at).slice(-2000) } : {}),
+    ...((current.activeExam||incoming.activeExam)?{activeExam:!current.activeExam||incoming.activeExam&&incoming.activeExam.started>current.activeExam.started?incoming.activeExam:current.activeExam}:{}),
     lessons: [...new Set([...current.lessons, ...incoming.lessons])],
     oral: [...new Set([...current.oral, ...incoming.oral])],
     visits: [...new Set([...current.visits, ...incoming.visits])].sort().slice(-366),

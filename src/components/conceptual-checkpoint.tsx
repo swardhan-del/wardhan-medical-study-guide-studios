@@ -21,7 +21,7 @@ export function CheckpointFeedback({ question: q, evaluation, assessment }: { qu
   </div>;
 }
 
-export function ConceptualCheckpoint({ question: q, title, freshAttempt = false, feedbackOnly = false, onComplete, onReset, children, footer }: { question: CheckpointDefinition; title?: string; freshAttempt?: boolean; feedbackOnly?: boolean; onComplete?: (evaluation: CheckpointEvaluation) => void; onReset?: () => void; children?: React.ReactNode; footer?: React.ReactNode }) {
+export function ConceptualCheckpoint({ question: q, title, freshAttempt = false, feedbackOnly = false, onComplete, onReset, children, footer, idPrefix = "", usedHint = false, hideFeedback = false, allowRetry = true }: { question: CheckpointDefinition; title?: string; freshAttempt?: boolean; feedbackOnly?: boolean; onComplete?: (evaluation: CheckpointEvaluation, response: CheckpointResponse) => void; onReset?: () => void; children?: React.ReactNode; footer?: React.ReactNode; idPrefix?: string; usedHint?: boolean; hideFeedback?: boolean; allowRetry?: boolean }) {
   const { ready, persistent, data } = useLearning();
   const group = useId();
   const submitted = useRef(false);
@@ -39,19 +39,19 @@ export function ConceptualCheckpoint({ question: q, title, freshAttempt = false,
     if (!ready || submitted.current || evaluation) return;
     if (!evaluated) { setError(q.type === "numeric" ? "Enter a finite number and select its unit." : "Provide a response before continuing."); return; }
     submitted.current = true;
-    recordCheckpoint(q, response, evaluated, retry);
+    recordCheckpoint(q, response, evaluated, retry || usedHint);
     recordVisit();
     learningEvent({ version: 1, event: "quiz_completed", quiz_id: q.id });
-    setResult(evaluated); setError(""); onComplete?.(evaluated);
+    setResult(evaluated); setError(""); onComplete?.(evaluated, response);
     // Inline conceptual checks keep their explanation mounted while opening the next section.
-    const node = document.getElementById(`question-${q.id}`);
+    const node = document.getElementById(`${idPrefix}question-${q.id}`);
     const detail = node?.closest("details");
     const next = detail?.nextElementSibling;
     if (next instanceof HTMLDetailsElement) next.open = true;
   }
-  return <section className={`study-panel practice-question ${styles.checkpoint}`} id={`question-${q.id}`} aria-label={title ?? `Conceptual Checkpoint: ${q.prompt}`}>
+  return <section className={`study-panel practice-question ${styles.checkpoint}`} id={`${idPrefix}question-${q.id}`} aria-label={title ?? `Conceptual Checkpoint: ${q.prompt}`}>
     <p className="eyebrow">Conceptual Checkpoint</p>
-    {legacy && <p className="muted-note">Saved history: first attempt {legacy.firstCorrect === null ? "not recorded" : legacy.firstCorrect ? "correct" : "incorrect"}; latest attempt {legacy.lastCorrect ? "correct" : "incorrect"}{legacy.assisted ? " (same-day retry or hint used)" : ""}.</p>}
+    {legacy && !hideFeedback && <p className="muted-note">Saved history: first attempt {legacy.firstCorrect === null ? "not recorded" : legacy.firstCorrect ? "correct" : "incorrect"}; latest attempt {legacy.lastCorrect ? "correct" : "incorrect"}{legacy.assisted ? " (same-day retry or hint used)" : ""}.</p>}
     {!feedbackOnly && <><h3>{title ?? q.metadata.topic}</h3>{children}<form onSubmit={event => { event.preventDefault(); check(); }}>
       <fieldset disabled={!ready || !!evaluation}><legend>{q.prompt}</legend>
         {"options" in q && <div className="concept-options">{optionOrder(q.id, q.options.length).map(i => <label key={i}><input type={q.type === "multiple" ? "checkbox" : "radio"} name={group} checked={q.type === "multiple" ? Array.isArray(visibleResponse) && visibleResponse.includes(i) : visibleResponse === i} onChange={() => setResponse(q.type === "multiple" ? Array.isArray(response) && response.includes(i) ? response.filter(n => n !== i) : [...(Array.isArray(response) ? response : []), i] : i)} /><span>{q.options[i].text}</span></label>)}</div>}
@@ -63,7 +63,7 @@ export function ConceptualCheckpoint({ question: q, title, freshAttempt = false,
       {error && <p role="alert">{error}</p>}
     </form></>}
 
-    {evaluation && <><p><strong>{q.prompt}</strong></p><CheckpointFeedback question={q} evaluation={evaluation} assessment={saved?.selfAssessment}/>{<button className="button button-secondary" onClick={() => { submitted.current = false; setResult(null); setRetry(true); setResponse(q.type === "multiple" ? [] : q.type === "numeric" ? { value: "", unit: "" } : q.type === "single" || q.type === "boolean" ? -1 : ""); onReset?.(); }}>Try without feedback</button>}</>}
+    {evaluation && (hideFeedback ? <p role="status">Response saved. Feedback will be available at the end of this examination.</p> : <><p><strong>{q.prompt}</strong></p><CheckpointFeedback question={q} evaluation={evaluation} assessment={saved?.selfAssessment}/>{allowRetry && <button className="button button-secondary" onClick={() => { submitted.current = false; setResult(null); setRetry(true); setResponse(q.type === "multiple" ? [] : q.type === "numeric" ? { value: "", unit: "" } : q.type === "single" || q.type === "boolean" ? -1 : ""); onReset?.(); }}>Try without feedback</button>}</>)}
     <div className={styles.sources}><p><strong>Source and scope</strong> · {q.metadata.topic}</p><ul>{q.metadata.sources.map((source, i) => <li key={i}>{source.url ? <a href={source.url}>{source.title}</a> : source.title}{source.locator && <> — {source.locator}</>}<br/>{source.basis.replaceAll("-", " ")}</li>)}</ul>{!q.metadata.sources.some(s => s.basis === "primary-lecture-verified" && s.locator) && <p>Primary lecture slide/page verification is not recorded for this checkpoint.</p>}</div>
     <p className="muted-note">{persistent ? "Progress saved in this browser." : "Storage is unavailable. Progress is kept for this open session only."} Repeated practice is not a measure of mastery.</p>
     {footer}

@@ -42,6 +42,7 @@ export default async function AdaptiveStudyPage({ searchParams }: Props) {
       </select></div>
       <button className="button button-primary" type="submit">Choose study route</button>
     </form>
+    <p className="action-row"><Link className="button button-primary" href={`/study/session?scope=${scope.id}${system?"&system="+system.id:""}&mode=flashcards`}>Study illustrated flashcards</Link><Link className="button button-secondary" href={`/study/session?scope=${scope.id}${system?"&system="+system.id:""}&mode=exam`}>Start an adaptive examination</Link></p>
     {typeof query.system === "string" && query.system && !system && <p role="status">That body system is unavailable. Showing the subject introduction.</p>}
     <section id="system-teaching" aria-labelledby="adaptive-visual-heading" data-system-teaching={selection ? scope.id + ":" + system!.id : undefined}>
       <h2 id="adaptive-visual-heading">{system ? scope.title + " · " + system.name : "Learn with a visual and checkpoint"}</h2>

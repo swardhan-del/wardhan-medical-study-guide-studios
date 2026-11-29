@@ -1,5 +1,6 @@
 import { BrainBarrierEntry } from "./brain-barrier-entry";
 import Link from "next/link";
+import { lymphaticEntryComparison } from "@/content/lymphatic-entry-comparison";
 import { StudyVisual, VisualFlow, VisualComparison } from "./study-visual";
 const diagrams: Record<string, { title: string; description: string; source: string }> = {
   "lymph-and-fluid-exchange": { title: "Separate entry from onward transport", description: "A structural comparison of initial and collecting lymphatics. Cell-border junctions differ from valves within the vessel lumen; this is a schematic comparison, not a specimen image.", source: "https://pubmed.ncbi.nlm.nih.gov/17846148/" },
@@ -43,7 +44,7 @@ export function TeachingDiagram({ lessonId }: { lessonId: string }) {
     </svg></div>}
     {lessonId === "brain-and-csf-barriers" && <BrainBarrierEntry />}
     {lessonId === "pdh-tca" && <><VisualFlow label={d.title} steps={["Pyruvate (3 carbons)", "PDH reaction: CO₂ released; NADH formed", "Acetyl-CoA supplies a 2-carbon acetyl group"]} /><VisualFlow label={d.title} steps={["Acetyl group joins oxaloacetate (4 C)", "Citrate (6 C) enters the cycle", "Two CO₂ released per cycle turn; reduced carriers formed", "Oxaloacetate regenerated for another turn"]} /><p>Reduced carriers support electron transport. They are separate from the carbon intermediates shown here.</p></>}
-    {lessonId === "lymph-and-fluid-exchange" && <><h3>Entry and collecting compartments</h3><VisualComparison title="Two lymphatic compartments" headers={["Compartment", "Cell-border pattern", "Role in this model"]} rows={[["Initial lymphatic", "Discontinuous buttons with openings between them", "Entry from interstitium"], ["Collecting lymphatic", "Continuous zippers", "Onward transport"]]} /></>}
+    {lessonId === "lymph-and-fluid-exchange" && <><h3>Entry and collecting compartments</h3><VisualComparison title={lymphaticEntryComparison.title} headers={lymphaticEntryComparison.headers} rows={lymphaticEntryComparison.rows} /></>}
     {lessonId === "nitrogen-metabolism" && <><h3>Amino-group transfer</h3><VisualFlow label="Nitrogen transfer" steps={["Alanine donates an amino group", "2-oxoglutarate accepts it", "Glutamate is formed"]} /><h3>Carbon skeleton</h3><VisualFlow label="Alanine carbon route" steps={["Alanine carbon skeleton", "Pyruvate after transamination"]} /><p>These panels describe the same reaction, not two separate reactions. The reverse direction is also possible.</p></>}
     {lessonId === "protein-trafficking" && <VisualFlow label={d.title} steps={["Translation with entry into rough ER", "Folding and quality control in ER", "Vesicle transport to Golgi", "Modification and sorting through Golgi", "Secretory vesicle fuses with plasma membrane"]} />}
   </StudyVisual>;
