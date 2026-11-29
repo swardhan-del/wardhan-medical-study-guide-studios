@@ -19,7 +19,6 @@ export const metadata = searchMetadata("/");
 export default function Home() {
   return (
     <div className="page-stack">
-      <div className="site-container quick-start"><QuickSearch /><SubjectPicker /></div>
       <div className="atlas-home">
         <section
           className="hero-section site-container learning-home"
@@ -35,13 +34,14 @@ export default function Home() {
             </p>
             <div className="action-row">
               <a className="button button-primary" href="#home-study-activity">Try the slide challenge</a>
-              <Link className="text-link" href="/start">Start here</Link>
+              <a className="text-link" href="#choose-subject">Choose a different subject</a>
               <Link className="text-link" href={firstSessionsPath}>Try a five-minute study session</Link>
             </div>
           </div>
           <HomeStudyActivity />
         </section>
       </div>
+      <div className="site-container quick-start"><QuickSearch /><SubjectPicker /></div>
       <div className="site-container"><VisualStudioInvitation /></div>
       <div className="site-container"><ContinueLearning lessons={journeyIndex} /></div>
       <section className="site-container study-panel" aria-labelledby="anatomy-first-heading"><p className="eyebrow">Free Anatomy learning path</p><h2 id="anatomy-first-heading">Start with orientation. Build towards regional anatomy.</h2><p>Learn anatomical position, planes, directions and body cavities through labelled diagrams, explained questions and a saved summary checklist.</p><div className="action-row"><Link className="button button-primary" href="/library/anatomy-foundations">Begin Anatomy Foundations</Link><Link className="text-link" href={anatomySystemsPath}>Explore the body systems →</Link><Link className="text-link" href="/subjects/anatomy#anatomy-course-map">Anatomy course map</Link></div></section>

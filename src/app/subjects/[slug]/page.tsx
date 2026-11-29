@@ -43,13 +43,14 @@ export default async function SubjectPage({ params }: Props) {
         <h1>{s.title}</h1>
         <p className="interior-lede">{slug === "histology" ? "Learn to identify tissues by their architecture, cells, and extracellular features. Connect what you see with how the tissue functions and develops." : s.description}</p>
       </header>
+      {firstSession && <p><a className="button button-primary" href="#learn-now">Start learning now</a></p>}
+      <SubjectHubOverview subject={slug} />
       {(hasStudyPath || slug === "biostatistics") && <div className="action-row">
         <OrderedSubjectCourseLink subject={slug} />
         <Link className="button button-secondary" href={slug === "biostatistics" ? "#website-lessons" : s.learningSubject !== slug || slug === "genetics" ? "/library?subject=" + slug : "/study/" + slug}>Open subject lessons</Link>
       </div>}
       {hasStudyPath && <p><Link className="text-link" href={`/study/${s.learningSubject || slug}`}>Open the subject learning path and topic map →</Link></p>}
       {firstSession && <p><Link className="button button-secondary" href={firstSessionHref(firstSession.id)}>Try a five-minute study session</Link></p>}
-      <SubjectHubOverview subject={slug} />
       {explainers.length > 0 && <section className="study-panel" aria-labelledby="subject-explainers">
         <h2 id="subject-explainers">Video explainers</h2>
         <ul>{explainers.map(video => <li key={video.id}><Link href={`/videos/${video.id}`}>{video.title}</Link></li>)}</ul>
