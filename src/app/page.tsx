@@ -1,4 +1,3 @@
-import { firstSessionsPath } from "@/content/first-study-sessions";
 import { TopicGuideLinks } from "@/components/topic-guide-links";
 import { searchMetadata } from "@/lib/search-metadata";
 import { WaitlistCta } from "@/components/waitlist-cta";
@@ -25,17 +24,15 @@ export default function Home() {
           aria-labelledby="home-heading"
         >
           <div className="hero-copy">
-            <p className="eyebrow">Medical sciences, clearly explained</p>
+            <p className="eyebrow"><a className="text-link" href="#home-study-activity">Try the slide challenge</a></p>
             <h1 id="home-heading">
               Understand the science. Connect the concepts.
             </h1>
             <p className="hero-lede">
-              Choose a subject, study one idea, and check your understanding. Free lessons, visual models and practice across the medical sciences.
+              Learn one idea with a visual model, then check your understanding. Free lessons across the medical sciences.
             </p>
             <div className="action-row">
-              <a className="button button-primary" href="#home-study-activity">Try the slide challenge</a>
               <a className="text-link" href="#choose-subject">Choose a different subject</a>
-              <Link className="text-link" href={firstSessionsPath}>Try a five-minute study session</Link>
               <a className="text-link" href="#quick-concept">Search topics</a>
             </div>
           </div>

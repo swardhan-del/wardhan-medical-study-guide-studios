@@ -30,7 +30,7 @@ Four older native lessons gained original source-linked comparison visuals at th
 
 ## Learning before navigation
 
-The same existing first-session visual, task, worked explanation and checkpoint now render directly on all ten subject directories and aggregate study hubs, before route menus. Homepage teaching precedes the subject picker. Visible same-page links reach subject choice and topic search without an intermediate route. Search retains lesson-text matching and spelling recovery. The Histology II endocrine association reuses the already-public thyroid/parathyroid, adrenal and pituitary resources within the established course structure.
+The same existing first-session visual, task, worked explanation and checkpoint now render directly on all ten subject directories and aggregate study hubs, before route menus. Homepage teaching precedes the subject picker. The shorter introduction and removal of redundant homepage actions expose the actual teaching image within the first viewport at both 320px and 390px widths. Visible same-page links reach subject choice and topic search without an intermediate route. Search retains lesson-text matching and spelling recovery. The Histology II endocrine association reuses the already-public thyroid/parathyroid, adrenal and pituitary resources within the established course structure.
 
 ## Adaptive behavior and preservation
 
