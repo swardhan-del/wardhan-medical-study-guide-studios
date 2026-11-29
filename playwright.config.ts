@@ -2,7 +2,7 @@ import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: false,
-  workers: process.env.CI ? 2 : 1,
+  workers: 1,
   use: {
     browserName: "chromium",
     launchOptions: { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH },
