@@ -2,6 +2,17 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { visualReels, slideStages, nodeLandmarks } from "../../src/content/visual-studio";
 
+test("homepage teaching image is visible before scrolling on narrow screens", async ({ page }) => {
+  for (const width of [390,320]) {
+    await page.setViewportSize({width,height:844});
+    await page.goto("/");
+    await page.evaluate(()=>document.fonts.ready);
+    const image=page.locator("#home-study-activity img");
+    await expect(image).toBeInViewport({ratio:0.5});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  }
+});
+
 test("the homepage slide challenge supports a retry, keyboard feedback and continuation", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 860 });
   await page.goto("/");

@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import registry from "@/content/learning-registry.json";
+import registry from "@/content/learning-registry.json" with { type: "json" };
 const { learningLessonIds, learningQuestionIds, learningDraftIds } = registry;
 import catalog from "@/content/public-catalog.json";
 import { localDate } from "@/lib/learning-core";

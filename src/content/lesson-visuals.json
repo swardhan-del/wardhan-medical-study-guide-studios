@@ -3,6 +3,70 @@
   "reviewedAt": "2026-09-26",
   "visuals": [
     {
+      "id": "autonomic-receptor-effector-map",
+      "lessonIds": ["autonomic-signalling"],
+      "kind": "comparison",
+      "title": "Trace the receptor before predicting the tissue response",
+      "headers": ["Site and receptor", "Dominant signalling route", "Response to explain"],
+      "rows": [
+        ["Cardiac beta-1", "Gs → adenylyl cyclase → cyclic AMP", "Supports cardiac rate and force through cardiac effectors"],
+        ["Bronchial smooth-muscle beta-2", "Gs → adenylyl cyclase → cyclic AMP", "Can relax the muscle through its own effector machinery"],
+        ["Sinoatrial-node M2", "Gi/o → less cyclic AMP; beta–gamma → GIRK potassium channels", "Reduces pacemaker activity"]
+      ],
+      "caption": "These are parallel receptor-to-effector pathways, not consecutive stages. A common messenger does not imply a common mechanical response; the target cell matters. This map omits other receptor subtypes and modulators.",
+      "observe": "Cover the last column and explain why cyclic AMP does not predict contraction in every tissue.",
+      "alt": "Beta-1 in cardiac cells and beta-2 in bronchial smooth muscle share a dominant Gs–cyclic AMP route but use different effectors. Cardiac M2 signalling reduces cyclic AMP and can open GIRK channels to slow nodal activity.",
+      "referenceIds": ["autonomic-signalling", "autonomic-output-reference"]
+    },
+    {
+      "id": "meal-signal-secretion-map",
+      "lessonIds": ["digestive-control"],
+      "kind": "comparison",
+      "title": "Match the duodenal input to the pancreatic response",
+      "headers": ["Incoming signal", "Control route", "Useful secretion or action"],
+      "rows": [
+        ["Acidic chyme", "Duodenal secretin release", "Bicarbonate-rich pancreatic ductal secretion helps neutralisation"],
+        ["Fat and protein digestion products", "Cholecystokinin release with neural coordination", "Pancreatic enzyme secretion and gallbladder contraction support digestion"],
+        ["Local intestinal sensory input", "Enteric circuits in myenteric and submucosal plexuses", "Coordinates motility, secretion and local blood flow"]
+      ],
+      "caption": "The rows distinguish control functions in a mixed meal. They are interacting pathways, not mutually exclusive switches or a complete hormonal network. Bicarbonate neutralisation and enzymatic digestion solve different problems.",
+      "observe": "Predict which response addresses an acid load and which addresses the need to digest nutrients.",
+      "alt": "Acid recruits secretin and pancreatic ductal bicarbonate. Fat and protein products recruit CCK-linked enzyme secretion and gallbladder contraction. Enteric circuits coordinate local activity.",
+      "referenceIds": ["digestive-control", "pancreatic-output-reference"]
+    },
+    {
+      "id": "thermal-peak-versus-power",
+      "lessonIds": ["biophysics-thermal-radiation"],
+      "kind": "comparison",
+      "title": "A warmer ideal emitter shifts its peak and changes total emission",
+      "headers": ["Quantity", "300 K reference", "600 K comparison"],
+      "rows": [
+        ["Peak wavelength: 2.898 × 10⁻³ / T", "9.66 micrometres", "4.83 micrometres: half the wavelength"],
+        ["Total emission per area: sigma T⁴", "1 relative unit", "16 relative units"],
+        ["Net exchange with the surroundings", "Requires the environmental temperature", "Still requires incoming radiation; emission is not net cooling"]
+      ],
+      "caption": "A mathematical ideal-blackbody comparison, not a heating experiment on human tissue. Absolute temperature is in kelvin. Relative total emission and peak wavelength measure different properties; real-surface emissivity and absorbed environmental radiation require separate treatment.",
+      "observe": "Explain why the wavelength changes by a factor of one half while emitted power changes by a factor of sixteen.",
+      "alt": "At 300 and 600 kelvin, ideal peak wavelengths are 9.66 and 4.83 micrometres. Total emitted power per area rises sixteenfold. Net radiation also depends on the surroundings.",
+      "referenceIds": ["biophysics-thermal-radiation"]
+    },
+    {
+      "id": "mechanical-test-controls",
+      "lessonIds": ["biophysics-biomechanics"],
+      "kind": "comparison",
+      "title": "Read the controlled variable before naming the mechanical response",
+      "headers": ["Test", "What is controlled or calculated?", "Interpretation"],
+      "rows": [
+        ["Linear uniaxial elastic test", "Stress = force / area; strain = extension / original length", "E = stress / strain; 2 MPa / 0.01 = 200 MPa"],
+        ["Stress relaxation", "Hold strain constant and record stress over time", "Stress declines in the relaxing material"],
+        ["Creep", "Hold stress constant and record strain over time", "Strain increases in the creeping material"]
+      ],
+      "caption": "An experimental comparison, not a universal tissue law. Young's modulus is a material parameter within the stated linear regime; whole-sample stiffness also depends on geometry. The time-dependent rows describe different protocols and do not assign a single modulus to every tissue or loading rate.",
+      "observe": "If a fixed extension requires progressively less force, identify the protocol and the changing variable.",
+      "alt": "The elastic example divides 2 MPa stress by 0.01 strain to obtain 200 MPa modulus. Relaxation holds strain fixed and measures declining stress. Creep holds stress fixed and measures increasing strain.",
+      "referenceIds": ["biophysics-biomechanics"]
+    },
+    {
       "id": "junction-functions",
       "lessonIds": [
         "cell-junctions"

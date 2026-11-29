@@ -43,7 +43,7 @@ test("first visit reaches each subject coverage map and a real starting lesson",
   await page.goto("/");
   const subjects = page.locator("section[aria-labelledby=subject-heading]:visible");
   expect(await subjects.evaluate(el => !!(el.compareDocumentPosition(document.querySelector("section[aria-labelledby=learning-heading]")!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
-  await page.locator(".hero-copy").getByRole("link", {name:"Start here", exact:true}).click();
+  await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", {name:"Start here", exact:true}).click();
   await expect(page).toHaveURL(/\/start$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await page.screenshot({path:info.outputPath("start.png"),fullPage:true});
@@ -408,6 +408,10 @@ test("subject entry and direct search lead to the chosen lesson or practice", as
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const picker = page.getByRole("region", { name: "Choose your subject" });
+  // Start with teaching; the visible shortcut reaches subject choice without another route.
+  const choose = page.getByRole("link", { name: "Choose a different subject", exact: true });
+  await expect(choose).toBeInViewport();
+  await choose.click();
   await expect(picker).toBeInViewport();
   await picker.getByText("Histology", { exact: true }).click();
   await expect(picker.getByRole("link", { name: "Start Histology lesson" })).toHaveAttribute("href", "/library/histology-foundations-tissues");

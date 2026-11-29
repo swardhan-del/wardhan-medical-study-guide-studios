@@ -1,3 +1,4 @@
+import { screenshotPanel } from "./helpers/panel-screenshot";
 import { showAllPractice } from "./helpers/practice-view";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -58,11 +59,11 @@ for (const id of ["epithelia", "cell-junctions"]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
     const panel = page.locator(`section[aria-labelledby="${id === "epithelia" ? "gland" : "barrier"}-explorer-title"]`);
     expect(await panel.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
-    await panel.screenshot({ path: info.outputPath(`${id}-enlarged-text.png`) });
+    await screenshotPanel(panel, info.outputPath(`${id}-enlarged-text.png`));
     if (id === "cell-junctions") {
       const map = page.locator('section[aria-labelledby="junction-map-title"]');
       expect(await map.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
-      await map.screenshot({ path: info.outputPath("junction-map-enlarged-text.png") });
+      await screenshotPanel(map, info.outputPath("junction-map-enlarged-text.png"));
     }
   });
   test(`${id}: core teaching and explanations remain without JavaScript`, async ({ browser, baseURL }) => {

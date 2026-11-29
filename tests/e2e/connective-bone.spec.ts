@@ -1,3 +1,4 @@
+import { screenshotPanel } from "./helpers/panel-screenshot";
 import { showAllPractice } from "./helpers/practice-view";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -80,9 +81,9 @@ for (const lesson of lessons) {
     const heading = lesson.id === "connective-tissue" ? "collagen-route-title" : "bone-preparation-title";
     const explorer = page.locator(`section[aria-labelledby="${heading}"]`);
     expect(await explorer.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
-    await explorer.screenshot({ path: info.outputPath(`${lesson.id}-320-text-200.png`) });
+    await screenshotPanel(explorer, info.outputPath(`${lesson.id}-320-text-200.png`));
     await page.setViewportSize({ width: 1440, height: 1000 }); await page.addStyleTag({ content: "html { font-size: 100% !important; }" });
-    await explorer.screenshot({ path: info.outputPath(`${lesson.id}-desktop.png`) });
+    await screenshotPanel(explorer, info.outputPath(`${lesson.id}-desktop.png`));
   });
 
   test(`Deep tissue explanations and prompt feedback remain without JavaScript: ${lesson.id}`, async ({ browser, baseURL }) => {
@@ -132,7 +133,7 @@ test("Bone explorer independently changes preparation and plane with explicit li
     await expect(panel.getByRole("img")).toHaveAccessibleName(new RegExp(prep.startsWith("Ground") ? "ground" : "decalcified"));
     await panel.getByRole("button", { name: "Reveal the reasoning", exact: true }).click();
     await expect(panel.locator("#bone-preparation-reasoning")).toContainText(prep.startsWith("Ground") ? "prior viability" : "Mineral was removed");
-    await panel.screenshot({ path: info.outputPath(`${prep.startsWith("Ground") ? "ground" : "decalcified"}-${plane.split(" ")[0]}.png`) });
+    await screenshotPanel(panel, info.outputPath(`${prep.startsWith("Ground") ? "ground" : "decalcified"}-${plane.split(" ")[0]}.png`));
   }
 });
 

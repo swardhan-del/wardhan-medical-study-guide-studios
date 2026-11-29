@@ -5,6 +5,9 @@
 .entryModes a { overflow-wrap: anywhere; }
 .entryModes :global(.button) { white-space: normal; }
 .firstLesson { border-inline-start: 3px solid var(--teal); padding-inline-start: 1.5rem; }
+.systemLinks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+.systemLinks a { display: flex; flex-direction: column; gap: .3rem; padding: .8rem; border: 1px solid var(--line); border-radius: .5rem; overflow-wrap: anywhere; }
+.systemLinks small { color: var(--ink); font-size: .85em; text-decoration: none; }
 .topicMap { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 0; }
 .topicMap li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; padding: 1.25rem 0; border-block-start: 1px solid var(--line); overflow-wrap: anywhere; }
 .topicMap h3 { margin: 0 0 .4rem; }

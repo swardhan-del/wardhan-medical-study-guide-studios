@@ -1,3 +1,4 @@
+import { screenshotPanel } from "./helpers/panel-screenshot";
 import { showAllPractice } from "./helpers/practice-view";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -101,8 +102,8 @@ test("Liver accessibility: save/remove, mobile, enlarged text and automated chec
   await page.setViewportSize({ width: 320, height: 900 }); await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
   const figure = page.locator("#figure-human-pancreas-development"); expect(await figure.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
-  await figure.screenshot({ path: info.outputPath("pancreas-figure-enlarged-text.png") });
-  await page.locator('section[aria-labelledby="system-relationships-title"]').screenshot({ path: info.outputPath("liver-routes-enlarged-text.png") });
+  await screenshotPanel(figure, info.outputPath("pancreas-figure-enlarged-text.png"));
+  await screenshotPanel(page.locator('section[aria-labelledby="system-relationships-title"]'), info.outputPath("liver-routes-enlarged-text.png"));
   await figure.getByRole("button", { name: "Enlarge Human pancreatic development: buds, position and growth", exact: true }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("button", { name: "Close image", exact: true })).toBeInViewport();

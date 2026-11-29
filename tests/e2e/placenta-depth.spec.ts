@@ -1,3 +1,4 @@
+import { screenshotPanel } from "./helpers/panel-screenshot";
 import { showAllPractice } from "./helpers/practice-view";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -53,7 +54,7 @@ test("Specimen regions work with the keyboard and markers can be hidden", async 
   await expect(panel.locator('[aria-hidden="true"] span')).toHaveCount(5);
   await panel.getByRole("button",{name:"Hide region markers"}).click(); await expect(panel.locator('[aria-hidden="true"] span')).toHaveCount(0);
   await panel.getByRole("button",{name:"Show region markers"}).click();
-  await panel.screenshot({path:info.outputPath("placenta-depth.png")});
+  await screenshotPanel(panel,info.outputPath("placenta-depth.png"));
 });
 
 test("Typed comparison gives a model without grading, sending or persisting an answer", async ({page}) => {
@@ -99,7 +100,7 @@ test("Credited download preserves approved pixels and narrow text stays readable
   await page.setViewportSize({width:320,height:900});await page.addStyleTag({content:"html { font-size:200% !important; }"});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1)).toBe(true);
   expect(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
-  await panel.screenshot({path:info.outputPath("placenta-320px-200pct.png")});
+  await screenshotPanel(panel,info.outputPath("placenta-320px-200pct.png"));
   await page.locator("#placenta-specimen-title").scrollIntoViewIfNeeded();
   await page.screenshot({path:info.outputPath("placenta-enlarged-viewport.png")});
 });
@@ -112,7 +113,7 @@ test("Image failure and JavaScript absence retain explanations", async ({page,br
   await plain.getByText("Read all five region explanations",{exact:true}).click();for(const r of specimen.regions)await expect(plain.locator(panelSelector).getByText(r.interpretation,{exact:true}).last()).toBeVisible();
   await plain.getByText("Read the model without entering a response",{exact:true}).click();await expect(plain.getByText(specimen.model,{exact:true})).toBeVisible();
   await expect(plain.locator(`${panelSelector} noscript`)).toBeVisible();
-  await plain.locator(panelSelector).screenshot({path:info.outputPath("placenta-no-javascript.png")});await context.close();
+  await screenshotPanel(plain.locator(panelSelector),info.outputPath("placenta-no-javascript.png"));await context.close();
 });
 
 

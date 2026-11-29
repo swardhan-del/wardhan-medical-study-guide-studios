@@ -1,3 +1,4 @@
+import { screenshotPanel } from "./helpers/panel-screenshot";
 import { showAllPractice } from "./helpers/practice-view";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -74,7 +75,7 @@ test("Specimen tasks support keyboard choices, correction and reset", async ({ p
     await expect(panel.getByRole("status")).toContainText(item.reason);
     await expect(panel.getByRole("status")).toContainText("Good match.");
   }
-  await panel.screenshot({ path: info.outputPath("specimen-task.png") });
+  await screenshotPanel(panel, info.outputPath("specimen-task.png"));
   await page.reload(); await expect(panel.getByRole("status")).toBeEmpty();
 });
 
@@ -89,7 +90,7 @@ test("Blood lesson save/remove, accessibility and 320px enlarged text", async ({
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
   const panel = page.locator('section[aria-labelledby="blood-specimen-title"]');
   expect(await panel.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
-  await panel.screenshot({ path: info.outputPath("specimen-320px-200pct.png") });
+  await screenshotPanel(panel, info.outputPath("specimen-320px-200pct.png"));
 });
 
 test("Blood teaching and preparation comparison remain available without JavaScript", async ({ browser, baseURL }, info) => {
@@ -100,6 +101,6 @@ test("Blood teaching and preparation comparison remain available without JavaScr
   for (const item of cases.cases) await expect(panel.getByText(item.reason, { exact: true })).toBeVisible();
   await expect(panel.locator("noscript")).toBeVisible();
   expect(await panel.locator("noscript").textContent()).toContain("interactive buttons need JavaScript");
-  await panel.screenshot({ path: info.outputPath("specimen-without-javascript.png") });
+  await screenshotPanel(panel, info.outputPath("specimen-without-javascript.png"));
   await context.close();
 });

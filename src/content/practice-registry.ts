@@ -1,4 +1,5 @@
 import { anatomySystems, anatomySystemPractice } from "./anatomy-systems.ts";
+import { applicationPracticeItems } from "./system-applications.ts";
 import { thoraxUnits, thoraxPractice } from "./thorax-models.ts";
 import { typedCheckpointItems } from "./typed-checkpoints.ts";
 import type { CheckpointDefinition } from "../lib/conceptual-checkpoint.ts";
@@ -64,6 +65,7 @@ export const practiceItems: PracticeItem[] = [
     prompt: "Case " + (i + 1) + ": pH " + c.ph + ", PaCO₂ " + c.co2 + ", bicarbonate " + c.bicarbonate + ".",
   })),
   ...transfer.questions.map((q) => q.id.startsWith("micrograph-") ? { id: q.id, topic: q.topic, subject: q.subject, title: q.title, href: q.href, prompt: q.prompt } : q),
+  ...applicationPracticeItems,
 ];
 export const practiceTopics = Array.from(new Map(practiceItems.map((q) =>
   [q.topic, { id: q.topic, title: q.topic === "histology-micrographs" ? "Microscope section practice" : q.topic === "renal-experiments" ? "Renal circuit experiments" : q.title, subject: q.subject, href: q.href.split("#")[0] }]

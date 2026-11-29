@@ -1,6 +1,7 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import registry from "@/content/learning-registry.json";
+import registry from "@/content/learning-registry.json" with { type: "json" };
+import { questionLessons } from "@/lib/progress-registry";
 import type { CheckpointDefinition, CheckpointEvaluation, CheckpointResponse } from "@/lib/conceptual-checkpoint";
 const { learningLessonIds, learningQuestionIds, learningDraftIds } = registry;
 import {
@@ -75,7 +76,7 @@ export function updateLearning(
 }
 export function recordAnswer(id: string, correct: boolean, choice: number | null = null, usedHint = false) {
   if (!questionIds.includes(id)) return;
-  const lesson = (registry.questionLessons as Record<string, string>)[id];
+  const lesson = questionLessons[id];
   updateLearning((state) => ({
     ...state,
     resume: lesson ? { lesson, stage: "practice", at: Date.now() } : state.resume,

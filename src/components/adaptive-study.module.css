@@ -1,0 +1,12 @@
+.page:global(.study-page) { padding-top: 1.25rem; }
+.page :global(.study-hero) { padding-block: 0; margin-bottom: 1rem; }
+.page :global(.study-hero) > :global(.eyebrow) { margin-top: .75rem; }
+.page :global(.study-hero) h1 { font-size: clamp(2rem, 4vw, 3rem); margin-block: .7rem; }
+.page :global(.study-hero) :global(.interior-lede) { font-size: 1.1rem; margin-block: .5rem; }
+.form:global(.study-form) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; align-items: end; padding: 1rem; margin-block: 1rem; }
+.form button { grid-column: 1 / -1; }
+.form label { margin-bottom: .4rem; }
+@media (min-width: 900px) {
+  .form:global(.study-form) { grid-template-columns: repeat(2, minmax(0, 1fr)) auto; }
+  .form button { grid-column: auto; }
+}
