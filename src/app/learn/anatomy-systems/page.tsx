@@ -14,6 +14,7 @@ export default function AnatomySystemsPage() {
       <p className="eyebrow">Interactive anatomy</p>
       <h1>Explore the body systems</h1>
       <p>Choose a system, inspect its landmarks, then explain how the structures work together.</p>
+      <Link className="button button-secondary" href="/study/adaptive">Choose adaptive subject or system practice</Link>
       <Link href="/library/anatomy-foundations">New to anatomy? Start with positions and planes →</Link>
     </header>
     <section className="study-panel" aria-labelledby="thorax-path">

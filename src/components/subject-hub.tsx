@@ -18,6 +18,7 @@ export function StudentEntryModes({ subject, combinedGenetics = false }: { subje
       <article><h3>Examination Preparation</h3><p>Choose knowledge checks, applications, worked calculations, identification or oral prompts. Return to your saved mistakes for review.</p><Link className="button button-secondary" href={entry.practice}>Examination Preparation</Link></article>
     </div>
     <p className="muted-note">Practice results show what to revisit; they do not establish full syllabus coverage or examination readiness.</p>
+    <p><Link className="text-link" href={`/study/adaptive?scope=${subject === "histology" ? "histology-i" : subject || "anatomy"}`}>Choose adaptive practice and visual activities →</Link></p>
   </section>;
 }
 

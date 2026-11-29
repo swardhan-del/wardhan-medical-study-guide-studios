@@ -22,6 +22,11 @@ export default function StudyPage() {
       </header>
       <p><Link className="text-link" href="/start">First visit? Choose a starting lesson →</Link></p>
       <ContinueLearning lessons={journeyIndex} />
+      <section className="study-panel" aria-labelledby="adaptive-study-title">
+        <h2 id="adaptive-study-title">Choose your next useful activity</h2>
+        <p>Use your saved answers to find explanations, visual exercises and due practice across the subjects and body systems.</p>
+        <Link className="button button-primary" href="/study/adaptive">Open adaptive study</Link>
+      </section>
       <section className="study-panel" aria-labelledby="study-map-title">
         <p className="eyebrow">The wider course</p>
         <h2 id="study-map-title">Explore the study map</h2>

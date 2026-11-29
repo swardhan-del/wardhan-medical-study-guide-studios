@@ -46,9 +46,9 @@ export function SiteNav() {
               const isActive =
                 pathname === item.href ||
                 (item.href !== "/study" && pathname.startsWith(`${item.href}/`)) ||
-                (item.href === "/subjects" && pathname.startsWith("/study/") && !pathname.startsWith("/study/planner")) ||
+                (item.href === "/subjects" && pathname.startsWith("/study/") && !pathname.startsWith("/study/planner") && pathname !== "/study/adaptive") ||
                 (item.href === "/study" &&
-                  (pathname === "/study/planner" || pathname === "/learn/renal" || pathname.startsWith("/learn/renal/")));
+                  (pathname === "/study/planner" || pathname === "/study/adaptive" || pathname === "/learn/renal" || pathname.startsWith("/learn/renal/")));
               return (
                 <li key={item.href}>
                   <Link
