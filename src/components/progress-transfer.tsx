@@ -33,7 +33,7 @@ export function ProgressTransfer() {
       const file = e.target.files?.[0]; e.target.value = ""; setPending(null); setMessage("");
       if (!file) return;
       try {
-        if (file.size > 1000000) throw new Error("Choose a progress file smaller than 1 MB.");
+        if (file.size > 5000000) throw new Error("Choose a progress file smaller than 5 MB.");
         const imported = readTransfer(await file.text(), learningLessonIds, learningQuestionIds, learningDraftIds, catalog.records.map(r => r.id));
         if (token === request.current) setPending(imported);
       } catch (error) { if (token === request.current) setMessage(error instanceof Error ? error.message : "Could not read this file."); }

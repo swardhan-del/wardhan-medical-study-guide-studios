@@ -25,7 +25,7 @@ export default function StudyPage() {
       <section className="study-panel" aria-labelledby="adaptive-study-title">
         <h2 id="adaptive-study-title">Choose your next useful activity</h2>
         <p>Use your saved answers to find explanations, visual exercises and due practice across the subjects and body systems.</p>
-        <Link className="button button-primary" href="/study/adaptive">Open adaptive study</Link>
+        <div className="action-row"><Link className="button button-primary" href="/study/session">Study flashcards and take an adaptive round</Link><Link className="button button-secondary" href="/study/session?mode=dashboard">Performance dashboard</Link><Link className="text-link" href="/study/adaptive">Open the visual teaching</Link></div>
       </section>
       <section className="study-panel" aria-labelledby="study-map-title">
         <p className="eyebrow">The wider course</p>

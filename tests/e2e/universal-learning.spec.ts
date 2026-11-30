@@ -1,0 +1,439 @@
+import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { PDFDocument } from "pdf-lib";
+import { modulesForStudy } from "../../src/lib/universal-learning-catalog";
+import { adaptiveSubjects } from "../../src/lib/system-study";
+import { readFile } from "node:fs/promises";
+const route = "/study/session?scope=biochemistry&system=urinary";
+const seed = modulesForStudy("biochemistry", "urinary")[0];
+
+async function openDeckControls(page: Page) {
+  const panel = page.locator("#recap [data-deck-controls]");
+  if ((await panel.getAttribute("open")) === null)
+    await panel.locator("summary").click();
+}
+
+test("flashcards genuinely reveal, schedule, restore, filter and navigate", async ({
+  page,
+}) => {
+  await page.goto("/flashcards");
+  await expect(page.locator("#recap").getByRole("button", { name: "Reveal answer", exact: true })).toBeInViewport({ ratio: 1 });
+  await page.goto(route);
+  await expect(page.locator("#recap").getByRole("button", { name: "Reveal answer", exact: true })).toBeInViewport({ ratio: 1 });
+  const reel = page.locator("#recap"),
+    answer = reel.locator('[id$="-answer"]');
+  await expect(answer).toBeHidden();
+  await expect(reel.locator("figure")).not.toContainText("0.168");
+  await reel
+    .getByRole("button", { name: "Reveal answer", exact: true })
+    .click();
+  await expect(answer).toBeVisible();
+  await expect(reel.locator("figure")).toContainText("0.168");
+  await reel.getByRole("button", { name: "Hide answer", exact: true }).click();
+  await expect(answer).toBeHidden();
+  await reel
+    .getByRole("button", { name: "Reveal answer", exact: true })
+    .click();
+  await reel
+    .getByRole("button", { name: "Again · 10 minutes", exact: true })
+    .click();
+  const before = await page.evaluate(
+    () => JSON.parse(localStorage.getItem("wardhan-learning:v1")!).recall,
+  );
+  expect(before[seed.cards[0].id].rating).toBe("again");
+  await page.reload();
+  expect(
+    await page.evaluate(
+      () => JSON.parse(localStorage.getItem("wardhan-learning:v1")!).recall,
+    ),
+  ).toEqual(before);
+  await openDeckControls(page);
+  await reel
+    .getByRole("combobox", { name: "Review cards", exact: true })
+    .selectOption("missed");
+  await expect(
+    reel.getByRole("heading", { name: seed.cards[0].prompt, exact: true }),
+  ).toBeVisible();
+  await reel
+    .getByRole("combobox", { name: "Jump to card", exact: true })
+    .selectOption("2");
+  await expect(
+    reel.getByRole("heading", { name: seed.cards[2].prompt, exact: true }),
+  ).toBeVisible();
+  await reel
+    .getByRole("button", { name: "Previous card", exact: true })
+    .click();
+  await expect(
+    reel.getByRole("heading", { name: seed.cards[1].prompt, exact: true }),
+  ).toBeVisible();
+  await reel.getByRole("button", { name: "Shuffle deck", exact: true }).click();
+  await expect(reel.getByText(/Prompt 1 of 3/)).toBeVisible();
+  await reel.getByRole("button", { name: "Random card", exact: true }).click();
+  await reel
+    .getByRole("button", { name: "Reset current session", exact: true })
+    .click();
+  await reel.getByRole("button", { name: "Cancel", exact: true }).click();
+  await expect(
+    reel.getByRole("group", { name: "Confirm session reset" }),
+  ).toHaveCount(0);
+  await reel
+    .getByLabel("Low-energy mode: show illustrated answers", { exact: true })
+    .check();
+  await expect(answer).toBeVisible();
+});
+
+test("adaptive mistakes change the next question and reload never double-counts a submitted attempt", async ({
+  page,
+}) => {
+  await page.goto(route + "&mode=exam");
+  await page
+    .getByRole("button", { name: "Start adaptive round", exact: true })
+    .click();
+  const first = seed.questions.find((q) => q.type === "single")!;
+  if (first.type !== "single") throw Error("fixture");
+  await page
+    .getByRole("radio", { name: first.options[1].text, exact: true })
+    .check();
+  await page
+    .getByRole("button", { name: "Check Answer and Continue →", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Targeted recall before another question",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByText("Response already saved for this round.", { exact: true }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () =>
+        JSON.parse(localStorage.getItem("wardhan-learning:v1")!).examAttempts
+          .length,
+    ),
+  ).toBe(1);
+  await expect(
+    page.getByRole("button", {
+      name: "Check Answer and Continue →",
+      exact: true,
+    }),
+  ).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Continue to the next question", exact: true })
+    .click();
+  const next = seed.questions.find((q) => q.id === first.variants?.[0])!;
+  await expect(
+    page.getByRole("group", { name: next.prompt, exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("group", { name: next.prompt, exact: true }),
+  ).toBeVisible();
+});
+
+test("delayed feedback conceals correctness until the examination review", async ({
+  page,
+}) => {
+  await page.goto(route + "&mode=exam");
+  await page
+    .getByRole("combobox", { name: "Feedback", exact: true })
+    .selectOption("delayed");
+  await page
+    .getByRole("button", { name: "Start adaptive round", exact: true })
+    .click();
+  const first = seed.questions.find((q) => q.type === "single")!;
+  if (first.type !== "single") throw Error("fixture");
+  await page
+    .getByRole("radio", { name: first.options[1].text, exact: true })
+    .check();
+  await page
+    .getByRole("button", { name: "Check Answer and Continue →", exact: true })
+    .click();
+  await expect(page.locator("[data-feedback]")).toHaveCount(0);
+  await expect(page.getByText(/Saved history:/)).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", {
+      name: "Targeted recall before another question",
+    }),
+  ).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Finish and review", exact: true })
+    .click();
+  await expect(page.locator('[data-feedback="incorrect"]')).toBeVisible();
+});
+
+test("multiple-select diagnostic counts are real, separate and stable across reload", async ({
+  page,
+}) => {
+  await page.goto("/study/session?scope=anatomy&mode=exam");
+  await page
+    .getByRole("combobox", { name: "Question format", exact: true })
+    .selectOption("multiple");
+  await page
+    .getByRole("button", { name: "Start adaptive round", exact: true })
+    .click();
+  await page
+    .getByRole("checkbox", {
+      name: "Their right is on your left.",
+      exact: true,
+    })
+    .check();
+  await page
+    .getByRole("button", { name: "Check Answer and Continue →", exact: true })
+    .click();
+  const saved = await page.evaluate(
+    () => JSON.parse(localStorage.getItem("wardhan-learning:v1")!).examAttempts,
+  );
+  expect(saved).toHaveLength(1);
+  expect(saved[0].correct).toBe(false);
+  expect(saved[0].statements).toEqual({
+    selectedCorrect: 1,
+    omittedCorrect: 1,
+    selectedIncorrect: 0,
+    rejectedIncorrect: 1,
+  });
+  await page
+    .getByRole("button", { name: "Performance dashboard", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Your learning evidence", exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  expect(
+    await page.evaluate(
+      () =>
+        JSON.parse(localStorage.getItem("wardhan-learning:v1")!).examAttempts,
+    ),
+  ).toEqual(saved);
+});
+
+test("timed rounds expire after reload using the original deadline", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto(route + "&mode=exam");
+  await page
+    .getByRole("combobox", { name: "Time limit", exact: true })
+    .selectOption("5");
+  await page
+    .getByRole("button", { name: "Start adaptive round", exact: true })
+    .click();
+  await page.reload();
+  await page.clock.fastForward(301000);
+  await expect(
+    page.getByRole("heading", { name: "Time limit reached", exact: true }),
+  ).toBeVisible();
+});
+
+test("downloaded PDFs have exactly one A4 landscape page per selected card for all ten subjects", async ({
+  request,
+}) => {
+  test.setTimeout(120000);
+  for (const subject of adaptiveSubjects) {
+    const entry = modulesForStudy(subject.id, "integumentary")[0];
+    const response = await request.get(
+      `/api/study/flashcards?scope=${subject.id}&module=${entry.id}&cards=0,1`,
+    );
+    expect(
+      response.status(),
+      subject.id + ": " + (response.ok() ? "" : await response.text()),
+    ).toBe(200);
+    expect(response.headers()["content-type"]).toBe("application/pdf");
+    const pdf = await PDFDocument.load(await response.body());
+    expect(pdf.getPageCount()).toBe(2);
+    for (const page of pdf.getPages()) {
+      expect(page.getWidth()).toBeCloseTo(841.8898, 2);
+      expect(page.getHeight()).toBeCloseTo(595.2756, 2);
+    }
+  }
+  const invalid = await request.get("/api/study/flashcards?scope=private");
+  expect(invalid.status()).toBe(422);
+});
+
+test("keyboard controls, image loading, mobile layout and accessibility", async ({
+  page,
+}) => {
+  await page.goto(route);
+  await page
+    .getByRole("button", { name: "Reveal answer", exact: true })
+    .focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator('#recap [id$="-answer"]')).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth + 1,
+    ),
+  ).toBe(true);
+  const errors = await new AxeBuilder({ page }).include("main").analyze();
+  expect(
+    errors.violations.filter((v) =>
+      ["serious", "critical"].includes(v.impact ?? ""),
+    ),
+  ).toEqual([]);
+  await page.goto("/study/session?scope=physiology&system=cardiovascular");
+  await page.locator("#recap img").scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      page
+        .locator("#recap img")
+        .evaluateAll(
+          (imgs) =>
+            imgs.length > 0 &&
+            imgs.every((img) => (img as HTMLImageElement).naturalWidth > 0),
+        ),
+    )
+    .toBe(true);
+});
+
+test("custom print selection, confirmed reset and fullscreen have real outcomes", async ({
+  page,
+}) => {
+  await page.goto(route);
+  const reel = page.locator("#recap");
+  await openDeckControls(page);
+  await reel
+    .getByRole("checkbox", {
+      name: "Include this card in my custom print selection",
+      exact: true,
+    })
+    .check();
+  await reel
+    .getByRole("combobox", { name: "Jump to card", exact: true })
+    .selectOption("2");
+  await reel
+    .getByRole("checkbox", {
+      name: "Include this card in my custom print selection",
+      exact: true,
+    })
+    .check();
+  await reel
+    .getByRole("button", { name: "Reset current session", exact: true })
+    .click();
+  await reel
+    .getByRole("button", { name: "Confirm restart", exact: true })
+    .click();
+  await expect(
+    reel.getByRole("status").filter({ hasText: /Prompt 1 of 3/ }),
+  ).toBeVisible();
+  await reel
+    .getByRole("button", { name: "Full-screen study", exact: true })
+    .click();
+  await expect
+    .poll(
+      async () =>
+        (await page.evaluate(() => !!document.fullscreenElement)) ||
+        (await reel
+          .getByText(/Fullscreen (is unavailable|was unavailable)/)
+          .isVisible()),
+    )
+    .toBe(true);
+  if (await page.evaluate(() => !!document.fullscreenElement)) {
+    await reel
+      .getByRole("button", { name: "Full-screen study", exact: true })
+      .click();
+    await expect
+      .poll(() => page.evaluate(() => !!document.fullscreenElement))
+      .toBe(false);
+  } else
+    await expect(
+      reel.getByText(/Fullscreen (is unavailable|was unavailable)/),
+    ).toBeVisible();
+  await reel
+    .getByRole("link", { name: "Print my 2 selected cards", exact: true })
+    .click();
+  const downloadPromise = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Download foldable PDF", exact: true })
+    .click();
+  const download = await downloadPromise;
+  const file = await download.path();
+  expect(file).toBeTruthy();
+  const pdf = await PDFDocument.load(await readFile(file!));
+  expect(pdf.getPageCount()).toBe(2);
+});
+
+test("local flashcard reviews and examination records survive browser export and repeat import", async ({
+  page,
+  browser,
+}) => {
+  await page.goto(route);
+  await page
+    .getByRole("button", { name: "Reveal answer", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Good", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Adaptive examination", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Start adaptive round", exact: true })
+    .click();
+  const first = seed.questions.find((q) => q.type === "single")!;
+  if (first.type !== "single") throw Error("fixture");
+  await page
+    .getByRole("radio", { name: first.options[first.answer].text, exact: true })
+    .check();
+  await page
+    .getByRole("button", { name: "Check Answer and Continue →", exact: true })
+    .click();
+  await page.goto("/study#progress-transfer");
+  const promise = page.waitForEvent("download");
+  await page
+    .getByRole("button", {
+      name: "Export progress and saved resources",
+      exact: true,
+    })
+    .click();
+  const download = await promise,
+    file = (await download.path())!;
+  const exported = JSON.parse(await readFile(file, "utf8"));
+  expect(exported.progress.examAttempts).toHaveLength(1);
+  expect(Object.keys(exported.progress.recall)).toHaveLength(1);
+  const other = await browser.newContext();
+  try {
+    const fresh = await other.newPage();
+    await fresh.goto(
+      "http://127.0.0.1:" +
+        new URL(page.url()).port +
+        "/study#progress-transfer",
+    );
+    for (let i = 0; i < 2; i++) {
+      await fresh.locator('input[type="file"]').setInputFiles(file);
+      await fresh
+        .getByRole("button", { name: "Merge imported progress", exact: true })
+        .click();
+    }
+    const result = await fresh.evaluate(() =>
+      JSON.parse(localStorage.getItem("wardhan-learning:v1")!),
+    );
+    expect(result.examAttempts).toEqual(exported.progress.examAttempts);
+    expect(result.recall).toEqual(exported.progress.recall);
+  } finally {
+    await other.close();
+  }
+});
+
+test("blocked browser storage leaves flashcards usable without pretending they were persisted", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = function () {
+      throw new DOMException("Storage blocked", "SecurityError");
+    };
+  });
+  await page.goto(route);
+  await page
+    .getByRole("button", { name: "Reveal answer", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Again · 10 minutes", exact: true })
+    .click();
+  await expect(
+    page.getByText(
+      "Storage is unavailable: reviews last only for this open session.",
+      { exact: false },
+    ),
+  ).toBeVisible();
+  await expect(page.locator('#recap [id$="-answer"]')).toBeVisible();
+});

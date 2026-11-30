@@ -71,6 +71,7 @@ export function analyticsAllowed(): boolean {
   return state.ready && state.config.enabled && state.choice === "granted" && state.storageAvailable && !state.privacySignal;
 }
 export function learningEvent(input: MeasurementEvent): void {
+  if (typeof location !== "undefined" && /^\/study\/(session|print)(\/|$)/.test(location.pathname)) return;
   const event = validateMeasurement(input);
   if (!event || !analyticsAllowed() || !config.enabled || /^\/(review|reading-list)(\/|$)/.test(location.pathname) || location.pathname === "/study" || location.pathname.startsWith("/study/planner")) return;
   const controller = new AbortController();

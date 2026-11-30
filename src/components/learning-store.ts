@@ -2,6 +2,7 @@
 import { useSyncExternalStore } from "react";
 import registry from "@/content/learning-registry.json" with { type: "json" };
 import { questionLessons } from "@/lib/progress-registry";
+import { scheduleRecall, type RecallRating } from "@/lib/recall-schedule";
 import type { CheckpointDefinition, CheckpointEvaluation, CheckpointResponse } from "@/lib/conceptual-checkpoint";
 const { learningLessonIds, learningQuestionIds, learningDraftIds } = registry;
 import {
@@ -85,6 +86,11 @@ export function recordAnswer(id: string, correct: boolean, choice: number | null
       [id]: gradeAttempt(state.answers[id], correct, Date.now(), choice, usedHint),
     },
   }));
+}
+export function recordRecall(deck: string, index: number, rating: RecallRating) {
+  if (!lessonIds.includes(deck) || !Number.isInteger(index) || index < 0 || index > 63) return false;
+  const id = deck + ":" + index;
+  return updateLearning(state => ({ ...state, recall: { ...state.recall, [id]: scheduleRecall(state.recall?.[id], rating, Date.now()) } }));
 }
 export function recordVisit() {
   const today = localDate();
