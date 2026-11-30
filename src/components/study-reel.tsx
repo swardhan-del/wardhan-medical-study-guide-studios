@@ -60,6 +60,7 @@ export function StudyReel({
   const heading = useRef<HTMLHeadingElement>(null);
   const focusRequested = useRef(false);
   const id = useId();
+  const AnswerPanel = deckId ? "div" : "p";
   function positionsFor(value: string) {
     const ids = slides.map((_, i) => deckId + ":" + i),
       reviews = data.recall ?? {};
@@ -428,9 +429,9 @@ export function StudyReel({
                 draftEditor
               ))}
             {!deckId && revealButton}
-            <div id={id + "-answer"} hidden={!revealed && !lowEnergy}>
-              <p>{slide.body}</p>
-              {cards?.[activeIndex] && (
+            <AnswerPanel id={id + "-answer"} hidden={!revealed && !lowEnergy}>
+              {deckId ? <p>{slide.body}</p> : slide.body}
+              {deckId && cards?.[activeIndex] && (
                 <>
                   <p>{cards[activeIndex].explanation}</p>
                   {cards[activeIndex].commonMistake && (
@@ -465,7 +466,7 @@ export function StudyReel({
                   </details>
                 </>
               )}
-            </div>
+            </AnswerPanel>
             {practice && (revealed || lowEnergy) && (
               <div className="recall-self-check">
                 <p>

@@ -58,7 +58,11 @@ test("a saved mistake changes recommendations without changing its original hist
 
 test("system selection opens the original model with its canonical checkpoints", async ({ page }) => {
   await page.goto("/study");
-  await page.getByRole("link", { name: "Open adaptive study", exact: true }).click();
+  await page.getByRole("link", { name: "Study flashcards and take an adaptive round", exact: true }).click();
+  await expect(page).toHaveURL(/\/study\/session$/);
+  await expect(page.locator("#recap").getByRole("button", { name: "Reveal answer", exact: true })).toBeVisible();
+  await page.goto("/study");
+  await page.getByRole("link", { name: "Open the visual teaching", exact: true }).click();
   await page.getByLabel("Body system", { exact: true }).selectOption("cardiovascular");
   await page.getByRole("button", { name: "Choose study route" }).click();
   await expect(page).toHaveURL(/scope=anatomy&system=cardiovascular/);
