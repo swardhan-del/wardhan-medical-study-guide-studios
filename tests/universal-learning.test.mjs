@@ -26,6 +26,7 @@ import {
   parseExamAttempts,
 } from "../src/lib/universal-exam.ts";
 import { nextSessionQuestion } from "../src/lib/study-session.ts";
+import { targetedRecallFor } from "../src/lib/targeted-recall.ts";
 const now = 20 * 86400000;
 test("every existing subject/body-system pairing adapts canonical cards without invented exam boundaries", () => {
   for (const subject of adaptiveSubjects)
@@ -105,6 +106,44 @@ const q = (id, type = "single") => ({
       }
     : { options: [{ text: "A" }, { text: "B" }], answer: 0 }),
 });
+test("remediation selects the matching transfer card instead of the topic's first card", () => {
+  const entry = modulesForStudy("biochemistry", "urinary")[0];
+  const transfer = entry.questions.find((item) => item.id.endsWith("-transfer"));
+  const target = targetedRecallFor(entry, transfer);
+  assert.equal(target.cardId, entry.cards[1].id);
+  assert.notEqual(target.cardId, entry.cards[0].id);
+  assert.equal(target.prompt, transfer.prompt);
+  assert.equal(target.answer, transfer.options[transfer.answer].text);
+  assert.equal(target.explanation, transfer.mechanism);
+});
+
+test("absent, ambiguous or outdated card matches use the exact question model without scheduling an unrelated card", () => {
+  const question = q("target");
+  const mismatched = { id: "topic:0", prompt: "Other question", answer: "A" };
+  const card = { id: "topic:1", prompt: question.prompt, answer: "A" };
+  assert.equal(targetedRecallFor({ cards: [mismatched] }, question).cardId, null);
+  assert.equal(targetedRecallFor({ cards: [{ ...card, answer: "Outdated answer" }] }, question).cardId, null);
+  assert.equal(targetedRecallFor({ cards: [card, { ...card, id: "topic:2" }] }, question).cardId, null);
+  assert.equal(targetedRecallFor({ cards: [mismatched, card] }, question).cardId, card.id);
+  assert.equal(targetedRecallFor({ cards: [] }, { ...question, answer: 99 }), null);
+});
+
+test("question-specific recall preserves multiple-select sets, numeric units and written models", () => {
+  const emptyModule = { cards: [] };
+  assert.equal(targetedRecallFor(emptyModule, q("m", "multiple")).answer, "A; C");
+  assert.equal(targetedRecallFor(emptyModule, { ...q("n"), type: "numeric", answer: 2.4, unit: "mmol/L" }).answer, "2.4 mmol/L");
+  for (const type of ["short", "self-review"])
+    assert.equal(targetedRecallFor(emptyModule, { ...q(type), type, model: "Compare with this published model" }).answer, "Compare with this published model");
+  for (const entry of universalLearningModules)
+    for (const question of entry.questions) {
+      const target = targetedRecallFor(entry, question);
+      assert(target?.answer, question.id);
+      assert.equal(target.prompt, question.prompt);
+      if (target.cardId)
+        assert(entry.cards.some((card) => card.id === target.cardId), question.id);
+    }
+});
+
 test("allocation never repeats questions, balances real single/multiple banks, and redistributes unavailable categories", () => {
   const pool = Array.from({ length: 18 }, (_, i) => ({
     module: { id: "lesson" },

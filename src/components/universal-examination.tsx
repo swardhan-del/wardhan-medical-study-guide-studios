@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type {
   UniversalLearningModule,
   ActiveExam,
@@ -7,10 +7,13 @@ import type {
 import type {
   CheckpointEvaluation,
   CheckpointResponse,
+  CheckpointDefinition,
 } from "@/lib/conceptual-checkpoint";
 import { evaluateCheckpoint } from "@/lib/conceptual-checkpoint";
 import { allocateExam, examAttempt } from "@/lib/universal-exam";
 import { nextSessionQuestion } from "@/lib/study-session";
+import { targetedRecallFor } from "@/lib/targeted-recall";
+import { scheduleRecall } from "@/lib/recall-schedule";
 import { useLearning, updateLearning } from "./learning-store";
 import {
   ConceptualCheckpoint,
@@ -18,6 +21,88 @@ import {
 } from "./conceptual-checkpoint";
 import { UniversalIllustration } from "./universal-illustration";
 import styles from "./universal-learning.module.css";
+
+function TargetedRecallPanel({
+  module,
+  question,
+  now,
+}: {
+  module: UniversalLearningModule;
+  question: CheckpointDefinition;
+  now: number;
+}) {
+  const target = targetedRecallFor(module, question);
+  const [revealed, setRevealed] = useState(false);
+  const id = useId();
+  const { data, persistent } = useLearning();
+  const review = target?.cardId ? data.recall?.[target.cardId] : undefined;
+  const scheduled = !!review && review.rating === "again" && review.dueAt > now;
+  if (!target) return null;
+
+  function schedule() {
+    const cardId = target?.cardId;
+    if (!cardId) return;
+    const at = Date.now();
+    updateLearning((state) => {
+      const previous = state.recall?.[cardId];
+      if (previous?.rating === "again" && previous.dueAt > at) return state;
+      return {
+        ...state,
+        recall: {
+          ...state.recall,
+          [cardId]: scheduleRecall(previous, "again", at),
+        },
+      };
+    });
+  }
+
+  return (
+    <section
+      className="study-panel"
+      aria-labelledby={id + "-title"}
+      data-remediation-question={question.id}
+      data-remediation-card={target.cardId ?? undefined}
+    >
+      <h3 id={id + "-title"}>Targeted recall before another question</h3>
+      <p>{target.prompt}</p>
+      <button
+        className="button button-secondary"
+        aria-expanded={revealed}
+        aria-controls={id + "-answer"}
+        onClick={() => setRevealed(!revealed)}
+      >
+        {revealed ? "Hide recall answer" : "Reveal recall answer"}
+      </button>
+      <div id={id + "-answer"} hidden={!revealed}>
+        <p>{target.answer}</p>
+        <p>{target.explanation}</p>
+      </div>
+      {target.cardId && (
+        <div className="action-row">
+          <button
+            className="button button-secondary"
+            onClick={schedule}
+            disabled={scheduled}
+          >
+            Review this card in 10 minutes
+          </button>
+          {scheduled && (
+            <p role="status">
+              {persistent
+                ? "Card scheduled in this browser."
+                : "Card scheduled for this visit; browser storage is unavailable."}
+            </p>
+          )}
+        </div>
+      )}
+      <p>
+        Explain the relationship without looking, then try the next available
+        example. Reading or scheduling this card does not add a correct answer.
+      </p>
+      <a href={module.href}>Full illustrated teaching and sources</a>
+    </section>
+  );
+}
 
 export function UniversalExamination({
   modules,
@@ -394,16 +479,12 @@ export function UniversalExamination({
                 />
               )}
               {!session.delayed && submitted?.correct === false && (
-                <div className="study-panel">
-                  <h3>Targeted recall before another question</h3>
-                  <p>{active.module.cards[0]?.prompt}</p>
-                  <p>{active.module.cards[0]?.answer}</p>
-                  <p>
-                    Explain that connection without looking, then try the next
-                    available example. This reading is remediation, not an
-                    additional correct answer.
-                  </p>
-                </div>
+                <TargetedRecallPanel
+                  key={session.id + active.question.id}
+                  module={active.module}
+                  question={active.question}
+                  now={now}
+                />
               )}
               <details
                 onToggle={(e) => {
