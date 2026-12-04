@@ -164,6 +164,50 @@ test("delayed feedback conceals correctness until the examination review", async
   await expect(page.locator('[data-feedback="incorrect"]')).toBeVisible();
 });
 
+test("transfer errors reveal the correct recall card and schedule it without changing exam scores", async ({ page }, testInfo) => {
+  await page.goto(route + "&mode=exam");
+  await page.getByRole("button", { name: "Start adaptive round", exact: true }).click();
+  const first = seed.questions.find((q) => q.type === "single")!;
+  const transfer = seed.questions.find((q) => q.id === first.variants?.[0])!;
+  if (first.type !== "single" || transfer.type !== "single") throw Error("fixture");
+  await page.getByRole("radio", { name: first.options[first.answer].text, exact: true }).check();
+  await page.getByRole("button", { name: "Check Answer and Continue →", exact: true }).click();
+  await page.getByRole("button", { name: "Continue to the next question", exact: true }).click();
+  await page.getByRole("radio", { name: transfer.options[1].text, exact: true }).check();
+  await page.getByRole("button", { name: "Check Answer and Continue →", exact: true }).click();
+
+  const panel = page.locator("[data-remediation-question]");
+  await expect(panel).toHaveAttribute("data-remediation-question", transfer.id);
+  await expect(panel).toHaveAttribute("data-remediation-card", seed.cards[1].id);
+  await expect(panel).toContainText(transfer.prompt);
+  await expect(panel).not.toContainText(seed.cards[0].prompt);
+  const answer = panel.locator('[id$="-answer"]');
+  await expect(answer).toBeHidden();
+  await panel.getByRole("button", { name: "Reveal recall answer", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  await expect(answer).toBeVisible();
+  await expect(answer).toContainText(transfer.options[transfer.answer].text);
+  await panel.getByRole("button", { name: "Hide recall answer", exact: true }).click();
+  await expect(answer).toBeHidden();
+  await panel.getByRole("button", { name: "Reveal recall answer", exact: true }).click();
+  const attempts = await page.evaluate(() => JSON.parse(localStorage.getItem("wardhan-learning:v1")!).examAttempts);
+  await panel.getByRole("button", { name: "Review this card in 10 minutes", exact: true }).click();
+  await expect(panel.getByText("Card scheduled in this browser.", { exact: true })).toBeVisible();
+  await expect(panel.getByRole("button", { name: "Review this card in 10 minutes", exact: true })).toBeDisabled();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("wardhan-learning:v1")!));
+  expect(saved.recall[seed.cards[1].id].dueAt - saved.recall[seed.cards[1].id].at).toBe(600000);
+  expect(saved.recall[seed.cards[1].id].reviews).toBe(1);
+  expect(saved.recall[seed.cards[0].id]).toBeUndefined();
+  expect(saved.examAttempts).toEqual(attempts);
+  expect((await new AxeBuilder({ page }).include("[data-remediation-question]").analyze()).violations).toEqual([]);
+  await page.screenshot({ path: testInfo.outputPath("targeted-recall.png") });
+  await page.reload();
+  await expect(panel).toHaveAttribute("data-remediation-card", seed.cards[1].id);
+  await expect(answer).toBeHidden();
+  await expect(panel.getByRole("button", { name: "Review this card in 10 minutes", exact: true })).toBeDisabled();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("wardhan-learning:v1")!).examAttempts)).toEqual(attempts);
+});
+
 test("multiple-select diagnostic counts are real, separate and stable across reload", async ({
   page,
 }) => {
