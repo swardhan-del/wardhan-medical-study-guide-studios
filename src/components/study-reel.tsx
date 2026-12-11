@@ -200,19 +200,19 @@ export function StudyReel({
               Jump to card
               <select
                 aria-label="Jump to card"
-                value={activeIndex}
+                value={round.length ? activeIndex : ""}
+                disabled={!round.length}
                 onChange={(e) => {
-                  const target = Number(e.target.value);
-                  setRound(slides.map((_, i) => i));
-                  setIndex(target);
-                  setPractice(true);
+                  const target = round.indexOf(Number(e.target.value));
+                  if (target < 0) return;
                   setFinished(false);
-                  setRevealed(false);
+                  move(target);
                 }}
               >
-                {slides.map((slide, i) => (
+                {!round.length && <option value="">No matching cards</option>}
+                {round.map((i) => (
                   <option key={i} value={i}>
-                    {i + 1}. {slide.title}
+                    {i + 1}. {slides[i].title}
                   </option>
                 ))}
               </select>
@@ -282,7 +282,8 @@ export function StudyReel({
             <label>
               <input
                 type="checkbox"
-                checked={printSelection.includes(activeIndex)}
+                checked={round.length > 0 && printSelection.includes(activeIndex)}
+                disabled={!round.length}
                 onChange={(e) =>
                   setPrintSelection((previous) =>
                     e.target.checked
@@ -357,8 +358,8 @@ export function StudyReel({
           </p>
           {deckId && !round.length && (
             <p>
-              No new or due cards remain in this deck.{" "}
-              {Number.isFinite(nextDue)
+              No cards match this review selection.{" "}
+              {filter === "due" && Number.isFinite(nextDue)
                 ? "Next review: " + new Date(nextDue).toLocaleString() + "."
                 : "Choose another subject or system."}
             </p>
@@ -389,7 +390,10 @@ export function StudyReel({
             )}
             <button
               className="button button-secondary"
-              onClick={() => startRound(slides.map((_, i) => i))}
+              onClick={() => {
+                setFilter("all");
+                startRound(slides.map((_, i) => i));
+              }}
             >
               Try all cards again
             </button>
@@ -610,12 +614,16 @@ export function StudyReel({
             Print this complete foldable deck / download PDF
           </a>{" "}
           ·{" "}
-          <a
-            href={`/study/print?scope=${encodeURIComponent(subject)}&module=${encodeURIComponent(deckId)}&cards=${round.join(",")}`}
-          >
-            Print this review selection
-          </a>{" "}
-          ·{" "}
+          {round.length > 0 && (
+            <>
+              <a
+                href={`/study/print?scope=${encodeURIComponent(subject)}&module=${encodeURIComponent(deckId)}&cards=${round.join(",")}`}
+              >
+                Print this review selection
+              </a>{" "}
+              ·{" "}
+            </>
+          )}
           <a href={`/study/print?scope=${encodeURIComponent(subject)}`}>
             Export the complete available subject
           </a>
