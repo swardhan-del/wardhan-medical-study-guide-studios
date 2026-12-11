@@ -54,6 +54,7 @@ test("flashcards genuinely reveal, schedule, restore, filter and navigate", asyn
   await expect(
     reel.getByRole("heading", { name: seed.cards[0].prompt, exact: true }),
   ).toBeVisible();
+  await reel.getByRole("combobox", { name: "Review cards", exact: true }).selectOption("all");
   await reel
     .getByRole("combobox", { name: "Jump to card", exact: true })
     .selectOption("2");
@@ -80,6 +81,60 @@ test("flashcards genuinely reveal, schedule, restore, filter and navigate", asyn
     .getByLabel("Low-energy mode: show illustrated answers", { exact: true })
     .check();
   await expect(answer).toBeVisible();
+});
+
+test("review filters keep jump, shuffle and print selection within the current round", async ({ page }, testInfo) => {
+  await page.addInitScript(({ ids }) => {
+    const now = Date.now();
+    const review = (rating: string, dueAt: number) => ({ rating, at: now - 1000, dueAt, interval: 86400000, reviews: 1 });
+    localStorage.setItem("wardhan-learning:v1", JSON.stringify({ version: 2, recall: {
+      [ids[0]]: review("good", now + 86400000),
+      [ids[1]]: review("again", now - 1000),
+      [ids[2]]: review("hard", now + 86400000),
+    } }));
+  }, { ids: seed.cards.map((card) => card.id) });
+  await page.goto(route);
+  const reel = page.locator("#recap");
+  await openDeckControls(page);
+  const filter = reel.getByRole("combobox", { name: "Review cards", exact: true });
+  const jump = reel.getByRole("combobox", { name: "Jump to card", exact: true });
+  await expect.poll(() => jump.locator("option").evaluateAll((options) => options.map((o) => (o as HTMLOptionElement).value))).toEqual(["1"]);
+  await filter.selectOption("missed");
+  await expect.poll(() => jump.locator("option").evaluateAll((options) => options.map((o) => (o as HTMLOptionElement).value))).toEqual(["1", "2"]);
+  await jump.selectOption("2");
+  await expect(reel.getByRole("heading", { name: seed.cards[2].prompt, exact: true })).toBeVisible();
+  await expect(reel.getByText("Prompt 2 of 2", { exact: true })).toBeVisible();
+  await filter.selectOption("missed");
+  await reel.getByRole("button", { name: "Shuffle deck", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  expect((await jump.locator("option").evaluateAll((options) => options.map((o) => (o as HTMLOptionElement).value))).sort()).toEqual(["1", "2"]);
+  const print = reel.getByRole("link", { name: "Print this review selection", exact: true });
+  const selected = new URL((await print.getAttribute("href"))!, "https://example.test").searchParams.get("cards")!.split(",").sort();
+  expect(selected).toEqual(["1", "2"]);
+  const preview = await page.context().newPage();
+  await preview.goto((await print.getAttribute("href"))!);
+  await expect(preview.getByText(/^2 selected cards\./)).toBeVisible();
+  await expect(preview.getByRole("heading", { name: seed.cards[0].prompt, exact: true })).toHaveCount(0);
+  await expect(preview.getByRole("heading", { name: seed.cards[1].prompt, exact: true })).toBeVisible();
+  await preview.close();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("wardhan-learning:v1")!));
+  expect(Object.values(saved.recall).map((review) => (review as { reviews: number }).reviews)).toEqual([1, 1, 1]);
+  expect(saved.examAttempts ?? []).toEqual([]);
+  await filter.selectOption("new");
+  await expect(reel.getByText(/^No cards match this review selection\./)).toBeVisible();
+  await expect(jump).toBeDisabled();
+  await expect(jump).toHaveValue("");
+  await expect(print).toHaveCount(0);
+  await expect(reel.getByRole("button", { name: "Random card", exact: true })).toBeDisabled();
+  await expect(reel.getByLabel("Include this card in my custom print selection", { exact: true })).toBeDisabled();
+  await page.setViewportSize({ width: 320, height: 844 });
+  await expect(page.locator("body")).toHaveJSProperty("scrollWidth", 320);
+  expect((await new AxeBuilder({ page }).include("#recap").analyze()).violations).toEqual([]);
+  await page.screenshot({ path: testInfo.outputPath("empty-filter-320.png") });
+  await reel.getByRole("button", { name: "Try all cards again", exact: true }).click();
+  await expect(filter).toHaveValue("all");
+  await expect.poll(() => jump.locator("option").evaluateAll((options) => options.map((o) => (o as HTMLOptionElement).value))).toEqual(["0", "1", "2"]);
+  await expect(reel.getByText("Prompt 1 of 3", { exact: true })).toBeVisible();
 });
 
 test("adaptive mistakes change the next question and reload never double-counts a submitted attempt", async ({
