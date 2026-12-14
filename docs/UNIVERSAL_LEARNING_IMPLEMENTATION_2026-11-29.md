@@ -1,5 +1,13 @@
 # Universal interactive medical learning — implementation and recovery checkpoint
 
+## 14 December: illustrated revision after an examination
+
+The completed or expired examination review now reuses the existing targeted-recall panel for objectively incorrect answers, including rounds with delayed feedback. Students can reveal the existing model answer, explanation and registered lesson illustration, conceal them again, and schedule the uniquely matched canonical flashcard in ten minutes. Practice-time targeted recall uses the same illustrated panel. Lesson visuals remain lesson context; they are not newly authored question-specific specimens or misconception maps. Entries without registered visuals retain the explicit coverage notice.
+
+Delayed rounds do not expose this panel before completion. Correct and unassessed responses do not become missed-concept cards. Ambiguous or absent prompt/key matches retain the existing no-schedule fallback. Reviewing and scheduling preserve examination records, answer keys and objective scores; no content IDs, progress schema, medical content, public-rights decisions or source originals change. No second bank or adaptive engine was introduced.
+
+Local verification: 199 unit tests, lint, typecheck, content/release/privacy validation and production build passed. The complete interactive-workspace suite passed 30 Chromium and 30 WebKit desktop/mobile checks, including the shared review across all ten currently released subject tracks; exact final hosted/CI/release evidence belongs in the dated outcome report. Keyboard reveal/conceal, Axe, mobile overflow, exact-card scheduling, reload persistence, unchanged attempts and correct-answer exclusion were checked. Mobile output was visually inspected. These are automated/emulated tests, not actual-device or qualified academic review. The full curriculum and remaining recovery requirements below stay partial.
+
 ## Scope and honest completion boundary
 
 This implements reusable learning tools in the existing Wardhan Medical Study Guide Studios repository. The owner's new specification calls it Northern Medical Study Guide; the existing public brand, domain and identity are preserved. This is an engineering increment, **not completion of the full universal medical curriculum**. No academic-year, semester, examination, week or lecture assignment is invented. No restricted source file or private flashcard PDF is imported. Existing originals, prior deployments and other working copies are preserved.
