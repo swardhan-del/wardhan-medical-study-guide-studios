@@ -26,10 +26,12 @@ function TargetedRecallPanel({
   module,
   question,
   now,
+  inReview = false,
 }: {
   module: UniversalLearningModule;
   question: CheckpointDefinition;
   now: number;
+  inReview?: boolean;
 }) {
   const target = targetedRecallFor(module, question);
   const [revealed, setRevealed] = useState(false);
@@ -37,6 +39,7 @@ function TargetedRecallPanel({
   const { data, persistent } = useLearning();
   const review = target?.cardId ? data.recall?.[target.cardId] : undefined;
   const scheduled = !!review && review.rating === "again" && review.dueAt > now;
+  const Heading = inReview ? "h5" : "h3";
   if (!target) return null;
 
   function schedule() {
@@ -63,7 +66,11 @@ function TargetedRecallPanel({
       data-remediation-question={question.id}
       data-remediation-card={target.cardId ?? undefined}
     >
-      <h3 id={id + "-title"}>Targeted recall before another question</h3>
+      <Heading id={id + "-title"}>
+        {inReview
+          ? "Revisit this missed concept"
+          : "Targeted recall before another question"}
+      </Heading>
       <p>{target.prompt}</p>
       <button
         className="button button-secondary"
@@ -76,6 +83,12 @@ function TargetedRecallPanel({
       <div id={id + "-answer"} hidden={!revealed}>
         <p>{target.answer}</p>
         <p>{target.explanation}</p>
+        {revealed && (
+          <>
+            <p className="muted-note">Visual context from this lesson</p>
+            <UniversalIllustration illustration={module.illustration} />
+          </>
+        )}
       </div>
       {target.cardId && (
         <div className="action-row">
@@ -96,10 +109,13 @@ function TargetedRecallPanel({
         </div>
       )}
       <p>
-        Explain the relationship without looking, then try the next available
-        example. Reading or scheduling this card does not add a correct answer.
+        Explain the relationship without looking, then compare with the model
+        and lesson visual. Reading or scheduling this card does not add a
+        correct answer.
       </p>
-      <a href={module.href}>Full illustrated teaching and sources</a>
+      {!inReview && (
+        <a href={module.href}>Full illustrated teaching and sources</a>
+      )}
     </section>
   );
 }
@@ -400,6 +416,14 @@ export function UniversalExamination({
                       <CheckpointFeedback
                         question={item.question}
                         evaluation={evaluation}
+                      />
+                    )}
+                    {a.correct === false && (
+                      <TargetedRecallPanel
+                        module={item.module}
+                        question={item.question}
+                        now={now}
+                        inReview
                       />
                     )}
                     <a href={item.module.href}>Full teaching and sources</a>

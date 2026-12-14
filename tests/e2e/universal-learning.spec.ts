@@ -219,6 +219,89 @@ test("delayed feedback conceals correctness until the examination review", async
   await expect(page.locator('[data-feedback="incorrect"]')).toBeVisible();
 });
 
+test("end-of-exam revision reveals the lesson visual and schedules the exact missed card without changing scores", async ({ page }, testInfo) => {
+  await page.goto(route + "&mode=exam");
+  await page.getByRole("combobox", { name: "Feedback", exact: true }).selectOption("delayed");
+  await page.getByRole("button", { name: "Start adaptive round", exact: true }).click();
+  const first = seed.questions.find((q) => q.type === "single")!;
+  if (first.type !== "single") throw Error("fixture");
+  await page.getByRole("radio", { name: first.options[1].text, exact: true }).check();
+  await page.getByRole("button", { name: "Check Answer and Continue →", exact: true }).click();
+  await expect(page.locator("[data-remediation-question]")).toHaveCount(0);
+  await page.getByRole("button", { name: "Finish and review", exact: true }).click();
+
+  const panel = page.locator("[data-remediation-question]");
+  const answer = panel.locator('[id$="-answer"]');
+  await expect(panel).toHaveAttribute("data-remediation-question", first.id);
+  await expect(panel).toHaveAttribute("data-remediation-card", seed.cards[0].id);
+  await expect(panel.getByRole("heading", { name: "Revisit this missed concept", exact: true })).toBeVisible();
+  await expect(answer).toBeHidden();
+  await expect(panel.locator("figure")).toHaveCount(0);
+  const attempts = await page.evaluate(() => JSON.parse(localStorage.getItem("wardhan-learning:v1")!).examAttempts);
+  await panel.getByRole("button", { name: "Reveal recall answer", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  await expect(answer).toBeVisible();
+  await expect(answer).toContainText(first.options[first.answer].text);
+  await expect(answer).toContainText(first.mechanism);
+  await expect(answer.locator("figure")).toContainText("0.168");
+  await panel.getByRole("button", { name: "Hide recall answer", exact: true }).click();
+  await expect(answer).toBeHidden();
+  await expect(panel.locator("figure")).toHaveCount(0);
+  await panel.getByRole("button", { name: "Reveal recall answer", exact: true }).click();
+  await panel.getByRole("button", { name: "Review this card in 10 minutes", exact: true }).click();
+  await expect(panel.getByRole("button", { name: "Review this card in 10 minutes", exact: true })).toBeDisabled();
+  const before = await page.evaluate(() => JSON.parse(localStorage.getItem("wardhan-learning:v1")!));
+  expect(before.examAttempts).toEqual(attempts);
+  expect(before.recall[seed.cards[0].id].dueAt - before.recall[seed.cards[0].id].at).toBe(600000);
+  expect(before.recall[seed.cards[0].id].reviews).toBe(1);
+  expect(Object.keys(before.recall)).toEqual([seed.cards[0].id]);
+  expect((await new AxeBuilder({ page }).include("[data-remediation-question]").analyze()).violations).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  await page.screenshot({ path: testInfo.outputPath("illustrated-exam-revision.png") });
+  await page.reload();
+  await expect(panel.getByRole("heading", { name: "Revisit this missed concept", exact: true })).toBeVisible();
+  await expect(answer).toBeHidden();
+  await expect(panel.getByRole("button", { name: "Review this card in 10 minutes", exact: true })).toBeDisabled();
+  const after = await page.evaluate(() => JSON.parse(localStorage.getItem("wardhan-learning:v1")!));
+  expect(after.examAttempts).toEqual(attempts);
+  expect(after.recall).toEqual(before.recall);
+});
+
+test("correct examination answers do not create missed-concept revision panels", async ({ page }) => {
+  await page.goto(route + "&mode=exam");
+  await page.getByRole("button", { name: "Start adaptive round", exact: true }).click();
+  const first = seed.questions.find((q) => q.type === "single")!;
+  if (first.type !== "single") throw Error("fixture");
+  await page.getByRole("radio", { name: first.options[first.answer].text, exact: true }).check();
+  await page.getByRole("button", { name: "Check Answer and Continue →", exact: true }).click();
+  await page.getByRole("button", { name: "Finish and review", exact: true }).click();
+  await expect(page.locator('[data-feedback="correct"]')).toBeVisible();
+  await expect(page.locator("[data-remediation-question]")).toHaveCount(0);
+});
+
+test("the shared missed-concept review works across all ten released subject tracks", async ({ page }) => {
+  for (const subject of adaptiveSubjects) {
+    await page.goto(`/study/session?scope=${subject.id}&mode=exam`);
+    await page.getByRole("combobox", { name: "Question format", exact: true }).selectOption("single");
+    await page.getByRole("button", { name: "Start adaptive round", exact: true }).click();
+    const prompt = await page.locator("fieldset legend").innerText();
+    const item = modulesForStudy(subject.id).flatMap(module => module.questions.map(question => ({ module, question }))).find(item => item.question.prompt === prompt);
+    if (!item || item.question.type !== "single") throw Error(subject.id + ": missing source fixture");
+    const wrong = item.question.options[(item.question.answer + 1) % item.question.options.length];
+    await page.getByRole("radio", { name: wrong.text, exact: true }).check();
+    await page.getByRole("button", { name: "Check Answer and Continue →", exact: true }).click();
+    await page.getByRole("button", { name: "Finish and review", exact: true }).click();
+    const panel = page.locator("[data-remediation-question]");
+    await expect(panel).toHaveAttribute("data-remediation-question", item.question.id);
+    await expect(panel.locator("figure")).toHaveCount(0);
+    await panel.getByRole("button", { name: "Reveal recall answer", exact: true }).click();
+    await expect(panel).toContainText(item.question.options[item.question.answer].text);
+    if (item.module.illustration) await expect(panel.locator("figure")).toBeVisible();
+    else await expect(panel.getByText(/no reusable illustration registered/)).toBeVisible();
+    await expect(page.getByRole("link", { name: "Full teaching and sources", exact: true })).toHaveAttribute("href", item.module.href);
+  }
+});
+
 test("transfer errors reveal the correct recall card and schedule it without changing exam scores", async ({ page }, testInfo) => {
   await page.goto(route + "&mode=exam");
   await page.getByRole("button", { name: "Start adaptive round", exact: true }).click();
@@ -238,10 +321,12 @@ test("transfer errors reveal the correct recall card and schedule it without cha
   await expect(panel).not.toContainText(seed.cards[0].prompt);
   const answer = panel.locator('[id$="-answer"]');
   await expect(answer).toBeHidden();
+  await expect(panel.locator("figure")).toHaveCount(0);
   await panel.getByRole("button", { name: "Reveal recall answer", exact: true }).focus();
   await page.keyboard.press("Enter");
   await expect(answer).toBeVisible();
   await expect(answer).toContainText(transfer.options[transfer.answer].text);
+  await expect(answer.locator("figure")).toContainText("0.168");
   await panel.getByRole("button", { name: "Hide recall answer", exact: true }).click();
   await expect(answer).toBeHidden();
   await panel.getByRole("button", { name: "Reveal recall answer", exact: true }).click();
