@@ -7119,6 +7119,190 @@
         "compare": [],
         "next": []
       }
+    },
+    {
+      "lessonId": "innate-adaptive",
+      "title": "Innate and adaptive immunity",
+      "subject": "genetics",
+      "topic": "Innate and adaptive immunity",
+      "slug": "innate-adaptive",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "IA1: Classify physical, mechanical and chemical barriers and predict the consequence of a breach.",
+        "IA2: Distinguish the principal roles of phagocytes, dendritic cells, NK cells, B cells and T cells.",
+        "IA3: Distinguish microbial patterns from damage-associated signals and locate their recognition.",
+        "IA4: Trace recognition, leukocyte recruitment, engulfment and intracellular killing as separate processes.",
+        "IA5: Explain the relationship between cytokines and chemokines using one example of each.",
+        "IA6: Explain how an activated dendritic cell connects tissue recognition with naive-T-cell priming."
+      ],
+      "sources": [
+        {
+          "title": "[1] Janeway et al., Immunobiology, 5th ed. (2001): The front line of host defense, §§2-1–2-4",
+          "publisherOrAuthor": "Janeway et al.; Garland Science",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK27105/",
+          "accessedAt": "2026-12-18",
+          "sourceType": "textbook"
+        },
+        {
+          "title": "[2] Janeway et al., Receptors of the innate immune system, §§2-15–2-18",
+          "publisherOrAuthor": "Janeway et al.; Garland Science",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK27129/",
+          "accessedAt": "2026-12-18",
+          "sourceType": "textbook"
+        },
+        {
+          "title": "[3] Chen et al. (2025), Pattern recognition receptors: function, regulation and therapeutic potential, PRR families and DAMP recognition",
+          "publisherOrAuthor": "Chen et al.; Signal Transduction and Targeted Therapy",
+          "url": "https://doi.org/10.1038/s41392-025-02264-1",
+          "accessedAt": "2026-12-18",
+          "sourceType": "research"
+        },
+        {
+          "title": "[4] Janeway et al., Induced innate responses to infection, §§2-19–2-28",
+          "publisherOrAuthor": "Janeway et al.; Garland Science",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK27122/",
+          "accessedAt": "2026-12-18",
+          "sourceType": "textbook"
+        },
+        {
+          "title": "[5] Janeway et al., The course of the adaptive response to infection, §§10-3–10-6",
+          "publisherOrAuthor": "Janeway et al.; Garland Science",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK27125/",
+          "accessedAt": "2026-12-18",
+          "sourceType": "textbook"
+        },
+        {
+          "title": "[6] Janeway et al., The components of the immune system, §§1-1–1-2",
+          "publisherOrAuthor": "Janeway et al.; Garland Science",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK27092/",
+          "accessedAt": "2026-12-18",
+          "sourceType": "textbook"
+        },
+        {
+          "title": "[7] Delves, Merck Manual (updated September 2026): Acquired immunity, T-cell roles",
+          "publisherOrAuthor": "Peter J. Delves; Merck Manual",
+          "url": "https://www.merckmanuals.com/home/immune-disorders/biology-of-the-immune-system/acquired-immunity",
+          "accessedAt": "2026-12-18",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison uses the existing StudyVisual renderer. No imported artwork. Scientific and editorial visual approval of this exact version remains pending; public-safe artwork provenance is documented separately in the batch report.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Independent qualified immunology review of the exact adapted text, questions and comparison is pending.",
+        "AI-assisted source and editorial checking is not independent specialist approval.",
+        "The 2001 public textbook is a foundational reference, not a current edition claim; 2025 PRR review supplements recognition and regulation.",
+        "Semmelweis semester II 2026/27 topic mapping remains provisional; current course page has no detailed syllabus.",
+        "Focused teaching only; detailed mucosal immunity, vaccination, immune deficiencies and advanced immunopathology remain separate work."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [
+          "cell-junctions",
+          "blood-marrow"
+        ],
+        "related": [
+          "lymphoid-organs",
+          "antigen-presentation",
+          "complement"
+        ],
+        "compare": [],
+        "next": [
+          "immune-response-to-infection"
+        ]
+      }
+    },
+    {
+      "lessonId": "immune-response-to-infection",
+      "title": "Immune responses to infection: matching immune mechanisms to pathogen location",
+      "subject": "genetics",
+      "topic": "Immune responses to infection: matching immune mechanisms to pathogen location",
+      "slug": "immune-response-to-infection",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "IR1: Infer which recognition signals and effectors can access a stated extracellular, vesicular or cytosolic target.",
+        "IR2: Distinguish antibody neutralisation, opsonisation, complement effects and phagocyte killing.",
+        "IR3: Compare NK-cell cytotoxicity, CD8-T-cell cytotoxicity and helper-driven macrophage activation.",
+        "IR4: Explain how a change of compartment or biological context changes a predicted response.",
+        "IR5: Distinguish pathogen control from immune-mediated tissue injury in a fictional scenario."
+      ],
+      "sources": [
+        {
+          "title": "[1] Janeway et al., Immunobiology, 5th ed. (2001): The course of the adaptive response to infection, effector recruitment and location",
+          "publisherOrAuthor": "Janeway et al.; Garland Science",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK27125/",
+          "accessedAt": "2026-12-18",
+          "sourceType": "textbook"
+        },
+        {
+          "title": "[2] Janeway et al., Induced innate responses to infection, interferons and NK cells",
+          "publisherOrAuthor": "Janeway et al.; Garland Science",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK27122/",
+          "accessedAt": "2026-12-18",
+          "sourceType": "textbook"
+        },
+        {
+          "title": "[3] Janeway et al., Glossary, neutralisation and opsonisation",
+          "publisherOrAuthor": "Janeway et al.; Garland Science",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK10759/",
+          "accessedAt": "2026-12-18",
+          "sourceType": "textbook"
+        },
+        {
+          "title": "[4] Janeway et al., T Cell-Mediated Immunity, §§8-21–8-29: cytotoxicity and macrophage activation",
+          "publisherOrAuthor": "Janeway et al.; Garland Science",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK10762/",
+          "accessedAt": "2026-12-18",
+          "sourceType": "textbook"
+        },
+        {
+          "title": "[5] Chen et al. (2025), Pattern recognition receptors: immune regulation and tissue injury",
+          "publisherOrAuthor": "Chen et al.; Signal Transduction and Targeted Therapy",
+          "url": "https://doi.org/10.1038/s41392-025-02264-1",
+          "accessedAt": "2026-12-18",
+          "sourceType": "research"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison uses the existing StudyVisual renderer. No imported artwork. Scientific and editorial visual approval of this exact version remains pending; public-safe artwork provenance is documented separately in the batch report.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Independent qualified immunology review of the exact adapted text, questions and comparison is pending.",
+        "AI-assisted source and editorial checking is not independent specialist approval.",
+        "The 2001 public textbook is a foundational reference, not a current edition claim; 2025 PRR review supplements recognition and regulation.",
+        "Semmelweis semester II 2026/27 topic mapping remains provisional; current course page has no detailed syllabus.",
+        "Focused teaching only; detailed mucosal immunity, vaccination, immune deficiencies and advanced immunopathology remain separate work."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [
+          "innate-adaptive",
+          "antigen-presentation"
+        ],
+        "related": [
+          "innate-adaptive",
+          "antigen-presentation",
+          "complement",
+          "lymphoid-organs"
+        ],
+        "compare": [],
+        "next": []
+      }
     }
   ]
 }

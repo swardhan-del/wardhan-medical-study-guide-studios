@@ -1042,9 +1042,35 @@
     "checkedAt": "2026-09-07"
   },
   "innate-adaptive": {
-    "title": "OpenStax: T lymphocyte activation and antigen presentation",
-    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types",
-    "checkedAt": "2026-09-07"
+    "title": "[1] Janeway et al., Immunobiology, 5th ed. (2001): The front line of host defense, §§2-1–2-4",
+    "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK27105/",
+    "checkedAt": "2026-12-18",
+    "supportingReferences": [
+      {
+        "title": "[2] Janeway et al., Receptors of the innate immune system, §§2-15–2-18",
+        "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK27129/"
+      },
+      {
+        "title": "[3] Chen et al. (2025), Pattern recognition receptors: function, regulation and therapeutic potential, PRR families and DAMP recognition",
+        "url": "https://doi.org/10.1038/s41392-025-02264-1"
+      },
+      {
+        "title": "[4] Janeway et al., Induced innate responses to infection, §§2-19–2-28",
+        "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK27122/"
+      },
+      {
+        "title": "[5] Janeway et al., The course of the adaptive response to infection, §§10-3–10-6",
+        "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK27125/"
+      },
+      {
+        "title": "[6] Janeway et al., The components of the immune system, §§1-1–1-2",
+        "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK27092/"
+      },
+      {
+        "title": "[7] Delves, Merck Manual (updated September 2026): Acquired immunity, T-cell roles",
+        "url": "https://www.merckmanuals.com/home/immune-disorders/biology-of-the-immune-system/acquired-immunity"
+      }
+    ]
   },
   "antigen-presentation": {
     "title": "TCR and CD28 Concomitant Stimulation Elicits a Distinctive Calcium Response in Naive T Cells",
@@ -3292,5 +3318,28 @@
     "title": "OpenStax Anatomy and Physiology 2e: accessory digestive organs",
     "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
     "checkedAt": "2026-11-29"
+  },
+  "immune-response-to-infection": {
+    "title": "[1] Janeway et al., Immunobiology, 5th ed. (2001): The course of the adaptive response to infection, effector recruitment and location",
+    "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK27125/",
+    "checkedAt": "2026-12-18",
+    "supportingReferences": [
+      {
+        "title": "[2] Janeway et al., Induced innate responses to infection, interferons and NK cells",
+        "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK27122/"
+      },
+      {
+        "title": "[3] Janeway et al., Glossary, neutralisation and opsonisation",
+        "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK10759/"
+      },
+      {
+        "title": "[4] Janeway et al., T Cell-Mediated Immunity, §§8-21–8-29: cytotoxicity and macrophage activation",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK10762/"
+      },
+      {
+        "title": "[5] Chen et al. (2025), Pattern recognition receptors: immune regulation and tissue injury",
+        "url": "https://doi.org/10.1038/s41392-025-02264-1"
+      }
+    ]
   }
 }

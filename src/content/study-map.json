@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-04",
+  "updatedAt": "2026-12-18",
   "groups": [
     {
       "id": "physiology-membrane-foundations",
@@ -1593,8 +1593,8 @@
         {
           "id": "genetics-immunology-22-11",
           "title": "Innate barriers and recognition",
-          "href": null,
-          "status": "planned"
+          "href": "/library/innate-adaptive",
+          "status": "introduction-available"
         },
         {
           "id": "genetics-immunology-22-12",
@@ -1605,8 +1605,8 @@
         {
           "id": "genetics-immunology-22-13",
           "title": "Inflammation and cytokines",
-          "href": null,
-          "status": "planned"
+          "href": "/library/innate-adaptive",
+          "status": "introduction-available"
         },
         {
           "id": "genetics-immunology-22-14",
@@ -1661,6 +1661,12 @@
           "title": "Immunological laboratory methods",
           "href": null,
           "status": "planned"
+        },
+        {
+          "id": "immunology-infection-location",
+          "title": "Immune responses to infection: pathogen location",
+          "href": "/library/immune-response-to-infection",
+          "status": "introduction-available"
         }
       ]
     },
