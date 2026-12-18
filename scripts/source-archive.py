@@ -266,6 +266,8 @@ def crosswalk(snapshot, curation, checkout):
 
 def report_fingerprint(checkout):
     digest = hashlib.sha256()
+    # Existing quality checks use today's date for review deadlines/evidence.
+    digest.update(dt.datetime.now(dt.timezone.utc).date().isoformat().encode())
     for folder in ['src/content', 'src/lib', 'scripts']:
         for path in sorted((checkout / folder).rglob('*')):
             if path.is_file() and not path.is_symlink() and path.suffix in {'.json', '.ts', '.mjs', '.py'}:

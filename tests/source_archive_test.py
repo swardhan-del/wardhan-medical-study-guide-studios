@@ -1,5 +1,6 @@
 """Synthetic files only; no private archive is needed by CI."""
 import hashlib
+import datetime as dt
 import importlib.util
 import json
 import os
@@ -71,6 +72,16 @@ class ArchiveTests(unittest.TestCase):
         result = self.scan(budget=len(b'edition'), priority_paths={str(priority.relative_to(self.root))})
         self.assertEqual(next(r for r in result['records'] if r['path'].endswith('z_curated.pdf'))['hashStatus'], 'verified-current-bytes')
         self.assertEqual(next(r for r in result['records'] if r['path'].endswith('Revision_2.pdf'))['hashStatus'], 'hash-budget-deferred')
+
+    def test_quality_report_cache_expires_when_review_deadlines_advance(self):
+        first = archive.report_fingerprint(self.checkout)
+        now = dt.datetime.now(dt.timezone.utc)
+        class Tomorrow(dt.datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return now + dt.timedelta(days=1)
+        with patch.object(archive.dt, 'datetime', Tomorrow):
+            self.assertNotEqual(first, archive.report_fingerprint(self.checkout))
 
     def test_symlinks_admin_and_code_are_excluded(self):
         (self.subject / 'escape.pdf').symlink_to(self.file)
