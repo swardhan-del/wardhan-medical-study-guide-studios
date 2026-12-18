@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { qualityLessons, lessonQuality, reviewEvidence, qualityAllowsIndexing } from "../src/lib/lesson-quality.ts";
 import { validateQuality, explainedQuestions, containsPrivateReference, resolvedLinks, validDate } from "../src/lib/content-quality.ts";
+import { buildCoverage } from "./report-curriculum.mjs";
 const read = file => JSON.parse(readFileSync(file, "utf8"));
 const baseline = read("src/content/lesson-quality-legacy.json");
 const today = new Date().toISOString().slice(0, 10);
@@ -71,6 +72,9 @@ const report = [`# Content quality report — ${today}`, "", `${rows.length} nat
 mkdirSync("output/phase-eleven", { recursive: true });
 writeFileSync("output/phase-eleven/content-quality-report.md", report);
 writeFileSync("output/phase-eleven/content-quality-report.json", JSON.stringify({ date: today, rows, errors }, null, 2) + "\n");
+const coverage = buildCoverage();
+writeFileSync("output/phase-eleven/curriculum-coverage.json", JSON.stringify(coverage, null, 2) + "\n");
+console.log(`Curriculum report: ${coverage.subjects.length} subject scopes; ${coverage.nearDuplicateCandidates.length} prompt-similarity candidates need editorial triage (not validation failures).`);
 for (const [name, items] of groups) console.log(`${name}: ${items.length}`);
 console.log("Report: output/phase-eleven/content-quality-report.md");
 if (errors.length) { console.error(errors.join("\n")); process.exitCode = 1; }
