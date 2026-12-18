@@ -76,8 +76,11 @@ test('printable revision uses the same comparison and includes descriptions when
 test('interactive microscopy retains stage navigation and questions when the specimen cannot load',async({page})=>{
  await page.route(url=>url.pathname.startsWith('/_next/image'),route=>route.abort());
  await page.goto('/library/epithelia');
+ // Wait for the existing client readiness signal before exercising stage controls.
+ await expect(page.getByRole('button',{name:'Save to My Study: Epithelia and glands: identify structure and explain development',exact:true})).toBeEnabled();
  const lesson=page.locator('#microscope-sequence:visible');
  await lesson.getByRole('button',{name:'3. Real section A',exact:true}).click();
+ await expect(lesson.getByRole('button',{name:'3. Real section A',exact:true})).toHaveAttribute('aria-pressed','true');
  await expect(lesson.locator('.visual-image-fallback')).toContainText('Image unavailable.');
  await expect(lesson.getByRole('radio').first()).toBeVisible();
  await expect(lesson.locator('[data-visual-standard] figcaption')).toContainText('Source magnification');
