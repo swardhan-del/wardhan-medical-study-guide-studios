@@ -13,6 +13,77 @@ async function openDeckControls(page: Page) {
     await panel.locator("summary").click();
 }
 
+for (const timing of ["due", "future"]) {
+  test(`scheduled dashboard ${timing} review opens its exact concealed card`, async ({ page }, testInfo) => {
+    await page.goto(route + "&mode=dashboard");
+    const before = await page.evaluate(({ ids, timing }) => {
+      const at = Date.now() - 1000;
+      const recall = Object.fromEntries(ids.map((id) => [id, { rating: "good", at, dueAt: at + (timing === "due" ? -1000 : 86400000), interval: 86400000, reviews: 1 }]));
+      const data = { version: 2, recall, examAttempts: [] };
+      localStorage.setItem("wardhan-learning:v1", JSON.stringify(data));
+      return recall;
+    }, { ids: seed.cards.map(c => c.id), timing });
+    await page.reload();
+    const scheduledLinks = page.locator('section[aria-labelledby="universal-performance-title"] a[href*="mode=flashcards"]');
+    const link = scheduledLinks.nth(1);
+    const href = new URL((await link.getAttribute("href"))!, "http://localhost");
+    expect(href.searchParams.get("card")).toBe(seed.cards[1].id);
+    expect(href.searchParams.get("system")).toBe("urinary");
+    await link.focus();
+    await page.keyboard.press("Enter");
+    const reel = page.locator("#recap"), answer = reel.locator('[id$="-answer"]');
+    await expect(reel.getByRole("heading", { name: seed.cards[1].prompt, exact: true })).toBeVisible();
+    await expect(answer).toBeHidden();
+    await openDeckControls(page);
+    await expect(reel.getByRole("combobox", { name: "Review cards", exact: true })).toHaveValue("all");
+    await expect(reel.getByRole("combobox", { name: "Jump to card", exact: true })).toHaveValue("1");
+    await reel.getByRole("button", { name: "Reveal answer", exact: true }).click();
+    await expect(answer).toContainText(seed.cards[1].answer);
+    await expect(answer).toContainText(seed.cards[1].explanation);
+    await expect(reel.locator("figure")).toContainText("0.168");
+    await answer.locator("summary").filter({ hasText: "Sources and scope" }).click();
+    await expect(answer.getByRole("link").first()).toHaveAttribute("href", seed.cards[1].source.find(source => source.url)!.url!);
+    await reel.getByRole("button", { name: "Again · 10 minutes", exact: true }).click();
+    const after = await page.evaluate(() => JSON.parse(localStorage.getItem("wardhan-learning:v1")!));
+    expect(after.recall[seed.cards[0].id]).toEqual(before[seed.cards[0].id]);
+    expect(after.recall[seed.cards[1].id].rating).toBe("again");
+    expect(after.recall[seed.cards[1].id].reviews).toBe(2);
+    expect(after.examAttempts).toEqual([]);
+    await page.reload();
+    await expect(reel.getByRole("heading", { name: seed.cards[1].prompt, exact: true })).toBeVisible();
+    await expect(answer).toBeHidden();
+    if (testInfo.project.name.includes("mobile")) await page.setViewportSize({ width: 320, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    expect((await new AxeBuilder({ page }).include("#recap").analyze()).violations).toEqual([]);
+    await page.screenshot({ path: testInfo.outputPath(`scheduled-${timing}.png`) });
+    // Reopening the same saved card must also conceal a previously revealed answer.
+    await reel.getByRole("button", { name: "Reveal answer", exact: true }).click();
+    await page.getByRole("button", { name: "Performance dashboard", exact: true }).click();
+    await page.locator('a[href*="card=' + encodeURIComponent(seed.cards[1].id) + '"]').click();
+    await expect(reel.getByRole("heading", { name: seed.cards[1].prompt, exact: true })).toBeVisible();
+    await expect(answer).toBeHidden();
+    // Another scheduled card in the same topic must replace the current one.
+    await page.getByRole("button", { name: "Performance dashboard", exact: true }).click();
+    await page.locator('a[href*="card=' + encodeURIComponent(seed.cards[2].id) + '"]').click();
+    await expect(reel.getByRole("heading", { name: seed.cards[2].prompt, exact: true })).toBeVisible();
+    await expect(answer).toBeHidden();
+  });
+}
+
+test("scheduled card routing respects every released subject and rejects mismatched IDs", async ({ page }) => {
+  for (const subject of adaptiveSubjects) {
+    const deck = modulesForStudy(subject.id).find(m => m.cards.length > 1)!;
+    const params = new URLSearchParams({ scope: subject.id, module: deck.id, card: deck.cards[1].id });
+    await page.goto("/study/session?" + params);
+    await expect(page.locator("#recap").getByRole("heading", { name: deck.cards[1].prompt, exact: true })).toBeVisible();
+    await expect(page.locator('#recap [id$="-answer"]')).toBeHidden();
+  }
+  await page.goto(route + "&module=" + encodeURIComponent(seed.id) + "&card=not-a-card");
+  await expect(page.locator("#recap").getByRole("heading", { name: seed.cards[0].prompt, exact: true })).toBeVisible();
+  await page.goto(route + "&module=" + encodeURIComponent(seed.id) + "&card=" + encodeURIComponent(modulesForStudy("anatomy")[0].cards[0].id));
+  await expect(page.locator("#recap").getByRole("heading", { name: seed.cards[0].prompt, exact: true })).toBeVisible();
+});
+
 test("flashcards genuinely reveal, schedule, restore, filter and navigate", async ({
   page,
 }) => {

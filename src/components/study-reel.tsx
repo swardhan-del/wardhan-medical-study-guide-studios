@@ -14,6 +14,7 @@ export function StudyReel({
   title,
   slides,
   deckId,
+  initialCard,
   cards,
   illustration,
   subject,
@@ -22,6 +23,7 @@ export function StudyReel({
   title: string;
   slides: { title: string; body: string; prompt?: string }[];
   deckId?: string;
+  initialCard?: string;
   cards?: RecallCard[];
   illustration?: LearningIllustration | null;
   subject?: string;
@@ -51,12 +53,23 @@ export function StudyReel({
     const due = recallQueue(ids, data.recall ?? {}, Date.now()).map((id) =>
       ids.indexOf(id),
     );
+    const requested = cards?.findIndex((card) => card.id === initialCard) ?? -1;
     queueMicrotask(() => {
-      setRound(due);
-      setIndex(0);
-      setFinished(!due.length);
+      // A scheduled link may intentionally open a future review. Keep the
+      // canonical deck order and make the complete-deck selection explicit.
+      if (requested >= 0) {
+        setFilter("all");
+        setRound(slides.map((_, i) => i));
+        setIndex(requested);
+        setFinished(false);
+      } else {
+        setRound(due);
+        setIndex(0);
+        setFinished(!due.length);
+      }
+      setRevealed(false);
     });
-  }, [deckId, ready, slides, data.recall]);
+  }, [deckId, initialCard, cards, ready, slides, data.recall]);
   const heading = useRef<HTMLHeadingElement>(null);
   const focusRequested = useRef(false);
   const id = useId();
