@@ -16,6 +16,8 @@ A dated audit folder alongside the website checkout contains the file-level meta
 
 Run `node scripts/audit-guide-sources.mjs <archive-root> <private-output.json>` to repeat the metadata census. It neither changes originals nor creates shared links. A metadata record is not a content or medical review.
 
+December 2026: this existing command now delegates to the incremental Python census, preserving the two positional arguments with a version-2 snapshot schema. It adds bounded resident-file hashing, cloud-only/deferred states, dated private history, exact-record crosswalks and a writer lock. Use `--metadata-only` for a metadata-only pass. Output must be outside both the source archive and all repositories/Dropbox. See [pipeline instructions](PLATFORM_DEVELOPMENT_2027.md).
+
 ## Validation
 
 The content test ensures unique part IDs and exactly-once lesson coverage within the correct subject. Browser checks cover all seven guide pages on desktop and mobile, printable selection, hidden answers, print-only styling, and explicit histology gaps. Build checks retain the public asset allowlist and private-path protections.

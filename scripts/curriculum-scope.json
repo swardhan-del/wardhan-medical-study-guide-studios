@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "scope": "Planning and reporting overlay. Existing routes, lesson/question IDs and optional course mappings remain authoritative. Topic lists are initial review domains, not a complete accredited curriculum.",
+  "subjects": [
+    {"id":"anatomy","title":"Macroscopic Anatomy","nativeSubject":"anatomy","domains":["Terminology and orientation","Regional anatomy","Musculoskeletal anatomy","Neuroanatomy","Sectional and imaging anatomy"]},
+    {"id":"histology","title":"Histology","nativeSubject":"histology","domains":["Microscopy and preparation","Basic tissues","Organ histology","Neurohistology","Specimen interpretation"]},
+    {"id":"embryology","title":"Embryology","lessonIds":["placenta","neurulation","thoracic-development","heart-looping-septation","fetal-circulation-transition","foregut-development","midgut-rotation","urinary-development","gonadal-duct-development","gonadal-descent","pharyngeal-arch-development","face-palate-sense-development","neural-tube-development","limb-development","axial-skeleton-development"],"domains":["Gametogenesis and fertilisation","Early development and implantation","Placenta and fetal circulation","Organogenesis","Developmental mechanisms and anomalies"]},
+    {"id":"physiology","title":"Medical Physiology","nativeSubject":"physiology","domains":["Cellular and excitable physiology","Cardiovascular and blood","Respiration","Renal and acid-base","Digestive and endocrine","Nervous and sensory systems"]},
+    {"id":"biochemistry","title":"Medical Biochemistry","nativeSubject":"biochemistry","domains":["Proteins and enzymes","Energy and metabolism","Molecular nutrition","Integrated metabolic regulation"]},
+    {"id":"cell-biology","title":"Molecular Cell Biology","nativeSubject":"cell-biology","domains":["Membranes and organelles","Gene expression","Signalling","Cell cycle and cell death"]},
+    {"id":"genetics","title":"Medical Genetics","nativeSubject":"genetics","excludeTaxonomySubject":"immunology","domains":["Inheritance and probability","Variation and genome function","Population genetics","Testing and interpretation"]},
+    {"id":"immunology","title":"Immunology","taxonomySubject":"immunology","domains":["Innate recognition","Antigen presentation and adaptive immunity","Effector mechanisms","Tolerance and immune disorders"]},
+    {"id":"biostatistics","title":"Biostatistics","nativeSubject":"biostatistics","domains":["Descriptive statistics","Probability and sampling","Estimation and inference","Study design and bias"]},
+    {"id":"biophysics","title":"Biophysics","nativeSubject":"biophysics","domains":["Mechanics and transport","Electricity and signals","Optics and imaging","Radiation and measurement"]},
+    {"id":"medical-chemistry","title":"Medical Chemistry","domains":["Chemical bonding","Solutions and equilibria","Acid-base chemistry","Organic functional groups"]},
+    {"id":"microbiology","title":"Microbiology","domains":["Microbial structure and growth","Bacteriology","Virology","Mycology and parasitology","Host-pathogen mechanisms"]},
+    {"id":"pathology","title":"Pathology","domains":["Cell injury and adaptation","Inflammation and repair","Neoplasia","Systemic pathology"]},
+    {"id":"pathophysiology","title":"Pathophysiology","domains":["Mechanisms of disease","Disordered homeostasis","Organ dysfunction","Integrated mechanism cases"]},
+    {"id":"pharmacology","title":"Pharmacology","domains":["Pharmacokinetics","Pharmacodynamics","Drug classes and mechanisms","Adverse effects and interactions"]},
+    {"id":"clinical-medicine","title":"Future Clinical Medicine","domains":["Clinical reasoning","History and examination","Diagnostic interpretation","Evidence appraisal"],"future":true}
+  ]
+}

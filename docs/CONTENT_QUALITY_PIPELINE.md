@@ -40,6 +40,8 @@ Dates and evidence must refer to the current version. Due reviews appear in the 
 
 `npm run content:check` and the production `prebuild` include the quality command, so the existing CI and Vercel build both enforce it. `npm run content:library` regenerates catalog/search data. Neither command reads the private intake. CI can run from a clean clone without private sources.
 
+The December 2026 extension reuses these adapters to save `curriculum-coverage.json` alongside the existing quality outputs. It reports sixteen international subject scopes, resource-format mappings and prompt-similarity candidates for editorial triage. It does not create another scientific/release validator or change the frozen legacy baseline. See the [development programme](PLATFORM_DEVELOPMENT_2027.md) for bounded incremental private inventory, exact-ID crosswalks, unchanged-report reuse, PR preparation and monthly comparison. The current owner directive permits draft PRs only; no automatic merge or production deployment.
+
 ## First private conversion queue
 
 The eight briefs and hashed source inventory live only in the ignored private conversion queue. Public documentation lists the intended teaching scopes, not raw file locations or source text:

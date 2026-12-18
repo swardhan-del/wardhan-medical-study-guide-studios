@@ -1,6 +1,8 @@
 # Five-year study product plan
 
-**Planning window:** November 2026 to November 2031.
+**Updated:** 18 December 2026. **Planning window:** 2027–2031. The earlier November 2026 baseline is preserved in Git history.
+
+The [audited development programme](PLATFORM_DEVELOPMENT_2027.md) and its coverage/quality matrices control the next batches. Current implementation is substantial but partial; no complete international curriculum or independent academic validation is claimed. Development proceeds through tested draft PRs, with separate owner approval for production release.
 
 All public learning is free for everyone. Lessons, interactive models, practice and local progress are open without an account.
 
@@ -8,19 +10,19 @@ Aim for 500,000 cumulative human page views by year five and a growing audience 
 
 ## Five-year milestones
 
-| Stage | Cumulative page-view checkpoint | Deliverable and decision |
-| --- | ---: | --- |
-| Year 1 | 20,000 | Publish short sessions across subjects. Pilot the first visit on phone and desktop with students in at least two cohorts. Share anatomy and histology visuals with educators and study groups. Measure first-session completion and repeat study. |
-| Year 2 | 65,000 | Expand the most revisited subjects into reviewed sequences. Give tutors and student groups stable links to substantive lessons and specimen activities. Trial optional free study updates if signup is operational. |
-| Year 3 | 155,000 | Prioritise topics learners repeatedly request and study. Compare search, educator referrals and direct visits by the completed study sessions they bring. |
-| Year 4 | 300,000 | Improve weak subject entry points. Build educator referrals and term-by-term revision collections. Use return rates and editorial capacity to prioritise updates. |
-| Year 5 | 500,000 | Evaluate repeat study, subject coverage, referral sources and the reach of optional free updates. Set the next targets from observed usage and sustainable review capacity. |
+| Year | Product work and evidence | Decision gate |
+| --- | --- | --- |
+| 2027 | Reconcile held PRs and exact source editions; establish independent subject-review pilots; improve legacy metadata, substantive lessons, explained questions and useful visuals; validate the reusable archive/coverage cycle. Introduce supported foundations for the missing sciences in small batches. | Depth, rights, reviewer capacity and measured student use determine expansion. A taxonomy label or lesson total is not completeness. |
+| 2028 | Expand reviewed foundational sequences across the sixteen-subject scope. Pilot optional free accounts, cross-device sync and free updates through existing account foundations after a privacy/security/migration decision. | Preserve anonymous free use and actual device-local data. Verify recovery and conflict handling before activation. |
+| 2029 | Connect reviewed subjects through mechanistic cases and appropriately supervised clinical introductions. Use student-observed usability and delayed transfer evidence to improve weak sequences. | No claims of learning gains without comparable independent evidence; clinical scope requires current qualified oversight. |
+| 2030 | Strengthen international navigation and optional university mappings; evaluate translations and educator partnerships where sources, rights and review capacity support them. Design optional premium conveniences only if demand is observed. | No domain purchase, payment activation or paywall without owner approval. Preserve substantial free searchable education. |
+| 2031 | Audit scientific currency, accessibility, reach, repeat study, finances and editorial sustainability; decide the next five-year scope using measured outcomes. | Commercial viability, reach and technical delivery remain distinct. Optional low-cost premium must add evidenced value while public educational access stays substantial. |
 
-The page-view milestones are planning targets. Compare them each quarter with measured reach and repeat practice. Record the denominator, time window and collection method with every rate.
+Earlier cumulative page-view hypotheses were 20,000 / 65,000 / 155,000 / 300,000 / 500,000, and a 5,000-person free-update list. Retain them only as unvalidated planning hypotheses. No observed audience series was established in the December audit. Reforecast after an agreed measurement baseline; never report these figures as users, subscribers or actual views.
 
 ## Learning work in priority order
 
-1. Release the anatomy preview after its checks pass. Verify mobile search, the eleven interactive system models, and the heart and lung routes against the public URL. Record the first-visit audit and score as editorial judgments.
+1. Reconcile current main and the held anatomy/navigation/content PR stacks before selecting work. Many anatomy and system routes are already live; verify exact implementation and production rather than repeating an old launch task. Resolve qualified review and exact-version rights for the affected content, and prepare one tested draft PR at a time.
 2. Give every subject a short worked example, a checkpoint with feedback, a useful full lesson, and a related follow-up question after 24 hours. Keep local progress available without signing in. The first set covers Anatomy and Embryology, Histology, Molecular Cell Biology, Biochemistry, Physiology, Genetics, Biophysics and Biostatistics, with dedicated Immunology and Histology II entry points.
 3. Expand visuals and original questions from observed gaps. Use the same caption, accessibility, attribution and feedback standards. Prioritise visual decisions that support learning over decorative imagery.
 
@@ -49,10 +51,18 @@ Use the same first-visit rubric after major releases. Score entry and orientatio
 
 - Compare the latest source edition and its change record with the live lesson, GitHub main and open drafts. Reuse the existing lesson and question IDs.
 - Select a specific teaching improvement such as a worked explanation, an interactive comparison or a new practice task. Use original prose and rights-cleared visuals. Record the exact source and release decision.
-- Keep private Word/PDF pairs, course slides, examination banks and revision history in the source folders. Publish an approved web adaptation as a small, reviewable change through GitHub and verify the Vercel preview and production release.
+- Keep private Word/PDF pairs, course slides, examination banks and revision history in the source folders. Prepare an approved public-safe web adaptation as a small draft PR and verify its exact-head CI and preview. Production release requires a separate owner decision and recorded rollback target.
 
 ## Teaching references and comparable products
 
 - [Kenhub anatomy quizzes](https://www.kenhub.com/en/get/anatomy-quizzes) combine visual identification with spaced review. Use that as a benchmark for the depth of landmark and specimen practice.
 - [OpenStax Anatomy and Physiology 2e chapter reviews](https://openstax.org/books/anatomy-and-physiology-2e/pages/4-chapter-review) show how to connect concise summaries to chapter structure. Keep the studio’s worked examples and next actions aligned with the full lesson.
 - [Dunlosky and colleagues on practice testing and distributed practice](https://pubmed.ncbi.nlm.nih.gov/26173288/) support the use of retrieval and spacing. The 24-hour interval is a product starting point to evaluate with students.
+
+## Operational and commercial readiness
+
+The existing daily monitor detects eligible archive changes and produces a once-per-month comparison; the existing weekly builder prepares one manageable PR batch. Use the same private state/continuity register, isolated worktrees and existing validators. No duplicate background scheduler or independent content writer is introduced. The Mac mini is an optional processor, not a hosting or data-migration requirement.
+
+Keep five metrics separate: monthly unique visitors, cumulative page views, returning students, study engagement and eventual paid conversion. State period, denominator, method, consent/collection coverage and uncertainty. Unknown metrics remain unavailable rather than zero. Search clicks/indexation require direct evidence. Existing source references and AI-assisted editorial evidence are not qualified independent academic review.
+
+Before optional premium: reconcile existing held membership designs, separate identity/progress from any future entitlement/payment adapter, preserve free access and export/delete capability, and review operational/security obligations. Do not collect payment details, activate a billing service or gate existing content now. Optional free sign-in, free updates, automatic sync, a custom domain and payment activation each need the applicable explicit owner decision and verified implementation.

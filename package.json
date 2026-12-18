@@ -20,7 +20,10 @@
     "content:anatomy": "node scripts/build-anatomy-course.mjs && node scripts/build-library-catalog.mjs",
     "audit:public": "node scripts/audit-public-pages.mjs",
     "audit:links": "node scripts/check-external-links.mjs",
-    "content:quality": "node scripts/check-content-quality.mjs"
+    "content:quality": "node scripts/check-content-quality.mjs",
+    "content:inventory": "node scripts/audit-guide-sources.mjs",
+    "content:coverage": "node scripts/report-curriculum.mjs",
+    "content:pr": "node scripts/prepare-content-pr.mjs"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "1.1.1",
