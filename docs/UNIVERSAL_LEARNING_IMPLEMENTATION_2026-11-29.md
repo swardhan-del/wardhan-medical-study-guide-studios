@@ -1,5 +1,11 @@
 # Universal interactive medical learning — implementation and recovery checkpoint
 
+## 18 December: exact scheduled-card routing
+
+Scheduled dashboard reviews now carry the canonical card ID, topic, subject and selected body system to the existing study workspace. The shared renderer validates the ID within the requested deck, opens that card with its answer concealed, and selects Complete deck so future reviews are also reachable. Existing lesson illustrations, explanations, source links and progress identities are reused. Unknown or mismatched IDs fall back to the normal deck selection. Reopening the same scheduled link starts concealed again; changing topic clears the requested card from the URL. No scheduling, scoring, content, storage-schema or release-status change is introduced.
+
+The regression reproduces the missing card parameter on the previous public production version. Local validation and final exact-head CI, preview, PR and production evidence are recorded in the dated 18 December outcome report. Focused browser coverage includes due/future reviews, all ten released subject tracks, keyboard entry, source/visual continuity, same-topic re-entry, reload persistence, invalid IDs, unchanged objective attempts, mobile reflow and Axe. Automated/emulated tests do not constitute physical-device, screen-reader user or qualified academic review. The full curriculum and held content decisions remain partial.
+
 ## 14 December: illustrated revision after an examination
 
 The completed or expired examination review now reuses the existing targeted-recall panel for objectively incorrect answers, including rounds with delayed feedback. Students can reveal the existing model answer, explanation and registered lesson illustration, conceal them again, and schedule the uniquely matched canonical flashcard in ten minutes. Practice-time targeted recall uses the same illustrated panel. Lesson visuals remain lesson context; they are not newly authored question-specific specimens or misconception maps. Entries without registered visuals retain the explicit coverage notice.

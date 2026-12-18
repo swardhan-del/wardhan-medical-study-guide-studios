@@ -8,17 +8,22 @@ import styles from "./universal-learning.module.css";
 export function UniversalLearningWorkspace({
   modules,
   initialModule,
+  initialCard,
+  system,
   initialMode = "flashcards",
 }: {
   modules: UniversalLearningModule[];
   initialModule?: string;
+  initialCard?: string;
+  system?: string;
   initialMode?: string;
 }) {
   const [chosen, setChosen] = useState(
       modules.find((m) => m.id === initialModule)?.id ?? modules[0]?.id ?? "",
     ),
     [mode, setMode] = useState(initialMode),
-    [topic, setTopic] = useState("");
+    [topic, setTopic] = useState(""),
+    [requestedCard, setRequestedCard] = useState(initialCard);
   const visible = modules.filter((m) =>
     (m.title + " " + m.objective).toLowerCase().includes(topic.toLowerCase()),
   );
@@ -31,8 +36,10 @@ export function UniversalLearningWorkspace({
   }
   function chooseDeck(value: string) {
     setChosen(value);
+    setRequestedCard(undefined);
     const url = new URL(location.href);
     url.searchParams.set("module", value);
+    url.searchParams.delete("card");
     history.replaceState(null, "", url);
   }
   return (
@@ -100,6 +107,7 @@ export function UniversalLearningWorkspace({
             key={chosenModule.subject + chosenModule.id}
             title="Illustrated flashcards"
             deckId={chosenModule.id}
+            initialCard={chosenModule.id === initialModule ? requestedCard : undefined}
             subject={chosenModule.subject}
             context={chosenModule.context}
             cards={chosenModule.cards}
@@ -120,7 +128,7 @@ export function UniversalLearningWorkspace({
           modules={visible}
         />
       ) : (
-        <UniversalDashboard modules={visible} />
+        <UniversalDashboard modules={visible} system={system} />
       )}
     </div>
   );

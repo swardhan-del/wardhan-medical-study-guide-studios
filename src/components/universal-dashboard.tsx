@@ -6,8 +6,10 @@ import type { UniversalLearningModule } from "@/lib/universal-learning-types";
 import styles from "./universal-learning.module.css";
 export function UniversalDashboard({
   modules,
+  system,
 }: {
   modules: UniversalLearningModule[];
+  system?: string;
 }) {
   const { ready, data } = useLearning();
   if (!ready) return <p role="status">Loading your local learning evidence…</p>;
@@ -223,11 +225,19 @@ export function UniversalDashboard({
               )!;
               return (
                 <li key={id}>
-                  <Link
-                    href={`/study/session?scope=${entry.subject}&module=${entry.id}&mode=flashcards`}
+                  {/* Document navigation also resets concealment when reopening
+                      the same card URL after visiting the dashboard tab. */}
+                  <a
+                    href={"/study/session?" + new URLSearchParams({
+                      scope: entry.subject,
+                      ...(system ? { system } : {}),
+                      module: entry.id,
+                      card: id,
+                      mode: "flashcards",
+                    })}
                   >
                     {entry.cards.find((c) => c.id === id)!.title}
-                  </Link>{" "}
+                  </a>{" "}
                   — {new Date(r.dueAt).toLocaleString()}
                 </li>
               );
