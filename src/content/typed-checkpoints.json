@@ -209,5 +209,917 @@
         }
       ]
     }
+  },
+  {
+    "id": "pilot-t-cell-selection-and-help-statements",
+    "type": "multiple",
+    "prompt": "Select the two correct pairings of response programme and effector help.",
+    "options": [
+      {
+        "text": "T follicular helper cells support germinal-centre B-cell responses",
+        "explanation": "This concerns B-cell help rather than direct antibody secretion by T cells."
+      },
+      {
+        "text": "Every CD4 T cell kills by secreting antibody",
+        "explanation": "Antibodies are secreted by plasma cells, and CD4 functions vary."
+      },
+      {
+        "text": "Th17-associated responses are defined by having no relation to barriers",
+        "explanation": "Th17-associated programmes can support barriers and neutrophil recruitment."
+      },
+      {
+        "text": "Th1-associated IFN-gamma can enhance macrophage activity",
+        "explanation": "This fits helper-driven intracellular control."
+      }
+    ],
+    "answers": [
+      0,
+      3
+    ],
+    "mechanism": "This fits helper-driven intracellular control. This concerns B-cell help rather than direct antibody secretion by T cells. Antibodies are secreted by plasma cells, and CD4 functions vary. Th17-associated programmes can support barriers and neutrophil recruitment.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "t-cell-selection-and-help",
+      "topic": "T-cell selection: recognition, permission and effector help",
+      "subtopic": "Distinguish thymic selection, peripheral activation and helper-cell effector functions.",
+      "concept": "t-cell-selection-and-help",
+      "difficulty": "applied",
+      "prerequisites": [
+        "antigen-presentation",
+        "innate-adaptive"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Microbiology §18.3, T-cell maturation, activation and helper subsets",
+          "url": "https://openstax.org/books/microbiology/pages/18-3-t-lymphocytes-and-cellular-immunity",
+          "locator": "OpenStax Microbiology §18.3, T-cell maturation, activation and helper subsets",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-b-cell-activation-and-antibody-function-statements",
+    "type": "multiple",
+    "prompt": "Select two features of linked recognition in a T-dependent B-cell response.",
+    "options": [
+      {
+        "text": "The helper and B cell must recognise the identical molecular shape",
+        "explanation": "Linked recognition does not require identical epitopes."
+      },
+      {
+        "text": "The B cell can internalise receptor-bound antigen",
+        "explanation": "Uptake links B-cell recognition to subsequent processing."
+      },
+      {
+        "text": "A helper T cell recognises a peptide–MHC II presentation",
+        "explanation": "The helper and B cell need not bind the same physical epitope."
+      },
+      {
+        "text": "BCRs only bind peptide already displayed by MHC I",
+        "explanation": "BCRs can recognise accessible native antigen."
+      }
+    ],
+    "answers": [
+      1,
+      2
+    ],
+    "mechanism": "Uptake links B-cell recognition to subsequent processing. The helper and B cell need not bind the same physical epitope. BCRs can recognise accessible native antigen. Linked recognition does not require identical epitopes.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "b-cell-activation-and-antibody-function",
+      "topic": "B-cell activation: linked recognition and antibody function",
+      "subtopic": "Explain linked recognition and separate antibody binding, secretion and effector action.",
+      "concept": "b-cell-activation-and-antibody-function",
+      "difficulty": "applied",
+      "prerequisites": [
+        "antibody-mutation-class-switch",
+        "antigen-presentation"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Microbiology §18.4, B-cell activation and responses",
+          "url": "https://openstax.org/books/microbiology/pages/18-4-b-lymphocytes-and-humoral-immunity",
+          "locator": "OpenStax Microbiology §18.4, B-cell activation and responses",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-receptor-rearrangement-and-selection-statements",
+    "type": "multiple",
+    "prompt": "Select two correctly distinguished receptor-diversification events.",
+    "options": [
+      {
+        "text": "Heavy-chain variable regions use V, D and J segments",
+        "explanation": "Heavy-chain assembly includes a D segment."
+      },
+      {
+        "text": "Light-chain variable regions use V and J segments",
+        "explanation": "Light chains do not use D segments."
+      },
+      {
+        "text": "Class switching is the same event as meiotic crossing over",
+        "explanation": "These occur in different biological contexts and have different outcomes."
+      },
+      {
+        "text": "Every generated rearrangement is necessarily productive and safe",
+        "explanation": "Function and self-reactivity constrain which cells are retained."
+      }
+    ],
+    "answers": [
+      0,
+      1
+    ],
+    "mechanism": "Heavy-chain assembly includes a D segment. Light chains do not use D segments. These occur in different biological contexts and have different outcomes. Function and self-reactivity constrain which cells are retained.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "receptor-rearrangement-and-selection",
+      "topic": "Receptor diversity: generate first, select afterwards",
+      "subtopic": "Distinguish V(D)J rearrangement from selection, class switching and inherited variation.",
+      "concept": "receptor-rearrangement-and-selection",
+      "difficulty": "applied",
+      "prerequisites": [
+        "antibody-mutation-class-switch",
+        "meiosis"
+      ],
+      "sources": [
+        {
+          "title": "Janeway et al., Immunobiology 5th ed., The generation of diversity in immunoglobulins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK27140/",
+          "locator": "Janeway et al., Immunobiology 5th ed., The generation of diversity in immunoglobulins",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-mucosal-memory-and-vaccination-statements",
+    "type": "multiple",
+    "prompt": "Select two claims about the location and meaning of an immune readout.",
+    "options": [
+      {
+        "text": "Every mucosal surface requires a harmful response to commensals",
+        "explanation": "Regulation is needed while encountering commensal organisms."
+      },
+      {
+        "text": "A single positive binding titre guarantees sterilising protection",
+        "explanation": "Protection is a separate outcome, not guaranteed by binding alone."
+      },
+      {
+        "text": "Secretory IgA can restrict attachment at mucosal surfaces",
+        "explanation": "This is a local barrier-associated function."
+      },
+      {
+        "text": "Serum titre alone does not measure every mucosal defence",
+        "explanation": "Compartment and functional readout matter."
+      }
+    ],
+    "answers": [
+      2,
+      3
+    ],
+    "mechanism": "This is a local barrier-associated function. Compartment and functional readout matter. Regulation is needed while encountering commensal organisms. Protection is a separate outcome, not guaranteed by binding alone.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "mucosal-memory-and-vaccination",
+      "topic": "Mucosal defence, memory and vaccination",
+      "subtopic": "Separate site-specific barrier defence from measured memory and protection.",
+      "concept": "mucosal-memory-and-vaccination",
+      "difficulty": "applied",
+      "prerequisites": [
+        "immune-response-to-infection",
+        "b-cell-activation-and-antibody-function"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Microbiology §18.5, active and passive immunisation",
+          "url": "https://openstax.org/books/microbiology/pages/18-5-vaccines",
+          "locator": "OpenStax Microbiology §18.5, active and passive immunisation",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-immune-tolerance-and-autoimmunity-statements",
+    "type": "multiple",
+    "prompt": "Select two distinctions between central and peripheral tolerance.",
+    "options": [
+      {
+        "text": "Central tolerance eliminates every possible autoreactive clone",
+        "explanation": "It is incomplete, so peripheral mechanisms are needed."
+      },
+      {
+        "text": "Peripheral tolerance creates antigen-receptor diversity by meiosis",
+        "explanation": "Tolerance and somatic receptor generation are different processes."
+      },
+      {
+        "text": "Receptor editing can alter self-reactive developing B cells",
+        "explanation": "This is a developmental tolerance mechanism."
+      },
+      {
+        "text": "Regulatory T cells can limit responses outside the thymus",
+        "explanation": "Peripheral restraint remains necessary after selection."
+      }
+    ],
+    "answers": [
+      2,
+      3
+    ],
+    "mechanism": "This is a developmental tolerance mechanism. Peripheral restraint remains necessary after selection. It is incomplete, so peripheral mechanisms are needed. Tolerance and somatic receptor generation are different processes.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "immune-tolerance-and-autoimmunity",
+      "topic": "Tolerance: central selection and peripheral restraint",
+      "subtopic": "Explain why self-reactive recognition is not equivalent to autoimmune tissue injury.",
+      "concept": "immune-tolerance-and-autoimmunity",
+      "difficulty": "applied",
+      "prerequisites": [
+        "t-cell-selection-and-help",
+        "hypersensitivity-mechanisms"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Microbiology §19.2, tolerance and autoimmune mechanisms",
+          "url": "https://openstax.org/books/microbiology/pages/19-2-autoimmune-disorders",
+          "locator": "OpenStax Microbiology §19.2, tolerance and autoimmune mechanisms",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-immunodeficiency-mechanism-evidence-statements",
+    "type": "multiple",
+    "prompt": "Select two reasons an immune-defect investigation needs more than an infection pattern.",
+    "options": [
+      {
+        "text": "Cell enumeration and antibody amount are different measurements",
+        "explanation": "Different readouts test different compartments or functions."
+      },
+      {
+        "text": "Every immune deficiency must first appear in infancy",
+        "explanation": "Inborn and acquired defects can present at different ages."
+      },
+      {
+        "text": "A functional assay uniquely identifies every underlying gene",
+        "explanation": "Function can be impaired by more than one cause."
+      },
+      {
+        "text": "Acquired causes can alter immune findings",
+        "explanation": "Drugs, infection and other contexts can affect results."
+      }
+    ],
+    "answers": [
+      0,
+      3
+    ],
+    "mechanism": "Drugs, infection and other contexts can affect results. Different readouts test different compartments or functions. Inborn and acquired defects can present at different ages. Function can be impaired by more than one cause.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "immunodeficiency-mechanism-evidence",
+      "topic": "Immunodeficiency: cell counts and function are different evidence",
+      "subtopic": "Localise a possible immune defect without turning a pattern into a diagnosis.",
+      "concept": "immunodeficiency-mechanism-evidence",
+      "difficulty": "applied",
+      "prerequisites": [
+        "innate-adaptive",
+        "immune-response-to-infection"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Microbiology §19.4, immune deficiency and phagocyte function",
+          "url": "https://openstax.org/books/microbiology/pages/19-4-immunodeficiency",
+          "locator": "OpenStax Microbiology §19.4, immune deficiency and phagocyte function",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-immunoassay-design-and-controls-statements",
+    "type": "multiple",
+    "prompt": "Select two appropriate principles for quantitative immunoassay interpretation.",
+    "options": [
+      {
+        "text": "Washing makes non-specific binding mathematically impossible",
+        "explanation": "Interference and non-specific effects still require assessment."
+      },
+      {
+        "text": "A blank helps estimate background",
+        "explanation": "Background must be distinguished from analyte-associated signal."
+      },
+      {
+        "text": "Calibration supports estimates within a validated range",
+        "explanation": "Extrapolation beyond range is not automatically valid."
+      },
+      {
+        "text": "Every competitive assay has the same signal direction as a sandwich assay",
+        "explanation": "The relation between signal and analyte depends on format."
+      }
+    ],
+    "answers": [
+      1,
+      2
+    ],
+    "mechanism": "Background must be distinguished from analyte-associated signal. Extrapolation beyond range is not automatically valid. The relation between signal and analyte depends on format. Interference and non-specific effects still require assessment.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "immunoassay-design-and-controls",
+      "topic": "Immunoassays: know what generates the signal",
+      "subtopic": "Interpret antigen and antibody assays using format-specific controls and limitations.",
+      "concept": "immunoassay-design-and-controls",
+      "difficulty": "applied",
+      "prerequisites": [
+        "b-cell-activation-and-antibody-function",
+        "genetic-testing"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Microbiology §20.4, enzyme immunoassay formats",
+          "url": "https://openstax.org/books/microbiology/pages/20-4-eias-and-elisas",
+          "locator": "OpenStax Microbiology §20.4, enzyme immunoassay formats",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-flow-cytometry-gating-denominators-statements",
+    "type": "multiple",
+    "prompt": "Select two appropriate precautions in a multicolour flow-cytometry experiment.",
+    "options": [
+      {
+        "text": "Exclude unsuitable events using a documented gate sequence",
+        "explanation": "Debris, doublets and nonviable cells can distort interpretation."
+      },
+      {
+        "text": "Use appropriate controls for spectral spillover and background",
+        "explanation": "Channel signals need interpretation in the panel context."
+      },
+      {
+        "text": "Forward scatter alone provides a unique lineage diagnosis",
+        "explanation": "Scatter is not a universal lineage marker."
+      },
+      {
+        "text": "Expression of one surface marker proves normal cytotoxic function",
+        "explanation": "Phenotype and measured function are separate."
+      }
+    ],
+    "answers": [
+      0,
+      1
+    ],
+    "mechanism": "Debris, doublets and nonviable cells can distort interpretation. Channel signals need interpretation in the panel context. Scatter is not a universal lineage marker. Phenotype and measured function are separate.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "flow-cytometry-gating-denominators",
+      "topic": "Flow cytometry: gates, controls and denominators",
+      "subtopic": "Calculate a gated proportion and distinguish phenotype from cell function.",
+      "concept": "flow-cytometry-gating-denominators",
+      "difficulty": "applied",
+      "prerequisites": [
+        "immunoassay-design-and-controls",
+        "lymphoid-organs"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Microbiology §20.5, flow cytometry and labelled cell subsets",
+          "url": "https://openstax.org/books/microbiology/pages/20-5-fluorescent-antibody-techniques",
+          "locator": "OpenStax Microbiology §20.5, flow cytometry and labelled cell subsets",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-transplant-and-tumour-immune-recognition-statements",
+    "type": "multiple",
+    "prompt": "Select two limits of predicting an immune outcome from antigen recognition.",
+    "options": [
+      {
+        "text": "Immune suppression cannot affect useful antimicrobial defence",
+        "explanation": "Suppressing responses can reduce beneficial immunity too."
+      },
+      {
+        "text": "Matching reduces specified incompatibilities without proving absolute tolerance",
+        "explanation": "Matching and tolerance are distinct claims."
+      },
+      {
+        "text": "Inhibitory signals can limit a tumour-directed response",
+        "explanation": "Recognition alone does not guarantee effective control."
+      },
+      {
+        "text": "Every recognised tumour is necessarily eradicated",
+        "explanation": "Access, activation, escape and susceptibility also matter."
+      }
+    ],
+    "answers": [
+      1,
+      2
+    ],
+    "mechanism": "Matching and tolerance are distinct claims. Recognition alone does not guarantee effective control. Access, activation, escape and susceptibility also matter. Suppressing responses can reduce beneficial immunity too.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "transplant-and-tumour-immune-recognition",
+      "topic": "Transplantation and tumours: recognition, direction and escape",
+      "subtopic": "Distinguish host-versus-graft, graft-versus-host and tumour recognition.",
+      "concept": "transplant-and-tumour-immune-recognition",
+      "difficulty": "applied",
+      "prerequisites": [
+        "antigen-presentation",
+        "t-cell-selection-and-help"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Microbiology §19.3, graft rejection and graft-versus-host disease",
+          "url": "https://openstax.org/books/microbiology/pages/19-3-organ-transplantation-and-rejection",
+          "locator": "OpenStax Microbiology §19.3, graft rejection and graft-versus-host disease",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-variant-class-and-mechanism-statements",
+    "type": "multiple",
+    "prompt": "Select two correct distinctions in variant interpretation.",
+    "options": [
+      {
+        "text": "Haploinsufficiency concerns insufficient normal gene dosage",
+        "explanation": "One functional copy may not supply enough product."
+      },
+      {
+        "text": "Loss of function always produces recessive inheritance",
+        "explanation": "Dosage sensitivity can produce other patterns."
+      },
+      {
+        "text": "Any observed variant is automatically pathogenic",
+        "explanation": "Clinical interpretation requires evidence."
+      },
+      {
+        "text": "A synonymous coding label does not exclude RNA effects",
+        "explanation": "Coding consequence is narrower than complete biological function."
+      }
+    ],
+    "answers": [
+      0,
+      3
+    ],
+    "mechanism": "Coding consequence is narrower than complete biological function. One functional copy may not supply enough product. Dosage sensitivity can produce other patterns. Clinical interpretation requires evidence.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "variant-class-and-mechanism",
+      "topic": "Variant class is not a verdict on function",
+      "subtopic": "Distinguish sequence consequence, molecular mechanism and clinical interpretation.",
+      "concept": "variant-class-and-mechanism",
+      "difficulty": "applied",
+      "prerequisites": [
+        "synonymous-variant-sequence-readout-scope",
+        "inheritance"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus Genetics, gene variant types and possible consequences",
+          "url": "https://medlineplus.gov/genetics/understanding/mutationsanddisorders/possiblemutations/",
+          "locator": "MedlinePlus Genetics, gene variant types and possible consequences",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-chromosome-dosage-and-rearrangement-statements",
+    "type": "multiple",
+    "prompt": "Select two limitations of interpreting a chromosome result.",
+    "options": [
+      {
+        "text": "A mosaic finding can depend on the sampled tissue",
+        "explanation": "Sampling affects which cell lineages are represented."
+      },
+      {
+        "text": "A balanced rearrangement cannot disrupt any gene",
+        "explanation": "A breakpoint or positional effect can matter without dosage change."
+      },
+      {
+        "text": "A tumour rearrangement is always inherited",
+        "explanation": "Tumour-specific somatic events occur."
+      },
+      {
+        "text": "A normal chromosome count leaves many sequence changes unresolved",
+        "explanation": "Count is not a complete genome assay."
+      }
+    ],
+    "answers": [
+      0,
+      3
+    ],
+    "mechanism": "Count is not a complete genome assay. Sampling affects which cell lineages are represented. A breakpoint or positional effect can matter without dosage change. Tumour-specific somatic events occur.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "chromosome-dosage-and-rearrangement",
+      "topic": "Chromosomes: dosage, structure and assay resolution",
+      "subtopic": "Explain why balanced structure, copy number and chromosome count are separate observations.",
+      "concept": "chromosome-dosage-and-rearrangement",
+      "difficulty": "applied",
+      "prerequisites": [
+        "meiosis",
+        "genetic-testing"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus Genetics, structural chromosome changes",
+          "url": "https://medlineplus.gov/genetics/understanding/mutationsanddisorders/structuralchanges/",
+          "locator": "MedlinePlus Genetics, structural chromosome changes",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-epigenetic-parent-of-origin-evidence-statements",
+    "type": "multiple",
+    "prompt": "Select two justified principles about epigenetic measurements.",
+    "options": [
+      {
+        "text": "A methylation assay is not itself a complete sequence assay",
+        "explanation": "It measures a specified regulatory feature."
+      },
+      {
+        "text": "Any methylated base completely silences every nearby gene",
+        "explanation": "The effect depends on genomic context."
+      },
+      {
+        "text": "An exposure-associated mark alone proves transgenerational inheritance",
+        "explanation": "That inference requires further evidence."
+      },
+      {
+        "text": "Regulatory effects depend on locus and cell type",
+        "explanation": "Marks need biological context."
+      }
+    ],
+    "answers": [
+      0,
+      3
+    ],
+    "mechanism": "Marks need biological context. It measures a specified regulatory feature. The effect depends on genomic context. That inference requires further evidence.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "epigenetic-parent-of-origin-evidence",
+      "topic": "Epigenetics and parent of origin: sequence is not expression",
+      "subtopic": "Distinguish allele origin, DNA sequence and epigenetic regulation.",
+      "concept": "epigenetic-parent-of-origin-evidence",
+      "difficulty": "applied",
+      "prerequisites": [
+        "genetic-testing",
+        "chromatin-access-and-topology"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus Genetics, genomic imprinting and uniparental disomy",
+          "url": "https://medlineplus.gov/genetics/understanding/inheritance/updimprinting/",
+          "locator": "MedlinePlus Genetics, genomic imprinting and uniparental disomy",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-sex-linked-transmission-models-statements",
+    "type": "multiple",
+    "prompt": "Select two transmission statements under the simplified XX/XY model.",
+    "options": [
+      {
+        "text": "A father supplies his X chromosome to daughters",
+        "explanation": "Trace chromosome transmission separately from phenotype."
+      },
+      {
+        "text": "A father supplies his Y chromosome to sons",
+        "explanation": "This explains absent father-to-son X transmission in the model."
+      },
+      {
+        "text": "Every X-linked locus is hemizygous in XY individuals without exceptions",
+        "explanation": "Pseudoautosomal loci are an important exception."
+      },
+      {
+        "text": "Sex-limited expression and X linkage mean the same thing",
+        "explanation": "Expression restriction and locus position are different concepts."
+      }
+    ],
+    "answers": [
+      0,
+      1
+    ],
+    "mechanism": "Trace chromosome transmission separately from phenotype. This explains absent father-to-son X transmission in the model. Pseudoautosomal loci are an important exception. Expression restriction and locus position are different concepts.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "sex-linked-transmission-models",
+      "topic": "Sex-linked inheritance: transmit the chromosome first",
+      "subtopic": "Trace X-linked transmission under explicit Mendelian assumptions.",
+      "concept": "sex-linked-transmission-models",
+      "difficulty": "applied",
+      "prerequisites": [
+        "inheritance",
+        "recessive-conditional-probability"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus Genetics, inheritance patterns",
+          "url": "https://medlineplus.gov/genetics/understanding/inheritance/inheritancepatterns/",
+          "locator": "MedlinePlus Genetics, inheritance patterns",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-cancer-somatic-and-germline-evidence-statements",
+    "type": "multiple",
+    "prompt": "Select two correct statements about cancer-genetics evidence.",
+    "options": [
+      {
+        "text": "All tumour-suppressor mechanisms follow an exception-free two-hit rule",
+        "explanation": "The simplified model has gene- and context-specific limitations."
+      },
+      {
+        "text": "An activating oncogene change can promote growth signalling",
+        "explanation": "Activation and loss of restraint are different mechanism classes."
+      },
+      {
+        "text": "A tumour-only finding does not establish a constitutional variant",
+        "explanation": "Sample origin limits the inheritance claim."
+      },
+      {
+        "text": "Inherited predisposition guarantees cancer in every carrier",
+        "explanation": "Predisposition is increased risk, not certainty."
+      }
+    ],
+    "answers": [
+      1,
+      2
+    ],
+    "mechanism": "Activation and loss of restraint are different mechanism classes. Sample origin limits the inheritance claim. Predisposition is increased risk, not certainty. The simplified model has gene- and context-specific limitations.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "cancer-somatic-and-germline-evidence",
+      "topic": "Cancer genetics: sample origin and two-hit reasoning",
+      "subtopic": "Distinguish a tumour finding from an inherited cancer predisposition.",
+      "concept": "cancer-somatic-and-germline-evidence",
+      "difficulty": "applied",
+      "prerequisites": [
+        "inheritance",
+        "dna-repair"
+      ],
+      "sources": [
+        {
+          "title": "National Cancer Institute, The Genetics of Cancer",
+          "url": "https://www.cancer.gov/about-cancer/causes-prevention/genetics",
+          "locator": "National Cancer Institute, The Genetics of Cancer",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-genome-environment-causal-evidence-statements",
+    "type": "multiple",
+    "prompt": "Select two requirements for a meaningful gene–environment interaction claim.",
+    "options": [
+      {
+        "text": "State the additive or multiplicative scale being compared",
+        "explanation": "Interaction depends on the chosen model."
+      },
+      {
+        "text": "An interaction statistic uniquely proves a biochemical pathway",
+        "explanation": "Statistical and mechanistic claims differ."
+      },
+      {
+        "text": "Selection means an allele is best for every individual",
+        "explanation": "Selection concerns reproductive contribution in context."
+      },
+      {
+        "text": "Specify the exposure and outcome",
+        "explanation": "The variables and time window must be defined."
+      }
+    ],
+    "answers": [
+      0,
+      3
+    ],
+    "mechanism": "The variables and time window must be defined. Interaction depends on the chosen model. Statistical and mechanistic claims differ. Selection concerns reproductive contribution in context.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "genome-environment-causal-evidence",
+      "topic": "Genome and environment: association, interaction and evolution",
+      "subtopic": "Distinguish an association from a demonstrated gene–environment mechanism.",
+      "concept": "genome-environment-causal-evidence",
+      "difficulty": "applied",
+      "prerequisites": [
+        "genetic-drift-sampling-model",
+        "allele-and-genotype-counts"
+      ],
+      "sources": [
+        {
+          "title": "NHGRI Genetics Glossary, Gene–Environment Interaction",
+          "url": "https://www.genome.gov/genetics-glossary/Gene-Environment-Interaction",
+          "locator": "NHGRI Genetics Glossary, Gene–Environment Interaction",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-genetic-screening-risk-and-confirmation-statements",
+    "type": "multiple",
+    "prompt": "Select two correct distinctions in screening evaluation.",
+    "options": [
+      {
+        "text": "A negative screen excludes every genetic condition",
+        "explanation": "The assay has a defined scope and residual uncertainty."
+      },
+      {
+        "text": "Predictive value cannot change when prevalence changes",
+        "explanation": "The tested population affects predictive value."
+      },
+      {
+        "text": "Sensitivity conditions on people with the condition",
+        "explanation": "Its denominator differs from predictive value."
+      },
+      {
+        "text": "Screening programmes need evidence about follow-up and harms",
+        "explanation": "Accuracy alone does not establish programme benefit."
+      }
+    ],
+    "answers": [
+      2,
+      3
+    ],
+    "mechanism": "Its denominator differs from predictive value. Accuracy alone does not establish programme benefit. The assay has a defined scope and residual uncertainty. The tested population affects predictive value.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "genetic-screening-risk-and-confirmation",
+      "topic": "Genetic screening: risk estimates need confirmation",
+      "subtopic": "Calculate a predictive value from synthetic counts and separate screening from diagnosis.",
+      "concept": "genetic-screening-risk-and-confirmation",
+      "difficulty": "applied",
+      "prerequisites": [
+        "genetic-testing",
+        "cohort-case-control-denominators"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus Genetics, uses of genetic testing and screening",
+          "url": "https://medlineplus.gov/genetics/understanding/testing/uses/",
+          "locator": "MedlinePlus Genetics, uses of genetic testing and screening",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-pharmacogenomic-evidence-and-limits-statements",
+    "type": "multiple",
+    "prompt": "Select two reasons genotype alone cannot determine a patient-specific drug response.",
+    "options": [
+      {
+        "text": "Organ function and adherence also affect exposure",
+        "explanation": "Genotype is only one part of the evidence."
+      },
+      {
+        "text": "Every detected variant is immediately actionable",
+        "explanation": "Actionability depends on the exact gene–drug evidence."
+      },
+      {
+        "text": "A genotype measures the patient’s current drug concentration directly",
+        "explanation": "Concentration requires its own measurement."
+      },
+      {
+        "text": "Co-medications may alter the relevant pathway",
+        "explanation": "Drug interactions can modify phenotype."
+      }
+    ],
+    "answers": [
+      0,
+      3
+    ],
+    "mechanism": "Drug interactions can modify phenotype. Genotype is only one part of the evidence. Actionability depends on the exact gene–drug evidence. Concentration requires its own measurement.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "pharmacogenomic-evidence-and-limits",
+      "topic": "Pharmacogenomics: genotype, exposure and drug response",
+      "subtopic": "Distinguish a pharmacogenetic result from an individual treatment recommendation.",
+      "concept": "pharmacogenomic-evidence-and-limits",
+      "difficulty": "applied",
+      "prerequisites": [
+        "genetic-testing",
+        "enzyme-kinetics"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus Genetics, Pharmacogenomics",
+          "url": "https://medlineplus.gov/genetics/understanding/genomicresearch/pharmacogenomics/",
+          "locator": "MedlinePlus Genetics, Pharmacogenomics",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-nutrigenomic-claims-and-evidence-statements",
+    "type": "multiple",
+    "prompt": "Select two requirements for assessing a genotype-based nutrition claim.",
+    "options": [
+      {
+        "text": "An association with food preference proves a dietary requirement",
+        "explanation": "Preference does not establish a treatment need."
+      },
+      {
+        "text": "One cultured-cell experiment fixes the optimal diet for all tissues",
+        "explanation": "Transfer from a model needs separate evidence."
+      },
+      {
+        "text": "Evaluate the specified human health outcome",
+        "explanation": "A molecular readout is not the final health endpoint."
+      },
+      {
+        "text": "Consider dose, baseline status, confounding and safety",
+        "explanation": "Context and harm assessment constrain recommendations."
+      }
+    ],
+    "answers": [
+      2,
+      3
+    ],
+    "mechanism": "A molecular readout is not the final health endpoint. Context and harm assessment constrain recommendations. Preference does not establish a treatment need. Transfer from a model needs separate evidence.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "nutrigenomic-claims-and-evidence",
+      "topic": "Nutrigenomics: distinguish a mechanism from a diet claim",
+      "subtopic": "Evaluate genotype-related nutrition claims without inferring an unsupported personalised diet.",
+      "concept": "nutrigenomic-claims-and-evidence",
+      "difficulty": "applied",
+      "prerequisites": [
+        "genome-environment-causal-evidence",
+        "energy-balance"
+      ],
+      "sources": [
+        {
+          "title": "Nutritional Genomics and Direct-to-Consumer Genetic Testing: An Overview (2018), definitions and evidence limitations",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5916428/",
+          "locator": "Nutritional Genomics and Direct-to-Consumer Genetic Testing: An Overview (2018), definitions and evidence limitations",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pilot-prenatal-screening-and-diagnostic-scope-statements",
+    "type": "multiple",
+    "prompt": "Select two reasons a prenatal genetic result has a limited scope.",
+    "options": [
+      {
+        "text": "The sample may represent placental rather than every fetal cell",
+        "explanation": "Specimen origin matters for mosaicism and inference."
+      },
+      {
+        "text": "The assay detects particular classes of changes within its range",
+        "explanation": "Method scope constrains negative results."
+      },
+      {
+        "text": "A negative screen excludes all developmental conditions",
+        "explanation": "Many conditions are outside the screen’s scope."
+      },
+      {
+        "text": "The method is irrelevant once any sample is obtained",
+        "explanation": "Different methods investigate different targets."
+      }
+    ],
+    "answers": [
+      0,
+      1
+    ],
+    "mechanism": "Specimen origin matters for mosaicism and inference. Method scope constrains negative results. Many conditions are outside the screen’s scope. Different methods investigate different targets.",
+    "metadata": {
+      "subject": "genetics",
+      "lesson": "prenatal-screening-and-diagnostic-scope",
+      "topic": "Prenatal genetics: specimen, screening and diagnostic scope",
+      "subtopic": "Distinguish cell-free DNA screening from specimen-based diagnosis and its limits.",
+      "concept": "prenatal-screening-and-diagnostic-scope",
+      "difficulty": "applied",
+      "prerequisites": [
+        "meiosis",
+        "genetic-testing"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus Medical Tests, Prenatal Cell-Free DNA Screening",
+          "url": "https://medlineplus.gov/lab-tests/prenatal-cell-free-dna-screening/",
+          "locator": "MedlinePlus Medical Tests, Prenatal Cell-Free DNA Screening",
+          "basis": "supplemental-reference-based"
+        }
+      ]
+    }
   }
 ]

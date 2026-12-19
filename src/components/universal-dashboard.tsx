@@ -1,4 +1,5 @@
 "use client";
+import { CourseObjectiveMap } from "./course-objective-map";
 import Link from "next/link";
 import { useLearning } from "./learning-store";
 import { performanceRange } from "@/lib/universal-exam";
@@ -116,6 +117,7 @@ export function UniversalDashboard({
           ))}
         </ul>
       )}
+      <CourseObjectiveMap subject={modules[0]?.subject ?? ""} modules={modules} attempts={attempts} />
       <h3>Concept evidence and revision</h3>
       {concepts.length ? (
         <div

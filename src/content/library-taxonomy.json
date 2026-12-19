@@ -3193,6 +3193,215 @@
       "resources": [
         "immune-response-to-infection"
       ]
+    },
+    {
+      "id": "topic-t-cell-selection-and-help",
+      "title": "T-cell selection: recognition, permission and effector help",
+      "description": "Distinguish thymic selection, peripheral activation and helper-cell effector functions.",
+      "subject": "immunology",
+      "parentId": "immunology-immune-responses",
+      "kind": "topic",
+      "resources": [
+        "t-cell-selection-and-help"
+      ]
+    },
+    {
+      "id": "topic-b-cell-activation-and-antibody-function",
+      "title": "B-cell activation: linked recognition and antibody function",
+      "description": "Explain linked recognition and separate antibody binding, secretion and effector action.",
+      "subject": "immunology",
+      "parentId": "immunology-immune-responses",
+      "kind": "topic",
+      "resources": [
+        "b-cell-activation-and-antibody-function"
+      ]
+    },
+    {
+      "id": "topic-receptor-rearrangement-and-selection",
+      "title": "Receptor diversity: generate first, select afterwards",
+      "description": "Distinguish V(D)J rearrangement from selection, class switching and inherited variation.",
+      "subject": "immunology",
+      "parentId": "immunology-immune-responses",
+      "kind": "topic",
+      "resources": [
+        "receptor-rearrangement-and-selection"
+      ]
+    },
+    {
+      "id": "topic-mucosal-memory-and-vaccination",
+      "title": "Mucosal defence, memory and vaccination",
+      "description": "Separate site-specific barrier defence from measured memory and protection.",
+      "subject": "immunology",
+      "parentId": "immunology-immune-responses",
+      "kind": "topic",
+      "resources": [
+        "mucosal-memory-and-vaccination"
+      ]
+    },
+    {
+      "id": "topic-immune-tolerance-and-autoimmunity",
+      "title": "Tolerance: central selection and peripheral restraint",
+      "description": "Explain why self-reactive recognition is not equivalent to autoimmune tissue injury.",
+      "subject": "immunology",
+      "parentId": "immunology-immune-responses",
+      "kind": "topic",
+      "resources": [
+        "immune-tolerance-and-autoimmunity"
+      ]
+    },
+    {
+      "id": "topic-immunodeficiency-mechanism-evidence",
+      "title": "Immunodeficiency: cell counts and function are different evidence",
+      "description": "Localise a possible immune defect without turning a pattern into a diagnosis.",
+      "subject": "immunology",
+      "parentId": "immunology-immune-responses",
+      "kind": "topic",
+      "resources": [
+        "immunodeficiency-mechanism-evidence"
+      ]
+    },
+    {
+      "id": "topic-immunoassay-design-and-controls",
+      "title": "Immunoassays: know what generates the signal",
+      "description": "Interpret antigen and antibody assays using format-specific controls and limitations.",
+      "subject": "immunology",
+      "parentId": "immunology-immune-responses",
+      "kind": "topic",
+      "resources": [
+        "immunoassay-design-and-controls"
+      ]
+    },
+    {
+      "id": "topic-flow-cytometry-gating-denominators",
+      "title": "Flow cytometry: gates, controls and denominators",
+      "description": "Calculate a gated proportion and distinguish phenotype from cell function.",
+      "subject": "immunology",
+      "parentId": "immunology-immune-responses",
+      "kind": "topic",
+      "resources": [
+        "flow-cytometry-gating-denominators"
+      ]
+    },
+    {
+      "id": "topic-transplant-and-tumour-immune-recognition",
+      "title": "Transplantation and tumours: recognition, direction and escape",
+      "description": "Distinguish host-versus-graft, graft-versus-host and tumour recognition.",
+      "subject": "immunology",
+      "parentId": "immunology-immune-responses",
+      "kind": "topic",
+      "resources": [
+        "transplant-and-tumour-immune-recognition"
+      ]
+    },
+    {
+      "id": "topic-variant-class-and-mechanism",
+      "title": "Variant class is not a verdict on function",
+      "description": "Distinguish sequence consequence, molecular mechanism and clinical interpretation.",
+      "subject": "genetics",
+      "parentId": "genetics-inheritance",
+      "kind": "topic",
+      "resources": [
+        "variant-class-and-mechanism"
+      ]
+    },
+    {
+      "id": "topic-chromosome-dosage-and-rearrangement",
+      "title": "Chromosomes: dosage, structure and assay resolution",
+      "description": "Explain why balanced structure, copy number and chromosome count are separate observations.",
+      "subject": "genetics",
+      "parentId": "genetics-inheritance",
+      "kind": "topic",
+      "resources": [
+        "chromosome-dosage-and-rearrangement"
+      ]
+    },
+    {
+      "id": "topic-epigenetic-parent-of-origin-evidence",
+      "title": "Epigenetics and parent of origin: sequence is not expression",
+      "description": "Distinguish allele origin, DNA sequence and epigenetic regulation.",
+      "subject": "genetics",
+      "parentId": "genetics-inheritance",
+      "kind": "topic",
+      "resources": [
+        "epigenetic-parent-of-origin-evidence"
+      ]
+    },
+    {
+      "id": "topic-sex-linked-transmission-models",
+      "title": "Sex-linked inheritance: transmit the chromosome first",
+      "description": "Trace X-linked transmission under explicit Mendelian assumptions.",
+      "subject": "genetics",
+      "parentId": "genetics-inheritance",
+      "kind": "topic",
+      "resources": [
+        "sex-linked-transmission-models"
+      ]
+    },
+    {
+      "id": "topic-cancer-somatic-and-germline-evidence",
+      "title": "Cancer genetics: sample origin and two-hit reasoning",
+      "description": "Distinguish a tumour finding from an inherited cancer predisposition.",
+      "subject": "genetics",
+      "parentId": "genetics-inheritance",
+      "kind": "topic",
+      "resources": [
+        "cancer-somatic-and-germline-evidence"
+      ]
+    },
+    {
+      "id": "topic-genome-environment-causal-evidence",
+      "title": "Genome and environment: association, interaction and evolution",
+      "description": "Distinguish an association from a demonstrated gene–environment mechanism.",
+      "subject": "genetics",
+      "parentId": "genetics-inheritance",
+      "kind": "topic",
+      "resources": [
+        "genome-environment-causal-evidence"
+      ]
+    },
+    {
+      "id": "topic-genetic-screening-risk-and-confirmation",
+      "title": "Genetic screening: risk estimates need confirmation",
+      "description": "Calculate a predictive value from synthetic counts and separate screening from diagnosis.",
+      "subject": "genetics",
+      "parentId": "genetics-inheritance",
+      "kind": "topic",
+      "resources": [
+        "genetic-screening-risk-and-confirmation"
+      ]
+    },
+    {
+      "id": "topic-pharmacogenomic-evidence-and-limits",
+      "title": "Pharmacogenomics: genotype, exposure and drug response",
+      "description": "Distinguish a pharmacogenetic result from an individual treatment recommendation.",
+      "subject": "genetics",
+      "parentId": "genetics-inheritance",
+      "kind": "topic",
+      "resources": [
+        "pharmacogenomic-evidence-and-limits"
+      ]
+    },
+    {
+      "id": "topic-nutrigenomic-claims-and-evidence",
+      "title": "Nutrigenomics: distinguish a mechanism from a diet claim",
+      "description": "Evaluate genotype-related nutrition claims without inferring an unsupported personalised diet.",
+      "subject": "genetics",
+      "parentId": "genetics-inheritance",
+      "kind": "topic",
+      "resources": [
+        "nutrigenomic-claims-and-evidence"
+      ]
+    },
+    {
+      "id": "topic-prenatal-screening-and-diagnostic-scope",
+      "title": "Prenatal genetics: specimen, screening and diagnostic scope",
+      "description": "Distinguish cell-free DNA screening from specimen-based diagnosis and its limits.",
+      "subject": "genetics",
+      "parentId": "genetics-inheritance",
+      "kind": "topic",
+      "resources": [
+        "prenatal-screening-and-diagnostic-scope"
+      ]
     }
   ]
 }

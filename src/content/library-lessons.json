@@ -16118,6 +16118,1146 @@
       ]
     },
     {
+      "id": "t-cell-selection-and-help",
+      "subject": "genetics",
+      "title": "T-cell selection: recognition, permission and effector help",
+      "summary": "Distinguish thymic selection, peripheral activation and helper-cell effector functions.",
+      "tags": [
+        "Immunology",
+        "T-cell selection"
+      ],
+      "source": "original-t-cell-selection-and-help",
+      "section": "OpenStax Microbiology §18.3, T-cell maturation, activation and helper subsets",
+      "steps": [
+        {
+          "title": "A repertoire must be useful and constrained",
+          "body": "Immature T cells rearrange receptor genes before antigen exposure. Positive selection retains cells able to interact suitably with self MHC; negative selection removes many strongly self-reactive cells. These are selection processes, not instructions from an infection to design a matching receptor. Some self-reactive cells persist, making peripheral regulation necessary."
+        },
+        {
+          "title": "Activation is a separate checkpoint",
+          "body": "A naive conventional T cell needs recognition of its peptide–MHC ligand and appropriate co-stimulation in an activating context. Recognition alone is not equivalent to productive priming. CD4 cells recognise conventional MHC II presentations; CD8 cells recognise conventional MHC I presentations. Existing antigen-presentation teaching explains exceptions such as cross-presentation."
+        },
+        {
+          "title": "Predict a function from the response context",
+          "body": "Helper subsets coordinate different effectors. Th1-associated IFN-gamma can strengthen macrophage antimicrobial activity; Th2-associated signals support responses involving eosinophils and IgE; Th17-associated signals help recruit neutrophils and support barriers; T follicular helper cells support germinal-centre B-cell responses. These are overlapping programmes, not single-marker diagnoses. Cytokine concentration alone does not establish a lineage or clinical outcome."
+        }
+      ],
+      "question": {
+        "prompt": "In a fictional culture, naive T cells bind their peptide–MHC ligand but receive no required co-stimulation. Which conclusion is justified?",
+        "options": [
+          {
+            "text": "Ligand recognition alone does not establish productive priming",
+            "reason": "Binding and activation are different experimental claims."
+          },
+          {
+            "text": "Positive thymic selection has just occurred",
+            "reason": "The stated experiment concerns peripheral naive cells, not developing thymocytes."
+          },
+          {
+            "text": "Every binding cell becomes an effective cytotoxic cell",
+            "reason": "Neither the required priming signals nor differentiation were established."
+          }
+        ],
+        "answer": 0
+      },
+      "recall": {
+        "prompt": "Trace a T cell from receptor selection to a justified effector response.",
+        "answer": "Separate thymic repertoire selection from peripheral priming; identify peptide–MHC recognition and co-stimulation, then specify the effector and target. A receptor-binding result alone proves neither successful priming nor pathogen control."
+      },
+      "related": [
+        "antigen-presentation",
+        "innate-adaptive"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "Trace a T cell from receptor selection to a justified effector response.",
+          "answer": "Separate thymic repertoire selection from peripheral priming; identify peptide–MHC recognition and co-stimulation, then specify the effector and target. A receptor-binding result alone proves neither successful priming nor pathogen control."
+        }
+      ]
+    },
+    {
+      "id": "b-cell-activation-and-antibody-function",
+      "subject": "genetics",
+      "title": "B-cell activation: linked recognition and antibody function",
+      "summary": "Explain linked recognition and separate antibody binding, secretion and effector action.",
+      "tags": [
+        "Immunology",
+        "B-cell activation"
+      ],
+      "source": "original-b-cell-activation-and-antibody-function",
+      "section": "OpenStax Microbiology §18.4, B-cell activation and responses",
+      "steps": [
+        {
+          "title": "Recognition starts with an accessible antigen",
+          "body": "A B-cell receptor binds an antigen in its accessible native form. The B cell can internalise that material, process protein and present peptides on MHC II. The B-cell epitope and helper-T-cell peptide need not be the same structure, but linked recognition connects them to the same antigenic material."
+        },
+        {
+          "title": "Help changes the response",
+          "body": "T-dependent responses use helper interactions, including CD40 and cytokine signals, to support expansion, differentiation and germinal-centre responses. Some repetitive non-protein antigens activate B cells through T-independent routes, with important differences in response quality. Do not equate every antibody response with identical affinity maturation or memory."
+        },
+        {
+          "title": "Binding is not the final biological effect",
+          "body": "Plasma cells secrete antibodies; memory B cells support later responses. Fab regions bind antigen, while Fc interactions help determine effector recruitment. Neutralisation, opsonisation and complement recruitment are distinct possible effects, constrained by isotype, target and location. Existing antibody-diversification teaching separates class switching from variable-region mutation."
+        }
+      ],
+      "question": {
+        "prompt": "A model antibody binds a toxin but does not reduce its interaction with a host receptor. What has the experiment demonstrated?",
+        "options": [
+          {
+            "text": "Neutralisation because all binding blocks function",
+            "reason": "Antibody binding need not interfere with the relevant toxin interaction."
+          },
+          {
+            "text": "A change in the B-cell receptor DNA sequence",
+            "reason": "Binding data alone do not measure genetic diversification."
+          },
+          {
+            "text": "Binding without demonstrated neutralisation",
+            "reason": "The functional receptor-blocking effect must be measured separately."
+          }
+        ],
+        "answer": 2
+      },
+      "recall": {
+        "prompt": "Explain how linked recognition differs from antibody effector function.",
+        "answer": "Linked recognition connects B-cell antigen uptake and peptide presentation to helper-T-cell recognition. Effector function concerns what secreted antibody subsequently does through antigen binding and appropriate Fc-mediated interactions."
+      },
+      "related": [
+        "antibody-mutation-class-switch",
+        "antigen-presentation"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "Explain how linked recognition differs from antibody effector function.",
+          "answer": "Linked recognition connects B-cell antigen uptake and peptide presentation to helper-T-cell recognition. Effector function concerns what secreted antibody subsequently does through antigen binding and appropriate Fc-mediated interactions."
+        }
+      ]
+    },
+    {
+      "id": "receptor-rearrangement-and-selection",
+      "subject": "genetics",
+      "title": "Receptor diversity: generate first, select afterwards",
+      "summary": "Distinguish V(D)J rearrangement from selection, class switching and inherited variation.",
+      "tags": [
+        "Immunology",
+        "Receptor diversity"
+      ],
+      "source": "original-receptor-rearrangement-and-selection",
+      "section": "Janeway et al., Immunobiology 5th ed., The generation of diversity in immunoglobulins",
+      "steps": [
+        {
+          "title": "Assemble a receptor before selecting a clone",
+          "body": "Developing B and T lymphocytes assemble antigen-receptor variable regions from gene segments. RAG-dependent recombination and junctional variation contribute to a large repertoire. An antigen later favours appropriate clones; it does not prescribe a receptor sequence to be assembled for that encounter."
+        },
+        {
+          "title": "Keep the molecular events separate",
+          "body": "Heavy-chain and TCR beta-chain variable regions use V, D and J segments; light chains and TCR alpha chains use V and J. Receptor rearrangement is a somatic developmental process. It is not the same as meiotic recombination, antibody class switching or the AID-dependent somatic hypermutation of activated B cells."
+        },
+        {
+          "title": "Control usefulness and self-reactivity",
+          "body": "A productive receptor must be expressed and pass lineage-appropriate selection. A large number of possible sequences does not imply that every sequence is functional or safe. Repertoire measurements also depend on the tissue, cell subset and sampling method; a small blood sample cannot count every clone in the body."
+        }
+      ],
+      "question": {
+        "prompt": "What best explains finding different receptor rearrangements in two lymphocyte clones from one individual?",
+        "options": [
+          {
+            "text": "Somatic receptor assembly in different developing clones",
+            "reason": "Clones can differ at rearranged receptor loci within the same individual."
+          },
+          {
+            "text": "Different inherited chromosome numbers in every tissue",
+            "reason": "Receptor rearrangement does not establish a constitutional chromosome-count change."
+          },
+          {
+            "text": "Antigen rewrote each clone to the sequence it requested",
+            "reason": "Selection acts on generated variation rather than prescribing the original sequence."
+          }
+        ],
+        "answer": 0
+      },
+      "recall": {
+        "prompt": "Contrast RAG-dependent rearrangement and AID-dependent antibody diversification.",
+        "answer": "RAG-dependent V(D)J assembly creates variable-region diversity during lymphocyte development. AID-dependent hypermutation and class switching occur in activated B cells; class switching changes heavy-chain constant-region expression and is distinct from initial receptor assembly."
+      },
+      "related": [
+        "antibody-mutation-class-switch",
+        "meiosis"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "Contrast RAG-dependent rearrangement and AID-dependent antibody diversification.",
+          "answer": "RAG-dependent V(D)J assembly creates variable-region diversity during lymphocyte development. AID-dependent hypermutation and class switching occur in activated B cells; class switching changes heavy-chain constant-region expression and is distinct from initial receptor assembly."
+        }
+      ]
+    },
+    {
+      "id": "mucosal-memory-and-vaccination",
+      "subject": "genetics",
+      "title": "Mucosal defence, memory and vaccination",
+      "summary": "Separate site-specific barrier defence from measured memory and protection.",
+      "tags": [
+        "Immunology",
+        "Mucosal defence, memory and vaccination"
+      ],
+      "source": "original-mucosal-memory-and-vaccination",
+      "section": "OpenStax Microbiology §18.5, active and passive immunisation",
+      "steps": [
+        {
+          "title": "The site changes the defence problem",
+          "body": "Mucosal surfaces must limit harmful invasion while encountering food and commensal organisms. Mucus, epithelial integrity, local innate effectors and adaptive responses cooperate. Secretory IgA can restrict attachment and entry at surfaces; serum antibody concentration alone does not describe the complete mucosal response."
+        },
+        {
+          "title": "Vaccination prepares an antigen-specific response",
+          "body": "Active immunisation presents antigen in a context that supports an adaptive response and memory without requiring the same harmful natural infection. Passive antibody can provide immediate antigen-specific effects but does not itself generate the recipient’s active memory. Vaccine platforms and route influence the response; no platform is universally best in every setting."
+        },
+        {
+          "title": "Measure memory separately from protection",
+          "body": "A recall response may be quicker or stronger than the initial response, but its measurement is not a universal guarantee of sterilising protection. Antibody amount, specificity, functional activity, tissue location and cellular responses answer different questions. This lesson explains mechanisms; current vaccine recommendations require current clinical guidance."
+        }
+      ],
+      "question": {
+        "prompt": "A fictional experiment supplies purified antibody to an animal and observes immediate neutralisation. Which inference is justified?",
+        "options": [
+          {
+            "text": "The recipient has certainly generated long-lived memory",
+            "reason": "No active immunisation or memory-cell measurement is supplied."
+          },
+          {
+            "text": "Every later mucosal infection will be prevented",
+            "reason": "One immediate assay does not establish protection against all future exposures."
+          },
+          {
+            "text": "Transferred antibody can act without showing new recipient memory",
+            "reason": "The experiment demonstrates passive activity, not the recipient’s memory-cell formation."
+          }
+        ],
+        "answer": 2
+      },
+      "recall": {
+        "prompt": "What evidence would distinguish passive antibody activity from active memory?",
+        "answer": "Identify where the antibody came from, then measure the recipient’s antigen-specific cells and delayed recall after the supplied antibody declines. Keep local mucosal defence, serum titre and challenge protection as separate outcomes."
+      },
+      "related": [
+        "immune-response-to-infection",
+        "b-cell-activation-and-antibody-function"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "What evidence would distinguish passive antibody activity from active memory?",
+          "answer": "Identify where the antibody came from, then measure the recipient’s antigen-specific cells and delayed recall after the supplied antibody declines. Keep local mucosal defence, serum titre and challenge protection as separate outcomes."
+        }
+      ]
+    },
+    {
+      "id": "immune-tolerance-and-autoimmunity",
+      "subject": "genetics",
+      "title": "Tolerance: central selection and peripheral restraint",
+      "summary": "Explain why self-reactive recognition is not equivalent to autoimmune tissue injury.",
+      "tags": [
+        "Immunology",
+        "Tolerance"
+      ],
+      "source": "original-immune-tolerance-and-autoimmunity",
+      "section": "OpenStax Microbiology §19.2, tolerance and autoimmune mechanisms",
+      "steps": [
+        {
+          "title": "A repertoire needs layers of restraint",
+          "body": "Central tolerance acts during lymphocyte development through mechanisms such as deletion and receptor editing in appropriate lineages. It does not remove every possible self-reactive clone. Peripheral mechanisms therefore regulate cells that encounter self outside primary lymphoid organs."
+        },
+        {
+          "title": "Context controls the response",
+          "body": "Anergy, deletion, inhibitory signalling and regulatory-cell activity can limit damaging responses. Regulatory T cells contribute to restraint through cell interactions and mediators. Loss of one regulatory pathway can change risk without proving that every self-reactive cell will cause disease."
+        },
+        {
+          "title": "Separate a marker from a mechanism of injury",
+          "body": "An autoantibody finding may support an investigation, but its presence alone does not establish that it caused tissue damage. Mechanistic reasoning asks which antigen is recognised, whether the antibody reaches it, what effectors are engaged and how the observation fits the clinical context. Historical associations and fictional scenarios are not diagnostic instructions."
+        }
+      ],
+      "question": {
+        "prompt": "A synthetic study detects a self-reactive antibody in serum without tissue or functional observations. What is established?",
+        "options": [
+          {
+            "text": "Complete failure of thymic negative selection",
+            "reason": "The result does not locate a developmental checkpoint defect."
+          },
+          {
+            "text": "A self-reactive binding result, with pathogenicity still unestablished",
+            "reason": "Binding alone does not identify a causal tissue-injury mechanism."
+          },
+          {
+            "text": "Autoimmune tissue injury in a specified organ",
+            "reason": "No organ injury evidence is supplied."
+          }
+        ],
+        "answer": 1
+      },
+      "recall": {
+        "prompt": "Explain why central tolerance does not make peripheral tolerance redundant.",
+        "answer": "Central selection reduces potentially harmful self-reactivity but does not eliminate every relevant clone. Peripheral regulation limits activation and effector action among surviving cells. Autoimmunity requires evidence about failed restraint and tissue injury, not recognition alone."
+      },
+      "related": [
+        "t-cell-selection-and-help",
+        "hypersensitivity-mechanisms"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "Explain why central tolerance does not make peripheral tolerance redundant.",
+          "answer": "Central selection reduces potentially harmful self-reactivity but does not eliminate every relevant clone. Peripheral regulation limits activation and effector action among surviving cells. Autoimmunity requires evidence about failed restraint and tissue injury, not recognition alone."
+        }
+      ]
+    },
+    {
+      "id": "immunodeficiency-mechanism-evidence",
+      "subject": "genetics",
+      "title": "Immunodeficiency: cell counts and function are different evidence",
+      "summary": "Localise a possible immune defect without turning a pattern into a diagnosis.",
+      "tags": [
+        "Immunology",
+        "Immunodeficiency"
+      ],
+      "source": "original-immunodeficiency-mechanism-evidence",
+      "section": "OpenStax Microbiology §19.4, immune deficiency and phagocyte function",
+      "steps": [
+        {
+          "title": "Ask what is missing or not working",
+          "body": "Immune deficiency can affect antibody production, T-cell function, phagocyte killing, complement or several compartments. Inborn errors and acquired causes are separate broad categories; presentation is not restricted to infancy. An infection pattern motivates testing but rarely identifies one molecular cause by itself."
+        },
+        {
+          "title": "Count and function answer different questions",
+          "body": "A normal neutrophil count does not establish a normal oxidative burst. NADPH-oxidase defects can impair reactive oxygen production despite the presence of phagocytes. Likewise, a B-cell count and an immunoglobulin measurement are different observations. Choose a validated functional assay that tests the proposed pathway."
+        },
+        {
+          "title": "Combine evidence and consider acquired causes",
+          "body": "Drugs, infection, nutritional state and protein loss can change immune findings. Repeat or confirm abnormal results with specimen handling and appropriate reference intervals in view. A fictional reduced-burst example teaches assay scope; it cannot establish a patient’s genotype, management or prognosis."
+        }
+      ],
+      "question": {
+        "prompt": "A fictional sample has a normal neutrophil count and repeatedly low stimulated oxidative-burst signal with valid controls. Which statement fits?",
+        "options": [
+          {
+            "text": "Cell number is preserved while the tested function is reduced",
+            "reason": "Enumeration and functional readouts can diverge."
+          },
+          {
+            "text": "The normal count proves normal oxidative killing",
+            "reason": "A count cannot replace the supplied functional assay."
+          },
+          {
+            "text": "A unique inherited variant has been identified",
+            "reason": "The functional pattern does not specify a sequence variant."
+          }
+        ],
+        "answer": 0
+      },
+      "recall": {
+        "prompt": "How would you distinguish an immune-cell count from a functional immune assessment?",
+        "answer": "A count enumerates cells in the sampled compartment. A functional assay tests a defined process under stated conditions. Interpret both with controls and context; neither alone establishes every cause or predicts every clinical consequence."
+      },
+      "related": [
+        "innate-adaptive",
+        "immune-response-to-infection"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "How would you distinguish an immune-cell count from a functional immune assessment?",
+          "answer": "A count enumerates cells in the sampled compartment. A functional assay tests a defined process under stated conditions. Interpret both with controls and context; neither alone establishes every cause or predicts every clinical consequence."
+        }
+      ]
+    },
+    {
+      "id": "immunoassay-design-and-controls",
+      "subject": "genetics",
+      "title": "Immunoassays: know what generates the signal",
+      "summary": "Interpret antigen and antibody assays using format-specific controls and limitations.",
+      "tags": [
+        "Immunology",
+        "Immunoassays"
+      ],
+      "source": "original-immunoassay-design-and-controls",
+      "section": "OpenStax Microbiology §20.4, enzyme immunoassay formats",
+      "steps": [
+        {
+          "title": "Trace the binding sequence",
+          "body": "In a sandwich antigen assay, capture and detection reagents bind the target under a validated design. An indirect antibody assay instead tests sample antibodies binding an antigen, often followed by a labelled anti-immunoglobulin reagent. Identify the analyte before interpreting the optical signal."
+        },
+        {
+          "title": "Controls make the observation interpretable",
+          "body": "A blank estimates background; negative and positive controls test expected absence and assay performance. A calibrator series can support concentration estimates only over a validated range. Washing, non-specific binding, interfering antibodies and saturation can alter signal. Competitive and sandwich formats need not share the same signal–concentration direction."
+        },
+        {
+          "title": "A positive result has a defined scope",
+          "body": "Antigen detection, serological evidence of exposure and functional neutralisation are different claims. A positive antibody test is not by itself proof of current viable infection or protection. Interpret assay timing, specimen and pre-test context, and confirm where the validated pathway requires it."
+        }
+      ],
+      "question": {
+        "prompt": "An indirect assay detects antibodies against antigen X. What does this result directly support?",
+        "options": [
+          {
+            "text": "All detected antibodies neutralise X",
+            "reason": "Binding does not itself establish a functional neutralising effect."
+          },
+          {
+            "text": "Sample binding to antigen X under the assay conditions",
+            "reason": "It establishes the measured antibody-binding result within assay limitations."
+          },
+          {
+            "text": "Viable X organisms are currently replicating",
+            "reason": "Antibody binding is not a viability measurement."
+          }
+        ],
+        "answer": 1
+      },
+      "recall": {
+        "prompt": "Explain why an ELISA signal cannot be interpreted without the assay format.",
+        "answer": "Trace the analyte, binding reagents, reporter and controls. Determine whether the validated format makes signal rise or fall with analyte. Separate antigen or antibody detection from a functional or diagnostic conclusion."
+      },
+      "related": [
+        "b-cell-activation-and-antibody-function",
+        "genetic-testing"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "Explain why an ELISA signal cannot be interpreted without the assay format.",
+          "answer": "Trace the analyte, binding reagents, reporter and controls. Determine whether the validated format makes signal rise or fall with analyte. Separate antigen or antibody detection from a functional or diagnostic conclusion."
+        }
+      ]
+    },
+    {
+      "id": "flow-cytometry-gating-denominators",
+      "subject": "genetics",
+      "title": "Flow cytometry: gates, controls and denominators",
+      "summary": "Calculate a gated proportion and distinguish phenotype from cell function.",
+      "tags": [
+        "Immunology",
+        "Flow cytometry"
+      ],
+      "source": "original-flow-cytometry-gating-denominators",
+      "section": "OpenStax Microbiology §20.5, flow cytometry and labelled cell subsets",
+      "steps": [
+        {
+          "title": "Define the population before reading a marker",
+          "body": "Flow cytometry records signals from events passing the instrument. Debris exclusion, singlet selection and viability gating can define an interpretable cell population. Scatter supports a selection strategy but is not a universal cell-identity label. Document the gate sequence before reporting percentages."
+        },
+        {
+          "title": "Markers require a panel and controls",
+          "body": "A fluorophore-associated antibody reports binding in a specified channel. Compensation addresses spectral spillover in conventional multicolour analysis; suitable controls help distinguish background and true signal. A single CD marker rarely supplies every lineage, activation and functional conclusion."
+        },
+        {
+          "title": "Keep the denominator visible",
+          "body": "If 120 events are marker-positive among 300 selected lymphocytes, the proportion is 40% of that gate. It is not 40% of all blood cells unless those are the denominator. A percentage does not itself supply an absolute count, and marker expression does not prove cytotoxic function. The numbers here are synthetic."
+        }
+      ],
+      "question": {
+        "prompt": "In a synthetic panel, 120 of 300 gated lymphocytes express marker M, from 1,000 recorded events. Which report is correct?",
+        "options": [
+          {
+            "text": "40% of all 1,000 events express M",
+            "reason": "The all-event denominator would give 12%, if those events were suitable for that claim."
+          },
+          {
+            "text": "120 cells per microlitre express M",
+            "reason": "No sample-volume or absolute-count calibration is supplied."
+          },
+          {
+            "text": "40% of the gated lymphocytes express M",
+            "reason": "120/300 = 0.40; the gate supplies the denominator."
+          }
+        ],
+        "answer": 2
+      },
+      "recall": {
+        "prompt": "What must accompany a flow-cytometry percentage?",
+        "answer": "State the specimen, gate sequence, denominator, marker panel and relevant controls. Distinguish proportions from absolute counts and phenotype from a directly measured functional response."
+      },
+      "related": [
+        "immunoassay-design-and-controls",
+        "lymphoid-organs"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "What must accompany a flow-cytometry percentage?",
+          "answer": "State the specimen, gate sequence, denominator, marker panel and relevant controls. Distinguish proportions from absolute counts and phenotype from a directly measured functional response."
+        }
+      ]
+    },
+    {
+      "id": "transplant-and-tumour-immune-recognition",
+      "subject": "genetics",
+      "title": "Transplantation and tumours: recognition, direction and escape",
+      "summary": "Distinguish host-versus-graft, graft-versus-host and tumour recognition.",
+      "tags": [
+        "Immunology",
+        "Transplantation and tumours"
+      ],
+      "source": "original-transplant-and-tumour-immune-recognition",
+      "section": "OpenStax Microbiology §19.3, graft rejection and graft-versus-host disease",
+      "steps": [
+        {
+          "title": "Track which immune cells attack which tissue",
+          "body": "Host-versus-graft rejection involves recipient immunity directed against a graft. Graft-versus-host disease involves immunocompetent donor cells attacking recipient tissues in a susceptible setting. The direction of attack matters; sharing the word graft does not make the mechanisms interchangeable."
+        },
+        {
+          "title": "Recognition can produce benefit and injury",
+          "body": "Allogeneic MHC and other antigen differences can provoke responses. Matching reduces particular incompatibilities but does not establish absolute tolerance. Immune suppression may limit damaging responses while also reducing useful defence. This is a mechanistic framework, not a transplant-management protocol."
+        },
+        {
+          "title": "Tumours change recognition and effector context",
+          "body": "A tumour may express altered antigens yet evade effective immunity through reduced antigen presentation or inhibitory signals. Checkpoint blockade can release inhibitory signalling in suitable contexts, but antigen recognition, infiltration and clinical response remain distinct outcomes. No response rate or treatment recommendation follows from this introductory model."
+        }
+      ],
+      "question": {
+        "prompt": "In a fictional transplant model, transferred donor T cells damage recipient tissues. Which direction describes the event?",
+        "options": [
+          {
+            "text": "Graft-versus-host",
+            "reason": "Donor immune cells are the effectors and recipient tissue is the target."
+          },
+          {
+            "text": "Host-versus-graft",
+            "reason": "That direction would make recipient immune cells attack the graft."
+          },
+          {
+            "text": "Proof of tumour-antigen-specific immunity",
+            "reason": "No tumour target or tumour-antigen evidence is supplied."
+          }
+        ],
+        "answer": 0
+      },
+      "recall": {
+        "prompt": "Explain why recognition alone does not predict successful tumour control.",
+        "answer": "Antigen display, appropriate immune-cell access, activation, inhibitory signals and target susceptibility constrain the response. A recognition assay or infiltrating-cell count is not a verified clinical benefit."
+      },
+      "related": [
+        "antigen-presentation",
+        "t-cell-selection-and-help"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "Explain why recognition alone does not predict successful tumour control.",
+          "answer": "Antigen display, appropriate immune-cell access, activation, inhibitory signals and target susceptibility constrain the response. A recognition assay or infiltrating-cell count is not a verified clinical benefit."
+        }
+      ]
+    },
+    {
+      "id": "variant-class-and-mechanism",
+      "subject": "genetics",
+      "title": "Variant class is not a verdict on function",
+      "summary": "Distinguish sequence consequence, molecular mechanism and clinical interpretation.",
+      "tags": [
+        "Genetics",
+        "Variant class is not a verdict on function"
+      ],
+      "source": "original-variant-class-and-mechanism",
+      "section": "MedlinePlus Genetics, gene variant types and possible consequences",
+      "steps": [
+        {
+          "title": "Describe the change before interpreting it",
+          "body": "A substitution, insertion, deletion and copy-number change describe different DNA observations. Synonymous, missense and nonsense describe particular coding consequences; they do not supply a complete functional or clinical classification. Keep the affected transcript and reference sequence explicit."
+        },
+        {
+          "title": "Build a mechanistic chain",
+          "body": "A coding or regulatory change may alter RNA abundance, splicing, protein amount or protein activity. Haploinsufficiency concerns insufficient normal dosage; dominant-negative action requires interference by an altered product. Loss of function does not always imply recessive inheritance, and gain of function is not synonymous with dominant-negative action."
+        },
+        {
+          "title": "Separate evidence levels",
+          "body": "An observed sequence difference may be benign, pathogenic or uncertain under an appropriate interpretation framework. Population, segregation and functional evidence answer different questions. A synthetic enzyme experiment demonstrates the tested property, not the full penetrance or clinical prognosis of a real variant."
+        }
+      ],
+      "question": {
+        "prompt": "A synthetic variant produces an altered subunit that interferes with normal subunits. Which mechanism is being tested?",
+        "options": [
+          {
+            "text": "Dominant-negative interference",
+            "reason": "The altered product impairs the function of otherwise normal partners."
+          },
+          {
+            "text": "Simple absence of all altered protein",
+            "reason": "Interference requires an altered product in the stated model."
+          },
+          {
+            "text": "A synonymous label alone",
+            "reason": "The scenario describes functional interference, not only a coding label."
+          }
+        ],
+        "answer": 0
+      },
+      "recall": {
+        "prompt": "Why is a variant annotation not a complete disease explanation?",
+        "answer": "Annotation describes the sequence or predicted coding consequence. A disease explanation needs a supported molecular mechanism and clinical evidence, including the relevant inheritance and phenotype. An uncertain variant must remain uncertain."
+      },
+      "related": [
+        "synonymous-variant-sequence-readout-scope",
+        "inheritance"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "Why is a variant annotation not a complete disease explanation?",
+          "answer": "Annotation describes the sequence or predicted coding consequence. A disease explanation needs a supported molecular mechanism and clinical evidence, including the relevant inheritance and phenotype. An uncertain variant must remain uncertain."
+        }
+      ]
+    },
+    {
+      "id": "chromosome-dosage-and-rearrangement",
+      "subject": "genetics",
+      "title": "Chromosomes: dosage, structure and assay resolution",
+      "summary": "Explain why balanced structure, copy number and chromosome count are separate observations.",
+      "tags": [
+        "Genetics",
+        "Chromosomes"
+      ],
+      "source": "original-chromosome-dosage-and-rearrangement",
+      "section": "MedlinePlus Genetics, structural chromosome changes",
+      "steps": [
+        {
+          "title": "Count, arrange and measure dosage separately",
+          "body": "A chromosome count identifies numerical changes in the sampled cells. Structural rearrangements change the arrangement of material; deletions and duplications change dosage. A balanced rearrangement can preserve overall dosage while disrupting a gene or its regulation. Balanced therefore does not mean every functional consequence is excluded."
+        },
+        {
+          "title": "Choose a method for the proposed change",
+          "body": "A conventional karyotype shows sufficiently large structural and numerical differences. Targeted FISH asks about selected loci; copy-number microarrays address gains and losses within platform coverage. A normal copy-number result cannot exclude every balanced rearrangement or sequence-level variant."
+        },
+        {
+          "title": "Consider sampling and reproductive consequences",
+          "body": "A mosaic result depends on the tissue and cells examined. A constitutional rearrangement and a tumour-specific rearrangement are different findings. In a fictional balanced-translocation carrier, possible unbalanced gametes concern meiotic segregation, not a claim that every pregnancy is affected or a numerical risk without a defined model."
+        }
+      ],
+      "question": {
+        "prompt": "A model exchanges two chromosome segments without a detectable dosage change. Which test alone is least suited to exclude that balanced exchange?",
+        "options": [
+          {
+            "text": "A validated breakpoint-specific test for that exchange",
+            "reason": "A correctly targeted breakpoint assay can directly investigate the known exchange."
+          },
+          {
+            "text": "A standard copy-number microarray",
+            "reason": "The specified exchange preserves the quantity measured by a dosage assay."
+          },
+          {
+            "text": "An appropriate structural analysis with adequate resolution",
+            "reason": "A suitable structural method addresses arrangement, subject to its limits."
+          }
+        ],
+        "answer": 1
+      },
+      "recall": {
+        "prompt": "Explain why 46 chromosomes does not prove a structurally and functionally unchanged genome.",
+        "answer": "Count, dosage and sequence arrangement describe different properties. A cell can retain 46 chromosomes with a balanced rearrangement, a small copy change or a sequence variant. Interpretation depends on method resolution and sampled tissue."
+      },
+      "related": [
+        "meiosis",
+        "genetic-testing"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "Explain why 46 chromosomes does not prove a structurally and functionally unchanged genome.",
+          "answer": "Count, dosage and sequence arrangement describe different properties. A cell can retain 46 chromosomes with a balanced rearrangement, a small copy change or a sequence variant. Interpretation depends on method resolution and sampled tissue."
+        }
+      ]
+    },
+    {
+      "id": "epigenetic-parent-of-origin-evidence",
+      "subject": "genetics",
+      "title": "Epigenetics and parent of origin: sequence is not expression",
+      "summary": "Distinguish allele origin, DNA sequence and epigenetic regulation.",
+      "tags": [
+        "Genetics",
+        "Epigenetics and parent of origin"
+      ],
+      "source": "original-epigenetic-parent-of-origin-evidence",
+      "section": "MedlinePlus Genetics, genomic imprinting and uniparental disomy",
+      "steps": [
+        {
+          "title": "Expression can differ without a sequence change",
+          "body": "DNA methylation and chromatin-associated regulation can alter gene activity without changing the underlying nucleotide sequence. Effects depend on genomic context and cell type; not every methylated position means complete gene silencing. Epigenetic regulation does not replace the need to identify the relevant gene and tissue."
+        },
+        {
+          "title": "Parent of origin supplies different information",
+          "body": "Genomic imprinting involves parent-of-origin-dependent expression at particular loci. A deletion, uniparental disomy and an imprinting-control defect can produce different molecular findings with convergent expression consequences. Testing only copy number cannot detect every imprinting mechanism."
+        },
+        {
+          "title": "Match evidence to the claim",
+          "body": "A methylation assay measures a specified epigenetic feature in a sample. It does not alone identify every underlying DNA cause or establish that a state will be transmitted across generations. Human transgenerational claims need evidence beyond a single exposure-associated difference."
+        }
+      ],
+      "question": {
+        "prompt": "A synthetic imprinted locus has two copies but both are inherited from one parent. Which concept describes the origin observation?",
+        "options": [
+          {
+            "text": "A deletion proven by copy number",
+            "reason": "The scenario explicitly retains two copies."
+          },
+          {
+            "text": "An automatic change to every DNA base",
+            "reason": "Parental origin is not a claim of universal sequence mutation."
+          },
+          {
+            "text": "Uniparental disomy at that locus",
+            "reason": "Both homologous contributions originate from one parent under the stated model."
+          }
+        ],
+        "answer": 2
+      },
+      "recall": {
+        "prompt": "Why might a normal dosage assay leave an imprinting question unresolved?",
+        "answer": "Two copies can still have an abnormal parental-origin or methylation pattern. Dosage, parental origin and epigenetic state need appropriately matched measurements. Do not infer the expression outcome at every locus from copy number alone."
+      },
+      "related": [
+        "genetic-testing",
+        "chromatin-access-and-topology"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "Why might a normal dosage assay leave an imprinting question unresolved?",
+          "answer": "Two copies can still have an abnormal parental-origin or methylation pattern. Dosage, parental origin and epigenetic state need appropriately matched measurements. Do not infer the expression outcome at every locus from copy number alone."
+        }
+      ]
+    },
+    {
+      "id": "sex-linked-transmission-models",
+      "subject": "genetics",
+      "title": "Sex-linked inheritance: transmit the chromosome first",
+      "summary": "Trace X-linked transmission under explicit Mendelian assumptions.",
+      "tags": [
+        "Genetics",
+        "Sex-linked inheritance"
+      ],
+      "source": "original-sex-linked-transmission-models",
+      "section": "MedlinePlus Genetics, inheritance patterns",
+      "steps": [
+        {
+          "title": "Start with parental chromosomes",
+          "body": "In a simplified XX/XY inheritance model, a father supplies his X chromosome to daughters and his Y to sons. A mother supplies one of her X chromosomes to each child. Trace this transmission before assigning a dominant or recessive phenotype model. Sex-limited traits and X-linked loci are not synonyms."
+        },
+        {
+          "title": "State the phenotype assumptions",
+          "body": "A typical XY individual is hemizygous for most X-linked loci, but pseudoautosomal regions are an important exception. Penetrance, X inactivation and variable expression can complicate phenotypes in XX individuals. A pedigree pattern is evidence for a model, not proof of a unique causal locus."
+        },
+        {
+          "title": "Use conditional risks carefully",
+          "body": "For a heterozygous mother and a father without a specified X-linked recessive variant, half the sons inherit the variant under the simple model. That is a conditional probability among sons, not half of all children being affected. State sex probability, penetrance and parental genotype assumptions before multiplying risks."
+        }
+      ],
+      "question": {
+        "prompt": "Under a fully penetrant X-linked recessive model, an unaffected father and heterozygous mother have a son. What is his variant-inheritance probability?",
+        "options": [
+          {
+            "text": "One quarter because the child might be a daughter",
+            "reason": "The question already conditions on the child being a son."
+          },
+          {
+            "text": "Zero because the father is unaffected",
+            "reason": "The son’s X comes from the mother in the stated model."
+          },
+          {
+            "text": "One half",
+            "reason": "The son receives one of the mother’s two X chromosomes."
+          }
+        ],
+        "answer": 2
+      },
+      "recall": {
+        "prompt": "Why must an inheritance probability name its denominator?",
+        "answer": "A risk among sons differs from a risk among all children. State parental genotypes, transmission rules and phenotype assumptions, then calculate conditional probabilities. Do not substitute sex-limited expression for chromosomal linkage."
+      },
+      "related": [
+        "inheritance",
+        "recessive-conditional-probability"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "Why must an inheritance probability name its denominator?",
+          "answer": "A risk among sons differs from a risk among all children. State parental genotypes, transmission rules and phenotype assumptions, then calculate conditional probabilities. Do not substitute sex-limited expression for chromosomal linkage."
+        }
+      ]
+    },
+    {
+      "id": "cancer-somatic-and-germline-evidence",
+      "subject": "genetics",
+      "title": "Cancer genetics: sample origin and two-hit reasoning",
+      "summary": "Distinguish a tumour finding from an inherited cancer predisposition.",
+      "tags": [
+        "Genetics",
+        "Cancer genetics"
+      ],
+      "source": "original-cancer-somatic-and-germline-evidence",
+      "section": "National Cancer Institute, The Genetics of Cancer",
+      "steps": [
+        {
+          "title": "The sample limits the inheritance claim",
+          "body": "A tumour sequence can contain acquired alterations absent from constitutional tissues. Detecting a variant in tumour DNA does not alone establish that it was inherited or is present in every cell. A suitably consented constitutional assessment addresses a different question from tumour profiling."
+        },
+        {
+          "title": "Separate oncogene and suppressor mechanisms",
+          "body": "Activating changes can increase an oncogene’s growth-promoting activity. Loss of tumour-suppressor function can remove restraints; in a simplified two-hit model, both functional copies become disabled within a cell lineage. These are useful frameworks with gene- and context-specific exceptions, not universal rules for every cancer."
+        },
+        {
+          "title": "Explain familial risk at the correct level",
+          "body": "A person inheriting one altered tumour-suppressor allele can have a dominant pattern of predisposition at the family level even when a further somatic hit is required in a tumour cell. Predisposition is not certainty. Risk estimates need gene-specific evidence, age and family context."
+        }
+      ],
+      "question": {
+        "prompt": "A fictional person inherits one inactive tumour-suppressor allele; a tumour later loses the functional partner. Which statement is consistent?",
+        "options": [
+          {
+            "text": "Every cell necessarily contains both hits",
+            "reason": "The second hit is specified only in the tumour lineage."
+          },
+          {
+            "text": "Family-level predisposition can be dominant while the tumour acquires a second hit",
+            "reason": "The family and cellular descriptions refer to different levels."
+          },
+          {
+            "text": "Both hits must have been inherited from the parents",
+            "reason": "The scenario explicitly supplies a later somatic event."
+          }
+        ],
+        "answer": 1
+      },
+      "recall": {
+        "prompt": "How can dominant familial predisposition coexist with two-hit cellular reasoning?",
+        "answer": "Inheritance of one altered allele can increase a person’s risk. A susceptible cell may later lose remaining function through a somatic event. The family transmission pattern and the cellular mechanism describe different observations."
+      },
+      "related": [
+        "inheritance",
+        "dna-repair"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "How can dominant familial predisposition coexist with two-hit cellular reasoning?",
+          "answer": "Inheritance of one altered allele can increase a person’s risk. A susceptible cell may later lose remaining function through a somatic event. The family transmission pattern and the cellular mechanism describe different observations."
+        }
+      ]
+    },
+    {
+      "id": "genome-environment-causal-evidence",
+      "subject": "genetics",
+      "title": "Genome and environment: association, interaction and evolution",
+      "summary": "Distinguish an association from a demonstrated gene–environment mechanism.",
+      "tags": [
+        "Genetics",
+        "Genome and environment"
+      ],
+      "source": "original-genome-environment-causal-evidence",
+      "section": "NHGRI Genetics Glossary, Gene–Environment Interaction",
+      "steps": [
+        {
+          "title": "Specify the outcome and exposure",
+          "body": "A genetic association compares outcomes across measured genotypes; an environmental association compares defined exposures. Population structure, measurement error and shared causes can create misleading patterns. State the population, outcome, exposure and time window before proposing a mechanism."
+        },
+        {
+          "title": "Interaction depends on a chosen model",
+          "body": "A combined genotype-and-exposure effect can differ from a specified additive or multiplicative expectation. The scale must be named. An observed interaction is not proof of one biochemical mechanism, and a molecular mechanism does not automatically predict a population effect size."
+        },
+        {
+          "title": "Keep evolutionary and individual claims separate",
+          "body": "Allele frequencies can change through drift, migration, mutation and selection. Selection concerns differential reproductive contribution under particular conditions, not a judgement that an allele is good for every person. The existing drift model provides sampling experiments; no population is assigned superiority by this lesson."
+        }
+      ],
+      "question": {
+        "prompt": "A synthetic association vanishes after accounting for a measured shared ancestry structure. Which concern does this illustrate?",
+        "options": [
+          {
+            "text": "Population structure can confound a genotype–outcome association",
+            "reason": "Group structure can link genotype and outcome without the proposed direct effect."
+          },
+          {
+            "text": "The original association proved a molecular mechanism",
+            "reason": "An association alone did not establish the causal pathway."
+          },
+          {
+            "text": "Every variant is under positive selection",
+            "reason": "No selection or reproductive-success data are supplied."
+          }
+        ],
+        "answer": 0
+      },
+      "recall": {
+        "prompt": "What would strengthen a proposed gene–environment explanation?",
+        "answer": "Define exposure and outcome, address confounding and measurement, replicate the association and test a matching mechanism. Specify the interaction scale; retain uncertainty about individual prediction and evolutionary interpretation."
+      },
+      "related": [
+        "genetic-drift-sampling-model",
+        "allele-and-genotype-counts"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "What would strengthen a proposed gene–environment explanation?",
+          "answer": "Define exposure and outcome, address confounding and measurement, replicate the association and test a matching mechanism. Specify the interaction scale; retain uncertainty about individual prediction and evolutionary interpretation."
+        }
+      ]
+    },
+    {
+      "id": "genetic-screening-risk-and-confirmation",
+      "subject": "genetics",
+      "title": "Genetic screening: risk estimates need confirmation",
+      "summary": "Calculate a predictive value from synthetic counts and separate screening from diagnosis.",
+      "tags": [
+        "Genetics",
+        "Genetic screening"
+      ],
+      "source": "original-genetic-screening-risk-and-confirmation",
+      "section": "MedlinePlus Genetics, uses of genetic testing and screening",
+      "steps": [
+        {
+          "title": "Define the purpose and population",
+          "body": "Screening identifies people with increased likelihood who may benefit from further assessment. Diagnostic testing investigates a defined clinical question. A screening programme also needs evidence of benefit, harms, follow-up access and informed choice; test accuracy alone is not the whole programme."
+        },
+        {
+          "title": "Use the stated denominator",
+          "body": "In a fictional screened cohort, there are 8 true-positive and 72 false-positive results. The positive predictive value is 8/(8+72), or 10%. Sensitivity instead conditions on those with the target condition. Changing prevalence can change predictive value even if sensitivity and specificity remain the same."
+        },
+        {
+          "title": "Do not convert risk into certainty",
+          "body": "A positive screen requires its validated follow-up pathway. A negative screen reduces risk within the test’s scope but cannot exclude every genetic condition. Genomic findings also require careful handling of uncertain and incidental results, consent and the possibility that re-interpretation changes over time."
+        }
+      ],
+      "question": {
+        "prompt": "A synthetic screen yields 8 true-positive and 72 false-positive results. What is the positive predictive value?",
+        "options": [
+          {
+            "text": "90%",
+            "reason": "Seventy-two of eighty represents the false-positive fraction among positives."
+          },
+          {
+            "text": "Impossible without the negative-test count",
+            "reason": "Positive predictive value uses the supplied positive-result counts; sensitivity would need other data."
+          },
+          {
+            "text": "10%",
+            "reason": "Eight of the eighty positive results are true positives."
+          }
+        ],
+        "answer": 2
+      },
+      "recall": {
+        "prompt": "Why can a highly sensitive screening test still have a low positive predictive value?",
+        "answer": "Predictive value depends on the frequency of the condition in the tested population as well as false-positive results. In a low-prevalence population, false positives can outnumber true positives. A screen is not a diagnosis."
+      },
+      "related": [
+        "genetic-testing",
+        "cohort-case-control-denominators"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "Why can a highly sensitive screening test still have a low positive predictive value?",
+          "answer": "Predictive value depends on the frequency of the condition in the tested population as well as false-positive results. In a low-prevalence population, false positives can outnumber true positives. A screen is not a diagnosis."
+        }
+      ]
+    },
+    {
+      "id": "pharmacogenomic-evidence-and-limits",
+      "subject": "genetics",
+      "title": "Pharmacogenomics: genotype, exposure and drug response",
+      "summary": "Distinguish a pharmacogenetic result from an individual treatment recommendation.",
+      "tags": [
+        "Genetics",
+        "Pharmacogenomics"
+      ],
+      "source": "original-pharmacogenomic-evidence-and-limits",
+      "section": "MedlinePlus Genetics, Pharmacogenomics",
+      "steps": [
+        {
+          "title": "Trace the relevant part of drug response",
+          "body": "A variant may affect drug metabolism, transport or a pharmacodynamic target. Reduced metabolism can raise exposure to an active parent drug, but may reduce formation of an active metabolite from a prodrug. Direction depends on the specified drug and pathway; slow metabolism does not always mean stronger effect."
+        },
+        {
+          "title": "Genotype is one layer of evidence",
+          "body": "A laboratory genotype may support an inferred function category using a validated interpretation. Co-medication, organ function, adherence and environmental factors also influence exposure and response. Genotype, measured concentration and clinical response are separate observations."
+        },
+        {
+          "title": "Use qualified current guidance for decisions",
+          "body": "A clinically useful recommendation depends on the exact gene–drug pair, assay, evidence and current guidance. This lesson supplies fictional reasoning exercises and no dosing instructions. Do not classify every variant as actionable or imply that a genotype alone guarantees efficacy or adverse effects."
+        }
+      ],
+      "question": {
+        "prompt": "A synthetic prodrug requires enzyme E to form its active product. E activity is greatly reduced, with other pathways held constant. What is predicted?",
+        "options": [
+          {
+            "text": "Necessarily greater active-product exposure",
+            "reason": "That would reverse the specified activation mechanism."
+          },
+          {
+            "text": "A patient-specific dose can now be prescribed",
+            "reason": "A simplified mechanism is insufficient for a clinical dosing decision."
+          },
+          {
+            "text": "Reduced formation of the active product",
+            "reason": "The stated activation step is less effective."
+          }
+        ],
+        "answer": 2
+      },
+      "recall": {
+        "prompt": "Why can the same enzyme-function change have opposite implications for two drugs?",
+        "answer": "For one drug the enzyme may clear an active parent compound; for another it may create an active metabolite. Specify the drug, pathway and competing factors before predicting exposure or response."
+      },
+      "related": [
+        "genetic-testing",
+        "enzyme-kinetics"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "Why can the same enzyme-function change have opposite implications for two drugs?",
+          "answer": "For one drug the enzyme may clear an active parent compound; for another it may create an active metabolite. Specify the drug, pathway and competing factors before predicting exposure or response."
+        }
+      ]
+    },
+    {
+      "id": "nutrigenomic-claims-and-evidence",
+      "subject": "genetics",
+      "title": "Nutrigenomics: distinguish a mechanism from a diet claim",
+      "summary": "Evaluate genotype-related nutrition claims without inferring an unsupported personalised diet.",
+      "tags": [
+        "Genetics",
+        "Nutrigenomics"
+      ],
+      "source": "original-nutrigenomic-claims-and-evidence",
+      "section": "Nutritional Genomics and Direct-to-Consumer Genetic Testing: An Overview (2018), definitions and evidence limitations",
+      "steps": [
+        {
+          "title": "Name the direction of the question",
+          "body": "Nutrigenetics asks how inherited variation relates to response to dietary factors. Nutrigenomics examines how nutrition affects gene activity and broader molecular systems. These perspectives overlap but do not make every gene-associated food claim clinically actionable."
+        },
+        {
+          "title": "A molecular readout is not a health outcome",
+          "body": "A change in RNA abundance after a nutrient exposure can show a response in that cell model. It does not alone prove improved health, an optimal diet or the same effect in another tissue. Dose, duration, baseline nutritional status and controls affect the interpretation."
+        },
+        {
+          "title": "Assess evidence and avoid deterministic promises",
+          "body": "A useful claim needs reproducible human evidence for the relevant population and outcome, attention to confounding and a justified benefit–harm balance. An association with a dietary preference is not a prescriptive dietary requirement. This topic teaches evidence appraisal, not individual nutritional treatment."
+        }
+      ],
+      "question": {
+        "prompt": "A fictional nutrient raises a transcript level in cultured cells. Which conclusion is directly supported?",
+        "options": [
+          {
+            "text": "An expression response under those culture conditions",
+            "reason": "The measurement concerns that molecular readout in the stated model."
+          },
+          {
+            "text": "A universally healthier diet for all carriers",
+            "reason": "No human outcome or carrier comparison is provided."
+          },
+          {
+            "text": "Permanent alteration of every DNA sequence",
+            "reason": "Transcript abundance does not establish a sequence alteration."
+          }
+        ],
+        "answer": 0
+      },
+      "recall": {
+        "prompt": "What would you require before endorsing a genotype-based diet claim?",
+        "answer": "A specified exposure, genotype and meaningful outcome; replicated human evidence, suitable controls, uncertainty and safety assessment. Keep cell-expression observations separate from proven clinical benefit."
+      },
+      "related": [
+        "genome-environment-causal-evidence",
+        "energy-balance"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "What would you require before endorsing a genotype-based diet claim?",
+          "answer": "A specified exposure, genotype and meaningful outcome; replicated human evidence, suitable controls, uncertainty and safety assessment. Keep cell-expression observations separate from proven clinical benefit."
+        }
+      ]
+    },
+    {
+      "id": "prenatal-screening-and-diagnostic-scope",
+      "subject": "genetics",
+      "title": "Prenatal genetics: specimen, screening and diagnostic scope",
+      "summary": "Distinguish cell-free DNA screening from specimen-based diagnosis and its limits.",
+      "tags": [
+        "Genetics",
+        "Prenatal genetics"
+      ],
+      "source": "original-prenatal-screening-and-diagnostic-scope",
+      "section": "MedlinePlus Medical Tests, Prenatal Cell-Free DNA Screening",
+      "steps": [
+        {
+          "title": "Specify whose material is being measured",
+          "body": "Prenatal screening and diagnosis use different specimens and methods. Cell-free DNA screening analyses a mixture in maternal blood with a placental contribution; it is not direct sequencing of every fetal cell. Placental and fetal findings can differ, including through mosaicism."
+        },
+        {
+          "title": "Separate a screen from a diagnostic procedure",
+          "body": "A high-risk screening result is not a definitive fetal diagnosis. Chorionic-villus and amniotic-fluid sampling address different specimens and have procedure-specific considerations. The method used on the sample determines which variant classes can be investigated. Current counselling and obstetric guidance are required for clinical decisions."
+        },
+        {
+          "title": "Describe what a negative result leaves open",
+          "body": "A result within the tested range cannot establish the absence of all genetic or developmental conditions. Residual risk depends on the condition, assay and specimen. The fictional examples here concern evidence boundaries; they supply neither a procedure recommendation nor an individual pregnancy risk estimate."
+        }
+      ],
+      "question": {
+        "prompt": "A cell-free DNA screen reports increased likelihood of a chromosome condition. Which statement is justified?",
+        "options": [
+          {
+            "text": "Every fetal cell has the stated chromosome change",
+            "reason": "The screen does not sample every fetal cell."
+          },
+          {
+            "text": "The result excludes placental mosaicism",
+            "reason": "The placental contribution is one reason the scope must be considered."
+          },
+          {
+            "text": "Follow-up is needed within the validated diagnostic pathway",
+            "reason": "The screening result is a risk signal rather than a definitive fetal diagnosis."
+          }
+        ],
+        "answer": 2
+      },
+      "recall": {
+        "prompt": "Why must a prenatal result name both specimen and method?",
+        "answer": "The specimen determines which cells or DNA sources are represented, and the method determines what changes can be detected. Screening likelihood, diagnostic findings and residual uncertainty remain separate."
+      },
+      "related": [
+        "meiosis",
+        "genetic-testing"
+      ],
+      "updatedAt": "2026-12-19",
+      "minutes": 8,
+      "oralExamination": [
+        {
+          "prompt": "Why must a prenatal result name both specimen and method?",
+          "answer": "The specimen determines which cells or DNA sources are represented, and the method determines what changes can be detected. Screening likelihood, diagnostic findings and residual uncertainty remain separate."
+        }
+      ]
+    },
+    {
       "id": "thoracic-cage-landmarks",
       "subject": "anatomy",
       "title": "Thoracic cage and landmarks",

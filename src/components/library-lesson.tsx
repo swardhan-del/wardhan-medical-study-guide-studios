@@ -1,3 +1,4 @@
+import { ImmunologyPilotDiagram } from "./immunology-pilot-diagrams";
 import { sectionCheckpointItems } from "@/content/section-checkpoints";
 import { PracticeQuestion } from "./practice-question";
 import { AudiometryChartExplorer } from "./audiometry-chart-explorer";
@@ -310,6 +311,7 @@ export function LibraryLesson({ lesson, reviewVisuals, embedded = false }: { les
           )}
           {!["retinal-structure-light-signal-direction", "myelin-and-glial-cells", "ovarian-histology-and-development", "female-tract-histology-and-development", "mammary-histology-and-development", "reproductive-histology", "brain-and-csf-barriers", "neurulation", "placenta", "epithelia", "microscopy", "renal-histology", "muscle-histology"].includes(lesson.id) && <FigureGallery figures={figuresForResource(lesson.id).filter(figure => !["normal-lymph-node-architecture", ...lymphoidComparisonSpecimens.map(specimen => specimen.data.figureId)].includes(figure.id))} title="Connect the figure with the explanation" />}
           {lesson.id === "limbs-plexus-and-joints" && <PlexusRecall />}
+          <ImmunologyPilotDiagram lessonId={lesson.id} />
           <ConceptCheck
             key={`concept-${lesson.id}`}
             lesson={{ id: lesson.id, question: lesson.question }}

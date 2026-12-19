@@ -1,3 +1,5 @@
+import { CourseObjectiveMap } from "@/components/course-objective-map";
+import { modulesForStudy } from "@/lib/universal-learning-catalog";
 import { searchMetadata } from "@/lib/search-metadata";
 import { WaitlistCta } from "@/components/waitlist-cta";
 import { SubjectHubOverview } from "@/components/subject-hub";
@@ -45,6 +47,7 @@ export default async function SubjectPage({ params }: Props) {
       </header>
       {firstSession && <p><a className="button button-primary" href="#learn-now">Start learning now</a></p>}
       <SubjectHubOverview subject={slug} />
+      <CourseObjectiveMap subject={slug} modules={modulesForStudy(slug)} />
       {(hasStudyPath || slug === "biostatistics") && <div className="action-row">
         <OrderedSubjectCourseLink subject={slug} />
         <Link className="button button-secondary" href={slug === "biostatistics" ? "#website-lessons" : s.learningSubject !== slug || slug === "genetics" ? "/library?subject=" + slug : "/study/" + slug}>Open subject lessons</Link>
