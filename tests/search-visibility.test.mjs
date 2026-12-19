@@ -33,7 +33,7 @@ test('search registry has unique routes, meaningful indexed titles and descripti
 test('every approved authored lesson has a self-canonical path and a breadcrumb ending in its own title', () => {
   for (const lesson of lessons.lessons) {
     const path = `/library/${lesson.id}`, page = searchPage(path);
-    assert(page?.index, path); assert.equal(page.canonical, path);
+    assert.equal(page?.index, !['innate-adaptive', 'immune-response-to-infection'].includes(lesson.id), path); assert.equal(page.canonical, path);
     assert.equal(page.title, lesson.title); assert(page.description.endsWith(lesson.summary));
     if (lesson.summary.length < 60) assert(page.description.startsWith(lesson.title));
     assert.equal(page.lastModified, lesson.updatedAt);

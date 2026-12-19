@@ -4962,7 +4962,7 @@
         "antibodies"
       ],
       "source": "genetics",
-      "section": "I1–I2: Lymphoid organs; Innate defense and effector cells",
+      "section": "I1–I2: Lymphoid organs; Innate defense and effector cells; original Batch 01 expansion: public references [1–7], claim map in the batch report",
       "steps": [
         {
           "title": "Begin at the barrier",
@@ -4975,6 +4975,34 @@
         {
           "title": "Build a specific response",
           "body": "B- and T-cell populations carry diverse antigen receptors generated during development. Antigen-driven selection expands relevant clones and can establish memory. Adaptive responses rely on innate instructions, while antibodies and T cells can in turn strengthen innate effector functions."
+        },
+        {
+          "title": "Barrier defence: exclusion, removal and chemistry [1]",
+          "body": "A barrier works before a leukocyte has recognised a particular invader. Closely joined epithelial cells restrict passage between cells; keratinised skin also withstands physical exposure. Mucus traps material, while coordinated ciliary movement and fluid flow help remove it. These mechanical effects differ from chemical inhibition: acidic conditions, lysozyme and antimicrobial peptides can impair susceptible microorganisms. Their effectiveness depends on the tissue and organism. A skin break removes an exclusion barrier but does not erase every local chemical defence. Conversely, an intact-looking surface does not prove that its clearance mechanisms work. Review epithelial junctions for barrier structure; detailed mucosal specialisation is a later lesson."
+        },
+        {
+          "title": "Cell populations: distinguish lineage from function [6, 7]",
+          "body": "Neutrophils are rapidly recruited phagocytic effectors. Tissue macrophages sense their surroundings, ingest material and release mediators; circulating monocytes can contribute additional macrophages during inflammation. Conventional dendritic cells specialise in collecting antigen and initiating naive-T-cell responses. Natural killer (NK) cells are innate lymphoid cells that integrate activating and inhibitory signals and can kill abnormal host cells. NK cells are lymphocytes, so lymphoid does not mean adaptive. Mast cells release inflammatory mediators at tissue sites; eosinophils participate particularly in responses to larger parasites and in allergic inflammation. Adaptive B cells recognise antigen through B-cell receptors; differentiated plasma cells secrete antibody. CD4 helper T cells coordinate other cells, CD8 cytotoxic T cells kill recognised infected targets, and regulatory T cells restrain responses. These are principal roles, not exclusive jobs."
+        },
+        {
+          "title": "Recognition: microbial patterns and damage signals [2, 3]",
+          "body": "Pattern recognition receptors (PRRs) are encoded in the germline and detect classes of molecular signals. Pathogen-associated molecular patterns (PAMPs), such as bacterial lipopolysaccharide or particular microbial nucleic-acid structures, are microbial signals. Similar patterns can also occur in harmless microorganisms; detection does not by itself prove invasive disease. Damage-associated molecular patterns (DAMPs) arise from stressed or injured host tissue, for example extracellular ATP released during cell injury. Sterile injury can therefore cause inflammation without a microbe. PRRs occupy different compartments: some Toll-like receptors monitor the cell surface or endosomes, while other sensors monitor the cytosol. An endosomal nucleic-acid sensor and a cell-surface receptor do not survey identical material. Receptor expression, signal location and tissue context help determine the response. A signalling receptor need not itself engulf the organism."
+        },
+        {
+          "title": "Cytokines, chemokines and recruitment [4]",
+          "body": "Cytokines are intercellular signalling proteins that change recipient-cell behaviour. Chemokines are a cytokine family with important roles in directing cell migration; the categories are nested rather than mutually exclusive. Tumour necrosis factor (TNF) can activate local endothelium, while the chemokine CXCL8 helps recruit neutrophils. Leukocytes first interact with activated vascular endothelium, roll, receive activating signals, adhere firmly, then cross the vessel wall and move towards local cues. Recruitment means reaching the tissue; it does not mean that every arriving cell has already killed a microbe. Signals also act on surrounding tissue and can contribute to fever or wider inflammation. Concentration, receptor expression and timing matter; a cytokine name alone does not specify a universally beneficial effect."
+        },
+        {
+          "title": "Engulfment is followed by a separate killing problem [1]",
+          "body": "A phagocyte binds a target directly or through deposited opsonins, such as suitable antibody or complement fragments. Its membrane surrounds the target to form a phagosome. Maturation and fusion with lysosomal compartments expose ingested material to acidic conditions, antimicrobial proteins and enzymes. The phagocyte NADPH oxidase generates reactive oxygen species; in neutrophils, myeloperoxidase uses hydrogen peroxide and chloride to generate further antimicrobial chemistry. These mechanisms cooperate rather than representing one universal killing reaction. A microorganism visible inside a cell has been ingested, but may still be alive if it resists or alters the compartment. Distinguish failed recruitment, failed uptake and failed killing when explaining an experiment. The complement lesson describes opsonins and regulation in detail."
+        },
+        {
+          "title": "Dendritic cells connect recognition with adaptive activation [2, 5, 6]",
+          "body": "Microbial and tissue signals can promote dendritic-cell maturation, alter cytokine production and increase co-stimulatory capacity. Migratory dendritic cells carry captured tissue antigen towards draining lymphoid tissue, where they can display peptide–MHC to an appropriate naive T cell alongside contextual signals. This connects where a signal was detected with which lymphocyte clones receive activation. Dendritic cells do not create an antigen-specific receptor in response to infection: relevant B- and T-cell receptor diversity already exists before antigen-driven selection. Activated lymphocytes then proliferate and differentiate; antibodies and effector T cells reinforce local defence. Priming and later effector action are different encounters. Follow the existing lymphoid-organs and antigen-presentation lessons for tissue organisation, peptide processing and the limits of simplified activation rules."
+        },
+        {
+          "title": "Revision summary: trace the hand-off [1–7]",
+          "body": "Use six verbs: exclude, recognise, signal, recruit, ingest and prime. Exclusion reduces entry. Recognition can concern a microbial pattern or host damage. Signals alter endothelium and guide recruited cells. Ingestion puts material inside a phagocyte; killing must still be established. Dendritic-cell priming links local recognition with antigen-specific clonal expansion. Innate effectors continue to operate after adaptive effectors appear. In the comparison below, trace one route to the tissue and a separate route to a draining lymph node. Predict which functions could persist if chemokine-guided recruitment were impaired: resident-cell sensing and microbial killing by an already present phagocyte need not be lost."
         }
       ],
       "question": {
@@ -5004,8 +5032,48 @@
         "antigen-presentation",
         "complement"
       ],
-      "updatedAt": "2026-09-09",
-      "minutes": 5
+      "updatedAt": "2026-12-18",
+      "minutes": 16,
+      "objectives": [
+        "IA1: Classify physical, mechanical and chemical barriers and predict the consequence of a breach.",
+        "IA2: Distinguish the principal roles of phagocytes, dendritic cells, NK cells, B cells and T cells.",
+        "IA3: Distinguish microbial patterns from damage-associated signals and locate their recognition.",
+        "IA4: Trace recognition, leukocyte recruitment, engulfment and intracellular killing as separate processes.",
+        "IA5: Explain the relationship between cytokines and chemokines using one example of each.",
+        "IA6: Explain how an activated dendritic cell connects tissue recognition with naive-T-cell priming."
+      ],
+      "prerequisites": [
+        "cell-junctions",
+        "blood-marrow"
+      ],
+      "workedExample": {
+        "title": "Worked mechanism: a fictional epithelial breach",
+        "prompt": "In a fictional tissue model, a small epithelial break admits bacteria. Resident macrophages detect bacterial material; CXCL8 rises and neutrophils enter from blood. Some bacteria are found inside acidic phagolysosomes. Explain the sequence and one limit of these observations.",
+        "solution": [
+          "The break compromises physical exclusion. Bacterial material supplies a microbial recognition signal; damaged host cells may also supply DAMPs. Neither signal is an antibody made by the barrier.",
+          "Resident-cell signalling changes the local environment. Endothelial interactions and a chemokine gradient support neutrophil recruitment; movement and microbial recognition are separate observations.",
+          "An intracellular bacterium in a phagolysosome supports uptake and compartment maturation. Viability measurements are still needed to demonstrate killing; a photograph alone cannot establish it.",
+          "A tissue dendritic cell can carry antigen towards draining lymphoid tissue and support naive-T-cell priming. This is a parallel link to adaptive immunity, not the neutrophil turning into a T cell."
+        ]
+      },
+      "oralExamination": [
+        {
+          "prompt": "Explain why sterile injury can recruit innate immune cells, and distinguish a cytokine from a chemokine.",
+          "answer": "Injured host cells can release damage-associated signals that activate innate sensing. Cells then release cytokines that alter neighbouring-cell behaviour. Chemokines are a cytokine family that directs migration; TNF-mediated endothelial activation and CXCL8-guided neutrophil recruitment illustrate different signalling functions. Inflammation alone does not establish a microbial cause."
+        },
+        {
+          "prompt": "Trace a tissue bacterium towards both a phagolysosome and naive-T-cell priming without merging the two routes.",
+          "answer": "A phagocyte binds and engulfs the bacterium; phagosome maturation and antimicrobial mechanisms can kill it. In parallel, a dendritic cell collects antigen, responds to local signals and can migrate to draining lymphoid tissue. Peptide–MHC display, co-stimulation and cytokine context support priming of a matching naive T cell. The priming cell, recognising T cell and local phagocytic effector have distinct roles."
+        }
+      ],
+      "summaryChecklist": [
+        "Classify a barrier as physical, mechanical or chemical and state its limit.",
+        "Assign principal roles to neutrophils, macrophages, dendritic cells, NK cells, B cells and T cells.",
+        "Distinguish a microbial PAMP from a host-derived DAMP.",
+        "Separate recruitment, engulfment and killing in a stated observation.",
+        "Explain why chemokines belong within the cytokine family.",
+        "Trace the dendritic-cell link from tissue antigen to naive-T-cell priming."
+      ]
     },
     {
       "id": "antigen-presentation",
@@ -15928,6 +15996,126 @@
       ],
       "minutes": 9,
       "updatedAt": "2026-11-15"
+    },
+    {
+      "id": "immune-response-to-infection",
+      "subject": "genetics",
+      "title": "Immune responses to infection: matching immune mechanisms to pathogen location",
+      "summary": "Use extracellular, vesicular and cytosolic locations to explain complementary immune mechanisms, then distinguish microbial control from immune-mediated tissue injury.",
+      "tags": [
+        "Immunology",
+        "infection",
+        "extracellular",
+        "intracellular",
+        "antibodies",
+        "NK cells",
+        "cytotoxic T cells"
+      ],
+      "source": "original-immunology-public",
+      "section": "Original Batch 01 teaching; public references [1–5], with claim-level locators in the batch report",
+      "steps": [
+        {
+          "title": "Ask where the relevant target is now [1, 2]",
+          "body": "Extracellular means outside host cells, including tissue fluid and blood. Intracellular includes very different places: a microorganism retained within a macrophage vesicle and a virus replicating in a host-cell cytosol pose different access problems. Many pathogens change compartments during their life cycle. An extracellular viral particle can be neutralised before entry even though its replication is intracellular. Begin with location, then ask what the organism does, which tissue is affected and which immune effectors can reach the relevant target. This is a mechanistic organising framework, not a way to identify an organism from its location alone."
+        },
+        {
+          "title": "Recognition depends on accessible signals [1, 2]",
+          "body": "Microbial patterns exposed outside cells can engage surface sensors. Uptake brings material to endosomal sensors; viral or bacterial products in the cytosol can engage cytosolic sensing systems. Signals can induce inflammatory mediators or antiviral interferons. Antibodies recognise accessible antigens, while conventional T-cell receptors recognise peptide–MHC on host-cell surfaces. A cytotoxic T cell therefore need not enter an infected cell to detect evidence of infection. These are different recognition routes, not a rule that every intracellular microbe gives an identical response. Continue to antigen-presentation for processing pathways and cross-presentation rather than treating peptide source as an exception-free rule."
+        },
+        {
+          "title": "Extracellular defence: neutralise, label and ingest [3]",
+          "body": "Antibody binding can block a microbial attachment site or neutralise a toxin; binding alone does not guarantee either effect. Suitable antibody can also coat a target for uptake through phagocyte Fc receptors. Complement deposition can enhance uptake through complement receptors, while complement mediators support recruitment and terminal components can damage susceptible targets. Phagocytes then ingest and kill accessible organisms. Neutralisation prevents a harmful interaction; opsonisation improves recognition for uptake. They can cooperate, but should not be used as synonyms. Antibody is not a miniature cytotoxic cell and complement is not equally lytic against every organism. The existing complement lesson covers its pathways and host regulation; no cascade detail is added here."
+        },
+        {
+          "title": "Inside a vesicle: strengthen the macrophage [4]",
+          "body": "Some microorganisms survive after uptake into macrophages by resisting or modifying their intracellular compartment. CD4 helper responses, particularly Th1-type responses, can enhance macrophage antimicrobial activity. Interferon gamma (IFN-γ), together with activating cell interactions and microbial signals, supports stronger intracellular control. NK cells can also contribute IFN-γ early. Here the useful effector action is activation of the cell harbouring the organism, not simply assuming that every infected macrophage should be killed. The vesicle and the host-cell cytosol remain distinct compartments. Location alone does not establish that macrophage activation will eradicate a particular organism."
+        },
+        {
+          "title": "Inside an infected host cell: antiviral control and cytotoxicity [2, 4]",
+          "body": "Type I interferons induce antiviral programmes in responding cells. NK cells can act early by integrating stress-associated activating signals with inhibitory signals, including those from MHC I; reduced MHC I can favour NK activation but is not a universal single-switch instruction. After priming, a CD8 cytotoxic T cell recognises a matching peptide–MHC I complex and can induce death of the infected target. Perforin and granzymes support this cytotoxic mechanism. Removing a cellular replication site can restrict pathogen production while sacrificing host cells. Antibodies can still restrict extracellular spread between cells. NK cells and CD8 T cells can perform related effector actions while using different recognition strategies."
+        },
+        {
+          "title": "Biological context prevents a one-organism, one-effector rule [1–4]",
+          "body": "A bacterial capsule can impede unassisted uptake; effective opsonisation changes access. A microbe that escapes a vesicle into the cytosol changes the host recognition and effector problem. Prior adaptive memory, time since entry, tissue access and pathogen evasion also influence which mechanisms dominate. Large extracellular parasites cannot simply be engulfed like small bacteria; eosinophils and type 2 responses illustrate why location must be combined with biological context. Several mechanisms may act at once, and a response can change as a pathogen moves. Do not equate extracellular with bacteria or intracellular with viruses."
+        },
+        {
+          "title": "Protection can injure host tissue [4, 5]",
+          "body": "Inflammatory recruitment and phagocyte antimicrobial products can injure nearby host tissue when release or activation is excessive or poorly contained. Cytotoxic lymphocytes deliberately eliminate host cells that display a recognised target. Sustained cytokine production can amplify injury even while pathogen numbers fall. Thus microbial burden and tissue damage are related but distinct outcomes: improvement in one measurement does not establish improvement in the other. Regulation and resolution matter alongside elimination. This lesson explains those mechanisms without diagnosing an illness or recommending treatment. Detailed immunopathology, deficiencies, vaccination and mucosal immunity remain separate development work."
+        },
+        {
+          "title": "Revision summary: location, access, consequence [1–5]",
+          "body": "For each scenario state the compartment, accessible signal, effector and expected consequence. Outside cells, ask whether binding blocks entry or instead labels a target for ingestion. Within a macrophage vesicle, consider enhanced macrophage antimicrobial function. For a cytosolic infection, distinguish early interferon and NK responses from antigen-specific CD8 effector action. Then look for an extracellular stage that antibodies could reach. In the comparison below, predict which row becomes relevant when a microorganism escapes a vesicle. Finally name a possible cost to host tissue and an observation needed to measure it."
+        }
+      ],
+      "question": {
+        "prompt": "A fictional microbe survives inside macrophage vesicles. Which adaptive mechanism most directly strengthens killing within that occupied compartment?",
+        "options": [
+          {
+            "text": "Antibody neutralises a microbial attachment protein while the microbe is extracellular",
+            "reason": "Neutralisation can prevent entry or spread at an extracellular stage. It does not directly enhance killing of a microbe already surviving inside the specified macrophage vesicle."
+          },
+          {
+            "text": "Th1-type CD4 help activates the infected macrophage, including through IFN-γ",
+            "reason": "Correct: helper-cell signals, including IFN-γ, can increase macrophage antimicrobial activity against organisms surviving in intracellular vesicles."
+          },
+          {
+            "text": "A CD8 T cell recognises peptide–MHC I and kills the infected host cell",
+            "reason": "Cytotoxicity removes an infected host cell and can be useful in other contexts. The question asks specifically about strengthening killing within the occupied macrophage compartment, which helper-driven macrophage activation addresses."
+          }
+        ],
+        "answer": 1
+      },
+      "recall": {
+        "prompt": "Why can antibodies, NK cells and CD8 T cells all contribute against one virus without performing the same task?",
+        "answer": "Antibodies can neutralise accessible extracellular particles and limit entry or spread. NK cells integrate activating and inhibitory signals and can kill infected cells early. Primed CD8 T cells recognise a specific peptide–MHC I complex and can kill matching infected targets. These mechanisms address different locations and stages; none alone guarantees clearance."
+      },
+      "related": [
+        "innate-adaptive",
+        "antigen-presentation",
+        "complement",
+        "lymphoid-organs"
+      ],
+      "updatedAt": "2026-12-18",
+      "minutes": 15,
+      "objectives": [
+        "IR1: Infer which recognition signals and effectors can access a stated extracellular, vesicular or cytosolic target.",
+        "IR2: Distinguish antibody neutralisation, opsonisation, complement effects and phagocyte killing.",
+        "IR3: Compare NK-cell cytotoxicity, CD8-T-cell cytotoxicity and helper-driven macrophage activation.",
+        "IR4: Explain how a change of compartment or biological context changes a predicted response.",
+        "IR5: Distinguish pathogen control from immune-mediated tissue injury in a fictional scenario."
+      ],
+      "prerequisites": [
+        "innate-adaptive",
+        "antigen-presentation"
+      ],
+      "workedExample": {
+        "title": "Worked comparison: two fictional pathogen locations",
+        "prompt": "In model A, small bacteria multiply in tissue fluid and express an accessible attachment protein. In model B, a virus has entered epithelial cells and replicates in their cytosol, with viral peptide–MHC I displayed. Compare mechanisms; no patient or treatment decision is implied.",
+        "solution": [
+          "A is extracellular: antibody that blocks the attachment protein could neutralise attachment. Suitable antibody or complement deposition could separately improve phagocyte uptake; blocking and coating are distinct effects.",
+          "B contains an intracellular replication site: interferon programmes and early NK responses can contribute, while a primed matching CD8 T cell can recognise peptide–MHC I and kill the infected cell. Antibody does not ordinarily reach cytosolic viral replication machinery.",
+          "If B releases particles into tissue fluid, antibodies can act at that extracellular stage. If A instead survives in macrophage vesicles, helper-driven macrophage activation becomes a different priority. A location label describes a stage, not a permanent pathogen identity.",
+          "Both responses can cost host tissue: inflammatory products may injure neighbours in A, and killing infected epithelial cells can reduce barrier integrity in B. Measure microbial burden and tissue integrity separately before claiming an overall benefit."
+        ]
+      },
+      "oralExamination": [
+        {
+          "prompt": "Compare an extracellular bacterium, a microbe surviving in a macrophage vesicle and a virus in a host-cell cytosol.",
+          "answer": "For the accessible bacterium, neutralising or opsonising antibody, complement and phagocytes can cooperate. For a vesicular survivor, helper signals including IFN-γ can strengthen macrophage antimicrobial activity. For the cytosolic virus, interferon and NK responses can contribute early, and primed CD8 T cells can kill recognised infected cells. Extracellular viral stages remain antibody-accessible; the mechanisms overlap and depend on context."
+        },
+        {
+          "prompt": "Explain why a falling pathogen count does not prove that tissue damage is falling.",
+          "answer": "Immune effector mechanisms can themselves injure tissue. Recruited phagocytes can release damaging products, cytokine signalling can sustain inflammation and cytotoxic cells kill host targets. Pathogen burden and host injury therefore need separate measurements. Timing and tissue function influence interpretation, and the observation alone does not specify a treatment."
+        }
+      ],
+      "summaryChecklist": [
+        "State pathogen location at the stage under discussion.",
+        "Separate recognition from effector access and microbial elimination.",
+        "Distinguish neutralisation from opsonisation.",
+        "Match vesicular survival with macrophage activation and compare NK with CD8 recognition.",
+        "Explain how a change of compartment alters the prediction.",
+        "Name a host cost of defence and a separate way to assess tissue injury."
+      ]
     },
     {
       "id": "thoracic-cage-landmarks",

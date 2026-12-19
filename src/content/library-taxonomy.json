@@ -744,7 +744,7 @@
     {
       "id": "topic-innate-adaptive",
       "title": "Immune recognition and activation",
-      "description": "Compare recognition strategies and follow the connection from a tissue barrier to lymphocyte activation.",
+      "description": "Explain barriers, immune-cell roles, microbial and damage recognition, recruitment, phagocytic killing and the dendritic-cell bridge.",
       "subject": "immunology",
       "parentId": "immunology-immune-responses",
       "kind": "topic",
@@ -3181,6 +3181,17 @@
       "kind": "topic",
       "resources": [
         "splanchnic-flow-and-cardiac-output-share"
+      ]
+    },
+    {
+      "id": "topic-immune-response-to-infection",
+      "title": "Immune responses to infection: matching immune mechanisms to pathogen location",
+      "description": "Use extracellular, vesicular and cytosolic locations to explain complementary immune mechanisms, then distinguish microbial control from immune-mediated tissue injury.",
+      "subject": "immunology",
+      "parentId": "immunology-immune-responses",
+      "kind": "topic",
+      "resources": [
+        "immune-response-to-infection"
       ]
     }
   ]

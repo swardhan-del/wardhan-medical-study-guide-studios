@@ -3902,6 +3902,121 @@
       ],
       "answer": 0,
       "href": "/library/pituitary-glandular-neural-orientation#question-pituitary-production-release-locations"
+    },
+    {
+      "id": "immunology-b01-barrier-functions",
+      "topic": "innate-adaptive",
+      "subject": "genetics",
+      "title": "Classify barrier functions",
+      "href": "/library/innate-adaptive#question-immunology-b01-barrier-functions",
+      "prompt": "Which observation primarily demonstrates physical exclusion at a barrier rather than chemical antimicrobial action or induced immune signalling?",
+      "options": [
+        {
+          "text": "Closely joined epithelial cells restrict passage into underlying tissue",
+          "explanation": "Correct: epithelial continuity and junctions restrict access, demonstrating physical exclusion before a recruited immune response is needed."
+        },
+        {
+          "text": "Lysozyme in a secretion acts on susceptible microbial cell walls",
+          "explanation": "This is a chemical antimicrobial action. It can contribute to barrier defence, but it does not demonstrate physical exclusion by a continuous epithelium."
+        },
+        {
+          "text": "Damaged tissue releases cytokines that support leukocyte recruitment",
+          "explanation": "This is induced immune signalling after tissue disturbance. It supports defence but does not itself demonstrate exclusion across an intact epithelial barrier."
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "id": "immunology-b01-sterile-damage",
+      "topic": "innate-adaptive",
+      "subject": "genetics",
+      "title": "Distinguish microbial and damage signals",
+      "href": "/library/innate-adaptive#question-immunology-b01-sterile-damage",
+      "prompt": "A sterile tissue-injury model contains no microorganisms but releases host ATP extracellularly and develops innate inflammation. Which interpretation best fits?",
+      "options": [
+        {
+          "text": "Any inflammation proves an undetected microbial PAMP caused it",
+          "explanation": "Inflammation can arise from host damage signals. The supplied sterile model does not justify replacing the stated observations with an assumed infection."
+        },
+        {
+          "text": "ATP released by injured host cells is therefore a microbial PAMP",
+          "explanation": "The source of the signal matters: host-derived material associated with injury belongs to the damage-signal category in this scenario."
+        },
+        {
+          "text": "Host damage signals can initiate innate inflammation without a microbial PAMP",
+          "explanation": "Correct: damage-associated molecular patterns can stimulate innate responses in sterile injury; inflammation does not by itself identify a microorganism."
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "id": "immunology-b01-recruitment-versus-killing",
+      "topic": "innate-adaptive",
+      "subject": "genetics",
+      "title": "Separate migration and killing",
+      "href": "/library/innate-adaptive#question-immunology-b01-recruitment-versus-killing",
+      "prompt": "In a fictional experiment, chemokine-receptor blockade reduces neutrophil migration. Neutrophils already placed beside bacteria still engulf and kill normally. Which conclusion is supported?",
+      "options": [
+        {
+          "text": "The blockade must have removed all phagolysosomal killing mechanisms",
+          "explanation": "The preserved killing result argues against a general loss of the measured killing machinery under these conditions."
+        },
+        {
+          "text": "Recruitment is impaired while the tested local uptake and killing functions remain effective",
+          "explanation": "Correct: the observations separate impaired arrival from retained effector function once cells have been placed at the target. They do not prove every response is unaffected."
+        },
+        {
+          "text": "Chemokines must be unrelated to cytokines because migration and killing differ",
+          "explanation": "Chemokines are a cytokine family with migratory functions. Distinct experimental outcomes do not make those molecular categories mutually exclusive."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "id": "immunology-b01-neutralisation-opsonisation",
+      "topic": "immune-response-to-infection",
+      "subject": "genetics",
+      "title": "Distinguish two antibody effects",
+      "href": "/library/immune-response-to-infection#question-immunology-b01-neutralisation-opsonisation",
+      "prompt": "An antibody blocks an extracellular microbe’s attachment protein. A second assay shows greater phagocyte uptake when suitable antibody coats the microbe. How should the effects be described?",
+      "options": [
+        {
+          "text": "Blocked attachment is neutralisation; enhanced uptake through coating is opsonisation",
+          "explanation": "Correct: neutralisation blocks a harmful interaction, whereas opsonisation labels a target for more effective uptake. The two effects can cooperate."
+        },
+        {
+          "text": "Both observations show opsonisation, because any antibody binding necessarily enhances uptake",
+          "explanation": "Blocking attachment can be neutralisation without enhanced uptake. Antibody binding does not guarantee an opsonic effect in every assay or biological context."
+        },
+        {
+          "text": "Blocked attachment is opsonisation; enhanced uptake through coating is neutralisation",
+          "explanation": "The functions have been reversed. Opsonisation promotes recognition for uptake; neutralisation blocks a harmful interaction such as attachment or toxin binding."
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "id": "immunology-b01-control-versus-injury",
+      "topic": "immune-response-to-infection",
+      "subject": "genetics",
+      "title": "Interpret microbial control and tissue injury",
+      "href": "/library/immune-response-to-infection#question-immunology-b01-control-versus-injury",
+      "prompt": "In a fictional viral model, a specific CD8 response lowers viral output, but epithelial-cell loss increases during the same interval. Which interpretation is best supported?",
+      "options": [
+        {
+          "text": "Falling viral output proves the epithelium must be recovering",
+          "explanation": "Microbial control and tissue integrity are separate outcomes. The measured epithelial loss directly prevents this inference."
+        },
+        {
+          "text": "Epithelial injury proves the CD8 response had no antiviral effect",
+          "explanation": "The lower viral output supports an antiviral effect under the stated conditions. Host injury does not erase that observation."
+        },
+        {
+          "text": "Killing infected host cells can restrict replication while contributing to tissue injury",
+          "explanation": "Correct: cytotoxic removal of infected cells can reduce a replication site and simultaneously cost host tissue. The model requires separate burden and injury measurements."
+        }
+      ],
+      "answer": 2
     }
   ]
 }

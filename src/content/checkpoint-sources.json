@@ -520,13 +520,16 @@
   "innate-adaptive": {
     "subject": "genetics",
     "topic": "Innate and adaptive immunity",
-    "subtopic": "I1–I2: Lymphoid organs; Innate defense and effector cells",
+    "subtopic": "I1–I2: Lymphoid organs; Innate defense and effector cells; original Batch 01 expansion: public references [1–7], claim map in the batch report",
     "difficulty": "introductory",
-    "prerequisites": [],
+    "prerequisites": [
+      "cell-junctions",
+      "blood-marrow"
+    ],
     "sources": [
       {
         "title": "Medical Genetics and Immunology I",
-        "locator": "I1–I2: Lymphoid organs; Innate defense and effector cells",
+        "locator": "I1–I2: Lymphoid organs; Innate defense and effector cells; original Batch 01 expansion: public references [1–7], claim map in the batch report",
         "basis": "study-guide-based"
       }
     ]
@@ -2350,6 +2353,23 @@
       {
         "title": "Medical Physiology — Cardiovascular Physiology",
         "locator": "Part II §2.11, skeletal muscle, exercise and splanchnic circulation.",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "immune-response-to-infection": {
+    "subject": "genetics",
+    "topic": "Immune responses to infection: matching immune mechanisms to pathogen location",
+    "subtopic": "Original Batch 01 teaching; public references [1–5], with claim-level locators in the batch report",
+    "difficulty": "introductory",
+    "prerequisites": [
+      "innate-adaptive",
+      "antigen-presentation"
+    ],
+    "sources": [
+      {
+        "title": "Original immunology teaching: infection location and effector access",
+        "locator": "Original Batch 01 teaching; public references [1–5], with claim-level locators in the batch report",
         "basis": "supplemental-reference-based"
       }
     ]

@@ -2418,10 +2418,11 @@
         "LessonVisuals"
       ],
       "visualIds": [
-        "mhc-pathways"
+        "mhc-pathways",
+        "innate-recognition-to-effector-comparison"
       ],
       "figureIds": [],
-      "rationale": "The visual supports this specific learning task: Compare recognition strategies and follow the connection from a tissue barrier to lymphocyte activation."
+      "rationale": "Retain the shared presentation comparison and add an original distinction between sensing, recruitment, killing and priming; the new observation task predicts a selective recruitment defect."
     },
     {
       "id": "meiosis",
@@ -2761,7 +2762,9 @@
       "title": "Spinal cord practical",
       "kind": "Practice",
       "action": "standardise-or-reuse",
-      "components": ["SpinalCordPractical"],
+      "components": [
+        "SpinalCordPractical"
+      ],
       "visualIds": [],
       "figureIds": [],
       "rationale": "The released whole section and motor neuron micrographs support orientation, identification and reflex reasoning. The practice includes text descriptions, labelled landmarks and credits for both images."
@@ -3767,6 +3770,16 @@
       ],
       "figureIds": [],
       "rationale": "The comparison separates flow in litres per minute from the percentage share of total cardiac output."
+    },
+    {
+      "id": "immune-response-to-infection",
+      "route": "/library/immune-response-to-infection",
+      "action": "new-comparison-or-flow",
+      "rationale": "An original text comparison makes effector access and host costs explicit across extracellular, vesicular and cytosolic locations, with a prediction task that follows viral movement.",
+      "visualIds": [
+        "infection-location-effector-comparison"
+      ],
+      "figureIds": []
     }
   ],
   "supplementalVisualStudioReview": {

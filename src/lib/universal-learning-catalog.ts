@@ -26,6 +26,16 @@ import type {
   RecallCard,
 } from "./universal-learning-types.ts";
 
+// These original, self-contained items need no specimen, graph or hidden lesson data.
+// Append their recall cards after the two established native cards to preserve history.
+const portableImmunologyQuestions = new Set([
+  "immunology-b01-barrier-functions",
+  "immunology-b01-sterile-damage",
+  "immunology-b01-recruitment-versus-killing",
+  "immunology-b01-neutralisation-opsonisation",
+  "immunology-b01-control-versus-injury",
+]);
+
 function moduleFor(
   subject: string,
   systemId: string,
@@ -127,6 +137,14 @@ function moduleFor(
               explanation: lesson.summary,
               mistake: null,
             },
+            ...questions.filter(q => portableImmunologyQuestions.has(q.id) && q.type === "single").map(q => {
+              if (q.type !== "single") throw new Error("Portable Immunology question must retain its single-answer identity");
+              return {
+                title: lesson.title, prompt: q.prompt,
+                body: q.options[q.answer].text, explanation: q.mechanism,
+                mistake: q.options.filter((_, index) => index !== q.answer).map(option => option.explanation).join(" "),
+              };
+            }),
           ]
         : renal
           ? [
@@ -196,7 +214,8 @@ function moduleFor(
                 ? { kind: "pathway", nodes: renal.pathway }
                 : null;
   // Complex native specimen/table checks keep their exact canonical context.
-  // Only the lesson's own concept check is portable without that bespoke UI.
+  // Concept checks and explicitly selected self-contained items are portable.
+  // Scientific specialist approval remains a separate quality-record decision.
   const portableTyped = new Set([
     "universal-anatomy-directions",
     "universal-dna-semiconservative",
@@ -206,7 +225,7 @@ function moduleFor(
     application || anatomy || renal
       ? questions
       : questions.filter(
-          (q) => q.id === "concept-" + lesson?.id || portableTyped.has(q.id),
+          (q) => q.id === "concept-" + lesson?.id || portableTyped.has(q.id) || portableImmunologyQuestions.has(q.id),
         );
   return {
     id: activity.id,

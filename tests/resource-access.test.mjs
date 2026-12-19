@@ -18,7 +18,10 @@ test('published explanations and figures are searchable in every teaching collec
   assert.equal(suggestQuery(records.map(r => catalogSearchText(r)), 'brachal plexus'), 'brachial plexus');
   assert.equal(suggestQuery(['urine filtration and renal physiology'], 'purine'), null);
   assert.equal(suggestQuery(records.map(r => catalogSearchText(r)), 'zzzzzzzzunknown'), null);
-  assert.equal(Object.keys(index).length, records.length);
+  const draftIds = ['innate-adaptive', 'immune-response-to-infection'];
+  assert.deepEqual(records.filter(r => !Object.hasOwn(index, r.id)).map(r => r.id).sort(), draftIds.sort());
+  for (const id of draftIds) assert.ok(matchesCatalogQuery(records.find(r => r.id === id), records.find(r => r.id === id).title));
+  assert.equal(Object.keys(index).length, records.length - draftIds.length);
   assert.doesNotMatch(JSON.stringify(index), /\/Users\/|original_dropbox_path|destination_dropbox_path|dropboxusercontent/);
 });
 test('web and activity wrappers link directly; PDF and private detail pages remain available', () => {

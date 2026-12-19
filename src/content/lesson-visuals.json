@@ -2345,6 +2345,83 @@
       "referenceIds": [
         "splanchnic-flow-and-cardiac-output-share"
       ]
+    },
+    {
+      "id": "innate-recognition-to-effector-comparison",
+      "lessonIds": [
+        "innate-adaptive"
+      ],
+      "kind": "comparison",
+      "title": "Recognition, recruitment and effector action are separate steps",
+      "headers": [
+        "Stage and compartment",
+        "Principal event",
+        "What the event does not establish"
+      ],
+      "rows": [
+        [
+          "Tissue interface",
+          "Barrier limits access; PRRs detect microbial or damage signals",
+          "Inflammation alone does not prove infection"
+        ],
+        [
+          "Vessel to tissue",
+          "Endothelial interactions and chemokines recruit leukocytes",
+          "Arrival alone does not prove microbial killing"
+        ],
+        [
+          "Inside a phagocyte",
+          "Engulfment precedes phagolysosomal antimicrobial action",
+          "Uptake alone does not prove loss of microbial viability"
+        ],
+        [
+          "Tissue to lymphoid tissue",
+          "Dendritic cells connect antigen capture with naive-T-cell priming",
+          "The presenting cell is not the recognising T cell"
+        ]
+      ],
+      "caption": "Original mechanism comparison, simplified and not to scale. The rows distinguish local effector events from the dendritic-cell link to adaptive immunity; they are not one cell changing identity.",
+      "observe": "Compare the recruitment and killing rows. Predict which function could remain in a phagocyte already beside bacteria if chemokine-guided arrival were impaired, and justify the prediction.",
+      "alt": "A text comparison separates tissue sensing, leukocyte migration, phagolysosomal action and dendritic-cell priming; migration and killing are different events.",
+      "referenceIds": [
+        "innate-adaptive"
+      ]
+    },
+    {
+      "id": "infection-location-effector-comparison",
+      "lessonIds": [
+        "immune-response-to-infection"
+      ],
+      "kind": "comparison",
+      "title": "Match effector access to the pathogen compartment",
+      "headers": [
+        "Location at this stage",
+        "Useful effector mechanisms",
+        "Boundary or host cost"
+      ],
+      "rows": [
+        [
+          "Extracellular tissue fluid",
+          "Neutralising or opsonising antibody, complement and phagocytes",
+          "Coating is not lysis; inflammation can injure neighbours"
+        ],
+        [
+          "Within a macrophage vesicle",
+          "Helper signals including IFN-γ enhance macrophage antimicrobial activity",
+          "Uptake is not proof of killing; survival and evasion matter"
+        ],
+        [
+          "Cytosolic replication in a host cell",
+          "Interferon programmes, NK responses and primed peptide-specific CD8 T cells",
+          "Cytotoxicity removes host cells; extracellular viral spread remains antibody-accessible"
+        ]
+      ],
+      "caption": "Original mechanism comparison, schematic and not to scale. A pathogen can move between compartments; mechanisms overlap and depend on tissue, timing and microbial biology.",
+      "observe": "Trace a virus from extracellular particle to cytosolic replication and back to released particles. Predict where antibody can act and where host-cell cytotoxicity can reduce replication.",
+      "alt": "Extracellular targets can be neutralised or opsonised; vesicular survival can call for macrophage activation; cytosolic infection can involve interferon and cytotoxic responses, with a possible cost to host tissue.",
+      "referenceIds": [
+        "immune-response-to-infection"
+      ]
     }
   ]
 }
