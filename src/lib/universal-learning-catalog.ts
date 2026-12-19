@@ -221,6 +221,9 @@ function moduleFor(
     "universal-anatomy-directions",
     "universal-dna-semiconservative",
     "universal-histology-nuclear-stain",
+    // Existing complete, self-contained questions: reuse their canonical keys.
+    "genetics-genome-foundations-knowledge-1",
+    "studio-apply-complement",
   ]);
   const portableQuestions =
     application || anatomy || renal

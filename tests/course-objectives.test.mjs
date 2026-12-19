@@ -61,3 +61,16 @@ test('private reconciler pairs only the documented format and never auto-imports
  const code=`import importlib.util\ns=importlib.util.spec_from_file_location('r','scripts/reconcile-question-bank.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\na=m.extract(['10. Immune organisation','Question 1. Why recognise a pattern?','Explanation. It supports detection.','26. Genetic testing','Question 1. What is observed?','Explanation. A sequence.'])\nassert [q['subject'] for q in a]==['immunology','genetics']\ng=m.reconcile(a,[{'id':'existing','prompt':'Why recognise a pattern?'}],[])\nassert a[0]['exactCanonicalPromptCandidates']==['existing']\nassert a[0]['canonicalQuestionId'] is None\nassert not g\ntry: m.extract(['10. Immune organisation','Question 1. Missing answer'])\nexcept ValueError: pass\nelse: raise AssertionError('unpaired question accepted')\n`;
  execFileSync('python3',['-B','-c',code]);
 });
+
+test('three previously authored questions fill mapped objectives without new identities or content',()=>{
+ const expected=[['immunology','immunology-03','studio-apply-complement'],['genetics','genetics-01','genetics-genome-foundations-knowledge-1'],['genetics','genetics-10','concept-genetic-drift-sampling-model']];
+ for(const [subject,topic,id] of expected){
+  const coverage=courseCoverage(subject,modulesForStudy(subject));
+  assert.deepEqual(coverage.topics.find(t=>t.id===topic).objectives[1].availableQuestionIds,[id]);
+  const entry=modulesForStudy(subject).find(m=>m.questions.some(q=>q.id===id));
+  const q=entry.questions.find(q=>q.id===id);assert.equal(q.type,'single');
+  assert.equal(evaluateCheckpoint(q,q.answer).outcome,'correct');
+ }
+ assert.equal(courseCoverage('immunology',modulesForStudy('immunology')).assessedCount,27);
+ assert.equal(courseCoverage('genetics',modulesForStudy('genetics')).assessedCount,29);
+});

@@ -83,8 +83,10 @@
             },
             {
               "id": "immunology-03-2",
-              "text": "Separate complement initiation, inflammatory and terminal pathways.",
-              "questionIds": []
+              "text": "Explain how different complement initiation routes converge on shared downstream components.",
+              "questionIds": [
+                "studio-apply-complement"
+              ]
             }
           ],
           "coverage": "partial",
@@ -452,8 +454,10 @@
             },
             {
               "id": "genetics-01-2",
-              "text": "Trace genome organisation and expression at a stated level.",
-              "questionIds": []
+              "text": "Identify transcription as RNA synthesis using a DNA template.",
+              "questionIds": [
+                "genetics-genome-foundations-knowledge-1"
+              ]
             }
           ],
           "coverage": "partial",
@@ -701,8 +705,10 @@
             },
             {
               "id": "genetics-10-2",
-              "text": "Distinguish sampling drift from deterministic selection.",
-              "questionIds": []
+              "text": "Reject a fitness-advantage inference from the stated neutral sampling model.",
+              "questionIds": [
+                "concept-genetic-drift-sampling-model"
+              ]
             }
           ],
           "coverage": "partial",
