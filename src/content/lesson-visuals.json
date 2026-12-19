@@ -4,67 +4,149 @@
   "visuals": [
     {
       "id": "autonomic-receptor-effector-map",
-      "lessonIds": ["autonomic-signalling"],
+      "lessonIds": [
+        "autonomic-signalling"
+      ],
       "kind": "comparison",
       "title": "Trace the receptor before predicting the tissue response",
-      "headers": ["Site and receptor", "Dominant signalling route", "Response to explain"],
+      "headers": [
+        "Site and receptor",
+        "Dominant signalling route",
+        "Response to explain"
+      ],
       "rows": [
-        ["Cardiac beta-1", "Gs → adenylyl cyclase → cyclic AMP", "Supports cardiac rate and force through cardiac effectors"],
-        ["Bronchial smooth-muscle beta-2", "Gs → adenylyl cyclase → cyclic AMP", "Can relax the muscle through its own effector machinery"],
-        ["Sinoatrial-node M2", "Gi/o → less cyclic AMP; beta–gamma → GIRK potassium channels", "Reduces pacemaker activity"]
+        [
+          "Cardiac beta-1",
+          "Gs → adenylyl cyclase → cyclic AMP",
+          "Supports cardiac rate and force through cardiac effectors"
+        ],
+        [
+          "Bronchial smooth-muscle beta-2",
+          "Gs → adenylyl cyclase → cyclic AMP",
+          "Can relax the muscle through its own effector machinery"
+        ],
+        [
+          "Sinoatrial-node M2",
+          "Gi/o → less cyclic AMP; beta–gamma → GIRK potassium channels",
+          "Reduces pacemaker activity"
+        ]
       ],
       "caption": "These are parallel receptor-to-effector pathways, not consecutive stages. A common messenger does not imply a common mechanical response; the target cell matters. This map omits other receptor subtypes and modulators.",
       "observe": "Cover the last column and explain why cyclic AMP does not predict contraction in every tissue.",
       "alt": "Beta-1 in cardiac cells and beta-2 in bronchial smooth muscle share a dominant Gs–cyclic AMP route but use different effectors. Cardiac M2 signalling reduces cyclic AMP and can open GIRK channels to slow nodal activity.",
-      "referenceIds": ["autonomic-signalling", "autonomic-output-reference"]
+      "referenceIds": [
+        "autonomic-signalling",
+        "autonomic-output-reference"
+      ]
     },
     {
       "id": "meal-signal-secretion-map",
-      "lessonIds": ["digestive-control"],
+      "lessonIds": [
+        "digestive-control"
+      ],
       "kind": "comparison",
       "title": "Match the duodenal input to the pancreatic response",
-      "headers": ["Incoming signal", "Control route", "Useful secretion or action"],
+      "headers": [
+        "Incoming signal",
+        "Control route",
+        "Useful secretion or action"
+      ],
       "rows": [
-        ["Acidic chyme", "Duodenal secretin release", "Bicarbonate-rich pancreatic ductal secretion helps neutralisation"],
-        ["Fat and protein digestion products", "Cholecystokinin release with neural coordination", "Pancreatic enzyme secretion and gallbladder contraction support digestion"],
-        ["Local intestinal sensory input", "Enteric circuits in myenteric and submucosal plexuses", "Coordinates motility, secretion and local blood flow"]
+        [
+          "Acidic chyme",
+          "Duodenal secretin release",
+          "Bicarbonate-rich pancreatic ductal secretion helps neutralisation"
+        ],
+        [
+          "Fat and protein digestion products",
+          "Cholecystokinin release with neural coordination",
+          "Pancreatic enzyme secretion and gallbladder contraction support digestion"
+        ],
+        [
+          "Local intestinal sensory input",
+          "Enteric circuits in myenteric and submucosal plexuses",
+          "Coordinates motility, secretion and local blood flow"
+        ]
       ],
       "caption": "The rows distinguish control functions in a mixed meal. They are interacting pathways, not mutually exclusive switches or a complete hormonal network. Bicarbonate neutralisation and enzymatic digestion solve different problems.",
       "observe": "Predict which response addresses an acid load and which addresses the need to digest nutrients.",
       "alt": "Acid recruits secretin and pancreatic ductal bicarbonate. Fat and protein products recruit CCK-linked enzyme secretion and gallbladder contraction. Enteric circuits coordinate local activity.",
-      "referenceIds": ["digestive-control", "pancreatic-output-reference"]
+      "referenceIds": [
+        "digestive-control",
+        "pancreatic-output-reference"
+      ]
     },
     {
       "id": "thermal-peak-versus-power",
-      "lessonIds": ["biophysics-thermal-radiation"],
+      "lessonIds": [
+        "biophysics-thermal-radiation"
+      ],
       "kind": "comparison",
       "title": "A warmer ideal emitter shifts its peak and changes total emission",
-      "headers": ["Quantity", "300 K reference", "600 K comparison"],
+      "headers": [
+        "Quantity",
+        "300 K reference",
+        "600 K comparison"
+      ],
       "rows": [
-        ["Peak wavelength: 2.898 × 10⁻³ / T", "9.66 micrometres", "4.83 micrometres: half the wavelength"],
-        ["Total emission per area: sigma T⁴", "1 relative unit", "16 relative units"],
-        ["Net exchange with the surroundings", "Requires the environmental temperature", "Still requires incoming radiation; emission is not net cooling"]
+        [
+          "Peak wavelength: 2.898 × 10⁻³ / T",
+          "9.66 micrometres",
+          "4.83 micrometres: half the wavelength"
+        ],
+        [
+          "Total emission per area: sigma T⁴",
+          "1 relative unit",
+          "16 relative units"
+        ],
+        [
+          "Net exchange with the surroundings",
+          "Requires the environmental temperature",
+          "Still requires incoming radiation; emission is not net cooling"
+        ]
       ],
       "caption": "A mathematical ideal-blackbody comparison, not a heating experiment on human tissue. Absolute temperature is in kelvin. Relative total emission and peak wavelength measure different properties; real-surface emissivity and absorbed environmental radiation require separate treatment.",
       "observe": "Explain why the wavelength changes by a factor of one half while emitted power changes by a factor of sixteen.",
       "alt": "At 300 and 600 kelvin, ideal peak wavelengths are 9.66 and 4.83 micrometres. Total emitted power per area rises sixteenfold. Net radiation also depends on the surroundings.",
-      "referenceIds": ["biophysics-thermal-radiation"]
+      "referenceIds": [
+        "biophysics-thermal-radiation"
+      ]
     },
     {
       "id": "mechanical-test-controls",
-      "lessonIds": ["biophysics-biomechanics"],
+      "lessonIds": [
+        "biophysics-biomechanics"
+      ],
       "kind": "comparison",
       "title": "Read the controlled variable before naming the mechanical response",
-      "headers": ["Test", "What is controlled or calculated?", "Interpretation"],
+      "headers": [
+        "Test",
+        "What is controlled or calculated?",
+        "Interpretation"
+      ],
       "rows": [
-        ["Linear uniaxial elastic test", "Stress = force / area; strain = extension / original length", "E = stress / strain; 2 MPa / 0.01 = 200 MPa"],
-        ["Stress relaxation", "Hold strain constant and record stress over time", "Stress declines in the relaxing material"],
-        ["Creep", "Hold stress constant and record strain over time", "Strain increases in the creeping material"]
+        [
+          "Linear uniaxial elastic test",
+          "Stress = force / area; strain = extension / original length",
+          "E = stress / strain; 2 MPa / 0.01 = 200 MPa"
+        ],
+        [
+          "Stress relaxation",
+          "Hold strain constant and record stress over time",
+          "Stress declines in the relaxing material"
+        ],
+        [
+          "Creep",
+          "Hold stress constant and record strain over time",
+          "Strain increases in the creeping material"
+        ]
       ],
       "caption": "An experimental comparison, not a universal tissue law. Young's modulus is a material parameter within the stated linear regime; whole-sample stiffness also depends on geometry. The time-dependent rows describe different protocols and do not assign a single modulus to every tissue or loading rate.",
       "observe": "If a fixed extension requires progressively less force, identify the protocol and the changing variable.",
       "alt": "The elastic example divides 2 MPa stress by 0.01 strain to obtain 200 MPa modulus. Relaxation holds strain fixed and measures declining stress. Creep holds stress fixed and measures increasing strain.",
-      "referenceIds": ["biophysics-biomechanics"]
+      "referenceIds": [
+        "biophysics-biomechanics"
+      ]
     },
     {
       "id": "junction-functions",
@@ -2421,6 +2503,690 @@
       "alt": "Extracellular targets can be neutralised or opsonised; vesicular survival can call for macrophage activation; cytosolic infection can involve interferon and cytotoxic responses, with a possible cost to host tissue.",
       "referenceIds": [
         "immune-response-to-infection"
+      ]
+    },
+    {
+      "id": "t-cell-selection-and-help-evidence-map",
+      "lessonIds": [
+        "t-cell-selection-and-help"
+      ],
+      "kind": "comparison",
+      "title": "T-cell selection: recognition, permission and effector help — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "Thymus",
+          "Select a developing repertoire",
+          "Useful recognition with self-reactivity constraints"
+        ],
+        [
+          "Lymph node",
+          "Prime a naive T cell",
+          "Antigen plus activating context"
+        ],
+        [
+          "Infected tissue",
+          "Deploy an effector programme",
+          "Help or cytotoxicity matched to the target"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "Trace a T cell from receptor selection to a justified effector response.",
+      "alt": "Thymus; Select a developing repertoire; Useful recognition with self-reactivity constraints Lymph node; Prime a naive T cell; Antigen plus activating context Infected tissue; Deploy an effector programme; Help or cytotoxicity matched to the target",
+      "referenceIds": [
+        "t-cell-selection-and-help"
+      ]
+    },
+    {
+      "id": "b-cell-activation-and-antibody-function-evidence-map",
+      "lessonIds": [
+        "b-cell-activation-and-antibody-function"
+      ],
+      "kind": "comparison",
+      "title": "B-cell activation: linked recognition and antibody function — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "B-cell receptor",
+          "Binds accessible antigen",
+          "Recognition"
+        ],
+        [
+          "Peptide–MHC II plus helper interaction",
+          "Links antigen uptake to T-cell help",
+          "Activation context"
+        ],
+        [
+          "Secreted antibody",
+          "Binds and recruits suitable effectors",
+          "Function depends on target and isotype"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "Explain how linked recognition differs from antibody effector function.",
+      "alt": "B-cell receptor; Binds accessible antigen; Recognition Peptide–MHC II plus helper interaction; Links antigen uptake to T-cell help; Activation context Secreted antibody; Binds and recruits suitable effectors; Function depends on target and isotype",
+      "referenceIds": [
+        "b-cell-activation-and-antibody-function"
+      ]
+    },
+    {
+      "id": "receptor-rearrangement-and-selection-evidence-map",
+      "lessonIds": [
+        "receptor-rearrangement-and-selection"
+      ],
+      "kind": "comparison",
+      "title": "Receptor diversity: generate first, select afterwards — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "Developing lymphocyte",
+          "Rearrange segments",
+          "Generate candidate specificity"
+        ],
+        [
+          "Selection checkpoints",
+          "Retain suitable cells",
+          "Constrain function and self-reactivity"
+        ],
+        [
+          "Antigen encounter",
+          "Expand selected clones",
+          "Does not design the original receptor"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "Contrast RAG-dependent rearrangement and AID-dependent antibody diversification.",
+      "alt": "Developing lymphocyte; Rearrange segments; Generate candidate specificity Selection checkpoints; Retain suitable cells; Constrain function and self-reactivity Antigen encounter; Expand selected clones; Does not design the original receptor",
+      "referenceIds": [
+        "receptor-rearrangement-and-selection"
+      ]
+    },
+    {
+      "id": "mucosal-memory-and-vaccination-evidence-map",
+      "lessonIds": [
+        "mucosal-memory-and-vaccination"
+      ],
+      "kind": "comparison",
+      "title": "Mucosal defence, memory and vaccination — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "Barrier surface",
+          "Local exclusion and IgA",
+          "Limits attachment or entry"
+        ],
+        [
+          "Active immunisation",
+          "Recipient builds an adaptive response",
+          "Memory may develop"
+        ],
+        [
+          "Passive antibody",
+          "Antibody is supplied",
+          "Immediate effect without induced memory alone"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "What evidence would distinguish passive antibody activity from active memory?",
+      "alt": "Barrier surface; Local exclusion and IgA; Limits attachment or entry Active immunisation; Recipient builds an adaptive response; Memory may develop Passive antibody; Antibody is supplied; Immediate effect without induced memory alone",
+      "referenceIds": [
+        "mucosal-memory-and-vaccination"
+      ]
+    },
+    {
+      "id": "immune-tolerance-and-autoimmunity-evidence-map",
+      "lessonIds": [
+        "immune-tolerance-and-autoimmunity"
+      ],
+      "kind": "comparison",
+      "title": "Tolerance: central selection and peripheral restraint — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "Central tolerance",
+          "Developing repertoire",
+          "Remove or alter some self-reactive cells"
+        ],
+        [
+          "Peripheral tolerance",
+          "Cells outside primary organs",
+          "Limit activation and effector damage"
+        ],
+        [
+          "Disease evidence",
+          "Tissue and clinical context",
+          "Establish injury rather than marker presence alone"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "Explain why central tolerance does not make peripheral tolerance redundant.",
+      "alt": "Central tolerance; Developing repertoire; Remove or alter some self-reactive cells Peripheral tolerance; Cells outside primary organs; Limit activation and effector damage Disease evidence; Tissue and clinical context; Establish injury rather than marker presence alone",
+      "referenceIds": [
+        "immune-tolerance-and-autoimmunity"
+      ]
+    },
+    {
+      "id": "immunodeficiency-mechanism-evidence-evidence-map",
+      "lessonIds": [
+        "immunodeficiency-mechanism-evidence"
+      ],
+      "kind": "comparison",
+      "title": "Immunodeficiency: cell counts and function are different evidence — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "Cell enumeration",
+          "How many cells?",
+          "Does not directly test killing"
+        ],
+        [
+          "Functional assay",
+          "Can a specified pathway work?",
+          "Does not alone identify every cause"
+        ],
+        [
+          "Molecular and clinical evidence",
+          "Why is the pathway altered?",
+          "Requires integrated interpretation"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "How would you distinguish an immune-cell count from a functional immune assessment?",
+      "alt": "Cell enumeration; How many cells?; Does not directly test killing Functional assay; Can a specified pathway work?; Does not alone identify every cause Molecular and clinical evidence; Why is the pathway altered?; Requires integrated interpretation",
+      "referenceIds": [
+        "immunodeficiency-mechanism-evidence"
+      ]
+    },
+    {
+      "id": "immunoassay-design-and-controls-evidence-map",
+      "lessonIds": [
+        "immunoassay-design-and-controls"
+      ],
+      "kind": "comparison",
+      "title": "Immunoassays: know what generates the signal — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "Sandwich antigen assay",
+          "Target captured between suitable reagents",
+          "Signal depends on validated design"
+        ],
+        [
+          "Indirect antibody assay",
+          "Sample antibody binds a known antigen",
+          "Does not directly measure viable organisms"
+        ],
+        [
+          "Functional neutralisation assay",
+          "Effect on a defined biological interaction",
+          "Binding and function can differ"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "Explain why an ELISA signal cannot be interpreted without the assay format.",
+      "alt": "Sandwich antigen assay; Target captured between suitable reagents; Signal depends on validated design Indirect antibody assay; Sample antibody binds a known antigen; Does not directly measure viable organisms Functional neutralisation assay; Effect on a defined biological interaction; Binding and function can differ",
+      "referenceIds": [
+        "immunoassay-design-and-controls"
+      ]
+    },
+    {
+      "id": "flow-cytometry-gating-denominators-evidence-map",
+      "lessonIds": [
+        "flow-cytometry-gating-denominators"
+      ],
+      "kind": "comparison",
+      "title": "Flow cytometry: gates, controls and denominators — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "All recorded events",
+          "Exclude unsuitable events",
+          "Instrument events are not automatically cells"
+        ],
+        [
+          "Selected viable singlets",
+          "Apply a specified lineage gate",
+          "Document the population"
+        ],
+        [
+          "Marker-positive subset",
+          "120 of 300 = 40%",
+          "The denominator is the stated gate"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "What must accompany a flow-cytometry percentage?",
+      "alt": "All recorded events; Exclude unsuitable events; Instrument events are not automatically cells Selected viable singlets; Apply a specified lineage gate; Document the population Marker-positive subset; 120 of 300 = 40%; The denominator is the stated gate",
+      "referenceIds": [
+        "flow-cytometry-gating-denominators"
+      ]
+    },
+    {
+      "id": "transplant-and-tumour-immune-recognition-evidence-map",
+      "lessonIds": [
+        "transplant-and-tumour-immune-recognition"
+      ],
+      "kind": "comparison",
+      "title": "Transplantation and tumours: recognition, direction and escape — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "Recipient cells → graft",
+          "Host-versus-graft direction",
+          "Rejection framework"
+        ],
+        [
+          "Donor immune cells → recipient",
+          "Graft-versus-host direction",
+          "Requires susceptible transplant context"
+        ],
+        [
+          "Immune cells → tumour",
+          "Recognition and inhibition interact",
+          "Binding or infiltration is not clinical success"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "Explain why recognition alone does not predict successful tumour control.",
+      "alt": "Recipient cells → graft; Host-versus-graft direction; Rejection framework Donor immune cells → recipient; Graft-versus-host direction; Requires susceptible transplant context Immune cells → tumour; Recognition and inhibition interact; Binding or infiltration is not clinical success",
+      "referenceIds": [
+        "transplant-and-tumour-immune-recognition"
+      ]
+    },
+    {
+      "id": "variant-class-and-mechanism-evidence-map",
+      "lessonIds": [
+        "variant-class-and-mechanism"
+      ],
+      "kind": "comparison",
+      "title": "Variant class is not a verdict on function — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "DNA description",
+          "Substitution, indel or copy change",
+          "What changed?"
+        ],
+        [
+          "Functional mechanism",
+          "Dosage, activity or interference",
+          "How might the change act?"
+        ],
+        [
+          "Clinical interpretation",
+          "Integrated evidence",
+          "Does it explain disease in context?"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "Why is a variant annotation not a complete disease explanation?",
+      "alt": "DNA description; Substitution, indel or copy change; What changed? Functional mechanism; Dosage, activity or interference; How might the change act? Clinical interpretation; Integrated evidence; Does it explain disease in context?",
+      "referenceIds": [
+        "variant-class-and-mechanism"
+      ]
+    },
+    {
+      "id": "chromosome-dosage-and-rearrangement-evidence-map",
+      "lessonIds": [
+        "chromosome-dosage-and-rearrangement"
+      ],
+      "kind": "comparison",
+      "title": "Chromosomes: dosage, structure and assay resolution — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "Count",
+          "How many chromosomes?",
+          "Does not show every sequence change"
+        ],
+        [
+          "Dosage",
+          "Which segments are gained or lost?",
+          "May miss balanced exchanges"
+        ],
+        [
+          "Structure",
+          "Where are segments arranged?",
+          "Resolution and breakpoint context matter"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "Explain why 46 chromosomes does not prove a structurally and functionally unchanged genome.",
+      "alt": "Count; How many chromosomes?; Does not show every sequence change Dosage; Which segments are gained or lost?; May miss balanced exchanges Structure; Where are segments arranged?; Resolution and breakpoint context matter",
+      "referenceIds": [
+        "chromosome-dosage-and-rearrangement"
+      ]
+    },
+    {
+      "id": "epigenetic-parent-of-origin-evidence-evidence-map",
+      "lessonIds": [
+        "epigenetic-parent-of-origin-evidence"
+      ],
+      "kind": "comparison",
+      "title": "Epigenetics and parent of origin: sequence is not expression — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "Sequence",
+          "Which bases are present?",
+          "Not a direct expression measurement"
+        ],
+        [
+          "Parental origin",
+          "Which parent supplied the allele?",
+          "Relevant at imprinted loci"
+        ],
+        [
+          "Regulatory state",
+          "Which marks or expression are measured?",
+          "Tissue and locus dependent"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "Why might a normal dosage assay leave an imprinting question unresolved?",
+      "alt": "Sequence; Which bases are present?; Not a direct expression measurement Parental origin; Which parent supplied the allele?; Relevant at imprinted loci Regulatory state; Which marks or expression are measured?; Tissue and locus dependent",
+      "referenceIds": [
+        "epigenetic-parent-of-origin-evidence"
+      ]
+    },
+    {
+      "id": "sex-linked-transmission-models-evidence-map",
+      "lessonIds": [
+        "sex-linked-transmission-models"
+      ],
+      "kind": "comparison",
+      "title": "Sex-linked inheritance: transmit the chromosome first — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "Father → son",
+          "Y in the simplified model",
+          "No father-to-son X transmission"
+        ],
+        [
+          "Father → daughter",
+          "Paternal X",
+          "Inheritance is not a full phenotype prediction"
+        ],
+        [
+          "Mother → child",
+          "One maternal X",
+          "Track genotype and penetrance separately"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "Why must an inheritance probability name its denominator?",
+      "alt": "Father → son; Y in the simplified model; No father-to-son X transmission Father → daughter; Paternal X; Inheritance is not a full phenotype prediction Mother → child; One maternal X; Track genotype and penetrance separately",
+      "referenceIds": [
+        "sex-linked-transmission-models"
+      ]
+    },
+    {
+      "id": "cancer-somatic-and-germline-evidence-evidence-map",
+      "lessonIds": [
+        "cancer-somatic-and-germline-evidence"
+      ],
+      "kind": "comparison",
+      "title": "Cancer genetics: sample origin and two-hit reasoning — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "Tumour sample",
+          "Somatic lineage evidence",
+          "Does not alone prove inheritance"
+        ],
+        [
+          "Constitutional sample",
+          "Broader distribution question",
+          "Interpret tissue and mosaicism"
+        ],
+        [
+          "Family predisposition",
+          "Risk across relatives",
+          "Not certainty of cancer"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "How can dominant familial predisposition coexist with two-hit cellular reasoning?",
+      "alt": "Tumour sample; Somatic lineage evidence; Does not alone prove inheritance Constitutional sample; Broader distribution question; Interpret tissue and mosaicism Family predisposition; Risk across relatives; Not certainty of cancer",
+      "referenceIds": [
+        "cancer-somatic-and-germline-evidence"
+      ]
+    },
+    {
+      "id": "genome-environment-causal-evidence-evidence-map",
+      "lessonIds": [
+        "genome-environment-causal-evidence"
+      ],
+      "kind": "comparison",
+      "title": "Genome and environment: association, interaction and evolution — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "Association",
+          "Groups differ in measured outcome",
+          "Confounding remains possible"
+        ],
+        [
+          "Interaction",
+          "Joint effect differs from a stated model",
+          "Scale must be specified"
+        ],
+        [
+          "Mechanism",
+          "A causal pathway is tested",
+          "Needs matching experimental evidence"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "What would strengthen a proposed gene–environment explanation?",
+      "alt": "Association; Groups differ in measured outcome; Confounding remains possible Interaction; Joint effect differs from a stated model; Scale must be specified Mechanism; A causal pathway is tested; Needs matching experimental evidence",
+      "referenceIds": [
+        "genome-environment-causal-evidence"
+      ]
+    },
+    {
+      "id": "genetic-screening-risk-and-confirmation-evidence-map",
+      "lessonIds": [
+        "genetic-screening-risk-and-confirmation"
+      ],
+      "kind": "comparison",
+      "title": "Genetic screening: risk estimates need confirmation — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "Positive predictive value",
+          "True positives / all positive tests",
+          "8 / 80 = 10% in this synthetic cohort"
+        ],
+        [
+          "Sensitivity",
+          "True positives / all with the condition",
+          "Different denominator"
+        ],
+        [
+          "Diagnostic follow-up",
+          "Investigate the positive screen",
+          "Do not treat the screen as final diagnosis"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "Why can a highly sensitive screening test still have a low positive predictive value?",
+      "alt": "Positive predictive value; True positives / all positive tests; 8 / 80 = 10% in this synthetic cohort Sensitivity; True positives / all with the condition; Different denominator Diagnostic follow-up; Investigate the positive screen; Do not treat the screen as final diagnosis",
+      "referenceIds": [
+        "genetic-screening-risk-and-confirmation"
+      ]
+    },
+    {
+      "id": "pharmacogenomic-evidence-and-limits-evidence-map",
+      "lessonIds": [
+        "pharmacogenomic-evidence-and-limits"
+      ],
+      "kind": "comparison",
+      "title": "Pharmacogenomics: genotype, exposure and drug response — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "Active parent drug",
+          "Reduced clearance may raise exposure",
+          "Depends on pathway contribution"
+        ],
+        [
+          "Prodrug",
+          "Reduced activation may lower active metabolite",
+          "Direction differs"
+        ],
+        [
+          "Clinical response",
+          "Multiple biological and treatment factors",
+          "Not guaranteed by genotype"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "Why can the same enzyme-function change have opposite implications for two drugs?",
+      "alt": "Active parent drug; Reduced clearance may raise exposure; Depends on pathway contribution Prodrug; Reduced activation may lower active metabolite; Direction differs Clinical response; Multiple biological and treatment factors; Not guaranteed by genotype",
+      "referenceIds": [
+        "pharmacogenomic-evidence-and-limits"
+      ]
+    },
+    {
+      "id": "nutrigenomic-claims-and-evidence-evidence-map",
+      "lessonIds": [
+        "nutrigenomic-claims-and-evidence"
+      ],
+      "kind": "comparison",
+      "title": "Nutrigenomics: distinguish a mechanism from a diet claim — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "Genotype → dietary response",
+          "Nutrigenetic question",
+          "Requires a defined exposure and outcome"
+        ],
+        [
+          "Diet → gene activity",
+          "Nutrigenomic question",
+          "Molecular change is not automatically benefit"
+        ],
+        [
+          "Personalised recommendation",
+          "Human outcome and safety evidence",
+          "Cannot follow from one marker alone"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "What would you require before endorsing a genotype-based diet claim?",
+      "alt": "Genotype → dietary response; Nutrigenetic question; Requires a defined exposure and outcome Diet → gene activity; Nutrigenomic question; Molecular change is not automatically benefit Personalised recommendation; Human outcome and safety evidence; Cannot follow from one marker alone",
+      "referenceIds": [
+        "nutrigenomic-claims-and-evidence"
+      ]
+    },
+    {
+      "id": "prenatal-screening-and-diagnostic-scope-evidence-map",
+      "lessonIds": [
+        "prenatal-screening-and-diagnostic-scope"
+      ],
+      "kind": "comparison",
+      "title": "Prenatal genetics: specimen, screening and diagnostic scope — evidence map",
+      "headers": [
+        "Stage or observation",
+        "What it shows",
+        "Boundary to preserve"
+      ],
+      "rows": [
+        [
+          "Cell-free DNA screen",
+          "Maternal plasma with placental contribution",
+          "Risk assessment within test scope"
+        ],
+        [
+          "Sample-based investigation",
+          "Specified placental or fetal-associated sample",
+          "Interpret method and mosaicism"
+        ],
+        [
+          "Clinical decision",
+          "Counselling and current guidance",
+          "Not supplied by a practice score"
+        ]
+      ],
+      "caption": "Original schematic comparison; read the observation before inferring its mechanism. Not a specimen or patient dataset.",
+      "observe": "Why must a prenatal result name both specimen and method?",
+      "alt": "Cell-free DNA screen; Maternal plasma with placental contribution; Risk assessment within test scope Sample-based investigation; Specified placental or fetal-associated sample; Interpret method and mosaicism Clinical decision; Counselling and current guidance; Not supplied by a practice score",
+      "referenceIds": [
+        "prenatal-screening-and-diagnostic-scope"
       ]
     }
   ]

@@ -2374,6 +2374,272 @@
       }
     ]
   },
+  "t-cell-selection-and-help": {
+    "subject": "genetics",
+    "topic": "T-cell selection: recognition, permission and effector help",
+    "subtopic": "OpenStax Microbiology §18.3, T-cell maturation, activation and helper subsets",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: T-cell selection: recognition, permission and effector help",
+        "locator": "OpenStax Microbiology §18.3, T-cell maturation, activation and helper subsets",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "b-cell-activation-and-antibody-function": {
+    "subject": "genetics",
+    "topic": "B-cell activation: linked recognition and antibody function",
+    "subtopic": "OpenStax Microbiology §18.4, B-cell activation and responses",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: B-cell activation: linked recognition and antibody function",
+        "locator": "OpenStax Microbiology §18.4, B-cell activation and responses",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "receptor-rearrangement-and-selection": {
+    "subject": "genetics",
+    "topic": "Receptor diversity: generate first, select afterwards",
+    "subtopic": "Janeway et al., Immunobiology 5th ed., The generation of diversity in immunoglobulins",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: Receptor diversity: generate first, select afterwards",
+        "locator": "Janeway et al., Immunobiology 5th ed., The generation of diversity in immunoglobulins",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "mucosal-memory-and-vaccination": {
+    "subject": "genetics",
+    "topic": "Mucosal defence, memory and vaccination",
+    "subtopic": "OpenStax Microbiology §18.5, active and passive immunisation",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: Mucosal defence, memory and vaccination",
+        "locator": "OpenStax Microbiology §18.5, active and passive immunisation",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "immune-tolerance-and-autoimmunity": {
+    "subject": "genetics",
+    "topic": "Tolerance: central selection and peripheral restraint",
+    "subtopic": "OpenStax Microbiology §19.2, tolerance and autoimmune mechanisms",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: Tolerance: central selection and peripheral restraint",
+        "locator": "OpenStax Microbiology §19.2, tolerance and autoimmune mechanisms",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "immunodeficiency-mechanism-evidence": {
+    "subject": "genetics",
+    "topic": "Immunodeficiency: cell counts and function are different evidence",
+    "subtopic": "OpenStax Microbiology §19.4, immune deficiency and phagocyte function",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: Immunodeficiency: cell counts and function are different evidence",
+        "locator": "OpenStax Microbiology §19.4, immune deficiency and phagocyte function",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "immunoassay-design-and-controls": {
+    "subject": "genetics",
+    "topic": "Immunoassays: know what generates the signal",
+    "subtopic": "OpenStax Microbiology §20.4, enzyme immunoassay formats",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: Immunoassays: know what generates the signal",
+        "locator": "OpenStax Microbiology §20.4, enzyme immunoassay formats",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "flow-cytometry-gating-denominators": {
+    "subject": "genetics",
+    "topic": "Flow cytometry: gates, controls and denominators",
+    "subtopic": "OpenStax Microbiology §20.5, flow cytometry and labelled cell subsets",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: Flow cytometry: gates, controls and denominators",
+        "locator": "OpenStax Microbiology §20.5, flow cytometry and labelled cell subsets",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "transplant-and-tumour-immune-recognition": {
+    "subject": "genetics",
+    "topic": "Transplantation and tumours: recognition, direction and escape",
+    "subtopic": "OpenStax Microbiology §19.3, graft rejection and graft-versus-host disease",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: Transplantation and tumours: recognition, direction and escape",
+        "locator": "OpenStax Microbiology §19.3, graft rejection and graft-versus-host disease",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "variant-class-and-mechanism": {
+    "subject": "genetics",
+    "topic": "Variant class is not a verdict on function",
+    "subtopic": "MedlinePlus Genetics, gene variant types and possible consequences",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: Variant class is not a verdict on function",
+        "locator": "MedlinePlus Genetics, gene variant types and possible consequences",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "chromosome-dosage-and-rearrangement": {
+    "subject": "genetics",
+    "topic": "Chromosomes: dosage, structure and assay resolution",
+    "subtopic": "MedlinePlus Genetics, structural chromosome changes",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: Chromosomes: dosage, structure and assay resolution",
+        "locator": "MedlinePlus Genetics, structural chromosome changes",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "epigenetic-parent-of-origin-evidence": {
+    "subject": "genetics",
+    "topic": "Epigenetics and parent of origin: sequence is not expression",
+    "subtopic": "MedlinePlus Genetics, genomic imprinting and uniparental disomy",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: Epigenetics and parent of origin: sequence is not expression",
+        "locator": "MedlinePlus Genetics, genomic imprinting and uniparental disomy",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "sex-linked-transmission-models": {
+    "subject": "genetics",
+    "topic": "Sex-linked inheritance: transmit the chromosome first",
+    "subtopic": "MedlinePlus Genetics, inheritance patterns",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: Sex-linked inheritance: transmit the chromosome first",
+        "locator": "MedlinePlus Genetics, inheritance patterns",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "cancer-somatic-and-germline-evidence": {
+    "subject": "genetics",
+    "topic": "Cancer genetics: sample origin and two-hit reasoning",
+    "subtopic": "National Cancer Institute, The Genetics of Cancer",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: Cancer genetics: sample origin and two-hit reasoning",
+        "locator": "National Cancer Institute, The Genetics of Cancer",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "genome-environment-causal-evidence": {
+    "subject": "genetics",
+    "topic": "Genome and environment: association, interaction and evolution",
+    "subtopic": "NHGRI Genetics Glossary, Gene–Environment Interaction",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: Genome and environment: association, interaction and evolution",
+        "locator": "NHGRI Genetics Glossary, Gene–Environment Interaction",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "genetic-screening-risk-and-confirmation": {
+    "subject": "genetics",
+    "topic": "Genetic screening: risk estimates need confirmation",
+    "subtopic": "MedlinePlus Genetics, uses of genetic testing and screening",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: Genetic screening: risk estimates need confirmation",
+        "locator": "MedlinePlus Genetics, uses of genetic testing and screening",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "pharmacogenomic-evidence-and-limits": {
+    "subject": "genetics",
+    "topic": "Pharmacogenomics: genotype, exposure and drug response",
+    "subtopic": "MedlinePlus Genetics, Pharmacogenomics",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: Pharmacogenomics: genotype, exposure and drug response",
+        "locator": "MedlinePlus Genetics, Pharmacogenomics",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "nutrigenomic-claims-and-evidence": {
+    "subject": "genetics",
+    "topic": "Nutrigenomics: distinguish a mechanism from a diet claim",
+    "subtopic": "Nutritional Genomics and Direct-to-Consumer Genetic Testing: An Overview (2018), definitions and evidence limitations",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: Nutrigenomics: distinguish a mechanism from a diet claim",
+        "locator": "Nutritional Genomics and Direct-to-Consumer Genetic Testing: An Overview (2018), definitions and evidence limitations",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
+  "prenatal-screening-and-diagnostic-scope": {
+    "subject": "genetics",
+    "topic": "Prenatal genetics: specimen, screening and diagnostic scope",
+    "subtopic": "MedlinePlus Medical Tests, Prenatal Cell-Free DNA Screening",
+    "difficulty": "introductory",
+    "prerequisites": [],
+    "sources": [
+      {
+        "title": "Original teaching: Prenatal genetics: specimen, screening and diagnostic scope",
+        "locator": "MedlinePlus Medical Tests, Prenatal Cell-Free DNA Screening",
+        "basis": "supplemental-reference-based"
+      }
+    ]
+  },
   "thoracic-cage-landmarks": {
     "subject": "anatomy",
     "topic": "Thoracic cage and landmarks",

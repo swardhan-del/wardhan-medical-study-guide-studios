@@ -1533,8 +1533,8 @@
         {
           "id": "genetics-immunology-22-01",
           "title": "Genome organisation",
-          "href": null,
-          "status": "planned"
+          "href": "/library/genetics-genome-foundations",
+          "status": "introduction-available"
         },
         {
           "id": "genetics-immunology-22-02",
@@ -1545,20 +1545,20 @@
         {
           "id": "genetics-immunology-22-03",
           "title": "Variants and repair",
-          "href": null,
-          "status": "planned"
+          "href": "/library/variant-class-and-mechanism",
+          "status": "introduction-available"
         },
         {
           "id": "genetics-immunology-22-04",
           "title": "Cytogenetics and karyotype interpretation",
-          "href": null,
-          "status": "planned"
+          "href": "/library/chromosome-dosage-and-rearrangement",
+          "status": "introduction-available"
         },
         {
           "id": "genetics-immunology-22-05",
           "title": "Epigenetics imprinting and X inactivation",
-          "href": null,
-          "status": "planned"
+          "href": "/library/epigenetic-parent-of-origin-evidence",
+          "status": "introduction-available"
         },
         {
           "id": "genetics-immunology-22-06",
@@ -1569,8 +1569,8 @@
         {
           "id": "genetics-immunology-22-07",
           "title": "Pedigree analysis",
-          "href": null,
-          "status": "planned"
+          "href": "/library/recessive-conditional-probability",
+          "status": "introduction-available"
         },
         {
           "id": "genetics-immunology-22-08",
@@ -1581,8 +1581,8 @@
         {
           "id": "genetics-immunology-22-09",
           "title": "Sex-linked inheritance",
-          "href": null,
-          "status": "planned"
+          "href": "/library/sex-linked-transmission-models",
+          "status": "introduction-available"
         },
         {
           "id": "genetics-immunology-22-10",
@@ -1623,26 +1623,26 @@
         {
           "id": "genetics-immunology-22-16",
           "title": "T-cell activation and differentiation",
-          "href": null,
-          "status": "planned"
+          "href": "/library/t-cell-selection-and-help",
+          "status": "introduction-available"
         },
         {
           "id": "genetics-immunology-22-17",
           "title": "B-cell activation and germinal centres",
-          "href": null,
-          "status": "planned"
+          "href": "/library/b-cell-activation-and-antibody-function",
+          "status": "introduction-available"
         },
         {
           "id": "genetics-immunology-22-18",
           "title": "Antibody structure and effector function",
-          "href": null,
-          "status": "planned"
+          "href": "/library/b-cell-activation-and-antibody-function",
+          "status": "introduction-available"
         },
         {
           "id": "genetics-immunology-22-19",
           "title": "Tolerance and autoimmunity",
-          "href": null,
-          "status": "planned"
+          "href": "/library/immune-tolerance-and-autoimmunity",
+          "status": "introduction-available"
         },
         {
           "id": "genetics-immunology-22-20",
@@ -1653,19 +1653,79 @@
         {
           "id": "genetics-immunology-22-21",
           "title": "Immunodeficiency",
-          "href": null,
-          "status": "planned"
+          "href": "/library/immunodeficiency-mechanism-evidence",
+          "status": "introduction-available"
         },
         {
           "id": "genetics-immunology-22-22",
           "title": "Immunological laboratory methods",
-          "href": null,
-          "status": "planned"
+          "href": "/library/immunoassay-design-and-controls",
+          "status": "introduction-available"
         },
         {
           "id": "immunology-infection-location",
           "title": "Immune responses to infection: pathogen location",
           "href": "/library/immune-response-to-infection",
+          "status": "introduction-available"
+        },
+        {
+          "id": "pilot-map-cancer-somatic-and-germline-evidence",
+          "title": "Cancer genetics: sample origin and two-hit reasoning",
+          "href": "/library/cancer-somatic-and-germline-evidence",
+          "status": "introduction-available"
+        },
+        {
+          "id": "pilot-map-flow-cytometry-gating-denominators",
+          "title": "Flow cytometry: gates, controls and denominators",
+          "href": "/library/flow-cytometry-gating-denominators",
+          "status": "introduction-available"
+        },
+        {
+          "id": "pilot-map-genetic-screening-risk-and-confirmation",
+          "title": "Genetic screening: risk estimates need confirmation",
+          "href": "/library/genetic-screening-risk-and-confirmation",
+          "status": "introduction-available"
+        },
+        {
+          "id": "pilot-map-genome-environment-causal-evidence",
+          "title": "Genome and environment: association, interaction and evolution",
+          "href": "/library/genome-environment-causal-evidence",
+          "status": "introduction-available"
+        },
+        {
+          "id": "pilot-map-mucosal-memory-and-vaccination",
+          "title": "Mucosal defence, memory and vaccination",
+          "href": "/library/mucosal-memory-and-vaccination",
+          "status": "introduction-available"
+        },
+        {
+          "id": "pilot-map-nutrigenomic-claims-and-evidence",
+          "title": "Nutrigenomics: distinguish a mechanism from a diet claim",
+          "href": "/library/nutrigenomic-claims-and-evidence",
+          "status": "introduction-available"
+        },
+        {
+          "id": "pilot-map-pharmacogenomic-evidence-and-limits",
+          "title": "Pharmacogenomics: genotype, exposure and drug response",
+          "href": "/library/pharmacogenomic-evidence-and-limits",
+          "status": "introduction-available"
+        },
+        {
+          "id": "pilot-map-prenatal-screening-and-diagnostic-scope",
+          "title": "Prenatal genetics: specimen, screening and diagnostic scope",
+          "href": "/library/prenatal-screening-and-diagnostic-scope",
+          "status": "introduction-available"
+        },
+        {
+          "id": "pilot-map-receptor-rearrangement-and-selection",
+          "title": "Receptor diversity: generate first, select afterwards",
+          "href": "/library/receptor-rearrangement-and-selection",
+          "status": "introduction-available"
+        },
+        {
+          "id": "pilot-map-transplant-and-tumour-immune-recognition",
+          "title": "Transplantation and tumours: recognition, direction and escape",
+          "href": "/library/transplant-and-tumour-immune-recognition",
           "status": "introduction-available"
         }
       ]

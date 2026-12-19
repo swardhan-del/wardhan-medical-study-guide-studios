@@ -81,8 +81,9 @@ export default async function StudySessionPage({ searchParams }: Props) {
         </form>
       </details>
       <UniversalLearningWorkspace
-        key={[scope.id, system?.id, query.module, mode, query.card].join(":")}
+        key={[scope.id, system?.id, query.module, mode, query.card, query.topic].join(":")}
         system={system?.id}
+        initialTopic={typeof query.topic === "string" ? query.topic : undefined}
         initialCard={typeof query.card === "string" ? query.card : undefined}
         modules={modules}
         initialModule={
