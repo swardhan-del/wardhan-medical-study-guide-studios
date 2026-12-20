@@ -19,6 +19,14 @@ The controlling release policy is **tested draft PRs, no automatic merge or prod
 
 Sensitive paths, filenames, source/provider identifiers, detailed hashes, curation records and original academic materials are deliberately absent here. Owner-private operational evidence is stored outside Git, deployment roots and Dropbox. Private source access is not required by CI.
 
+## 20 December reconciliation and next increment
+
+The [current audit and ordered backlog](reports/2026-12-20-platform-audit.md) reconcile main, fourteen open drafts, the existing daily/weekly/monthly controllers and exact-head CI. PR #119 is live on main; #120 remains the unmerged pipeline dependency. #121 and #122 are its held teaching descendants. #122 has failed CI and must not be treated as release-ready because its preview is READY.
+
+The private scanner now compares its Dropbox block hash with supplied provider metadata and extends the existing `crosswalk.json` with source-review triggers, exact affected lesson IDs and separate investigations. A provider mismatch holds the edition even if its local SHA-256 matches the curation record. Hash matches refer to supplied metadata only; they do not prove current remote completeness. Crosswalk schema 2 retains the earlier record fields and adds `sourceObservation`, `sourceChange`, `providerHashStatus`, `reviewDisposition`, `reviewReasons`, `reviewQueue` and aggregate `summary`. Inventory schema 2 gains an additive provider-hash status and aggregate counts across all scanned files, including uncurated sources; its prior cache remains usable. Malformed supplied content hashes are rejected before inventory snapshots are written.
+
+Use the existing inventory command and optional `--provider-metadata <private-export.json>` argument. Supplied `content_hash` values must be lowercase 64-character hexadecimal Dropbox content hashes. No export means provider verification is explicitly `not-supplied`. The derived queue is saved inside the same protected, dated crosswalk; it is not another content database or review ledger. Consume triggers into the existing private continuity/editorial register. An empty later snapshot never clears earlier review or publication holds. Missing current bytes and unmapped records are investigations, not verified curriculum gaps. Existing source-rights, independent review and publication decisions remain separate.
+
 ## Phase 1 consolidated gap analysis
 
 Audited main: `dbb55b06455aa03e64370d0f47a597f1d4b46186`. [Main validation](https://github.com/swardhan-del/wardhan-medical-study-guide-studios/actions/runs/50257634358) succeeded. The production alias resolved to READY deployment `dpl_cizSMAoSpAEo8gJAUYKYuA7vrNGJ`, matching that commit. Production was inspected, not changed by this programme.

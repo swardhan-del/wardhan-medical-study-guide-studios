@@ -2,6 +2,7 @@
 import hashlib
 import datetime as dt
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -143,6 +144,117 @@ class ArchiveTests(unittest.TestCase):
         self.file.write_bytes(data)
         expected = hashlib.sha256(hashlib.sha256(data[:4*1024*1024]).digest() + hashlib.sha256(b'y').digest()).hexdigest()
         self.assertEqual(archive.hash_file(self.file, self.file.stat())[1], expected)
+
+    def curation(self, snapshot):
+        return {'curated': {'original_dropbox_path': '/study guide/' + str(self.file.relative_to(self.root)),
+                            'source_sha256': snapshot['records'][0]['sha256'],
+                            'curation_status': 'APPROVED_PRIVATE_SITE'}}
+
+    def test_provider_mismatch_blocks_a_locally_matching_curated_edition(self):
+        first = self.scan()
+        relative = first['records'][0]['path']
+        matching = self.scan(first, provider={relative: {'content_hash': first['records'][0]['dropboxContentHash']}})
+        self.assertEqual(matching['records'][0]['providerHashStatus'], 'matches-supplied-provider-hash')
+        self.assertEqual(archive.crosswalk(matching, self.curation(first), self.checkout)['reviewQueue'], [])
+        mismatching = self.scan(matching, provider={relative: {'content_hash': '0' * 64}})
+        self.assertEqual(mismatching['summary']['providerHashStatus'], {'provider-hash-mismatch': 1})
+        result = archive.crosswalk(mismatching, self.curation(first), self.checkout)
+        self.assertEqual(result['records'][0]['editionStatus'], 'provider-hash-mismatch-hold')
+        self.assertEqual(result['reviewQueue'][0]['reasons'], ['provider-hash-mismatch'])
+        self.assertEqual(result['reviewQueue'][0]['lessonIds'], ['stable'])
+        self.assertEqual(result['summary']['sourceReviewsRequired'], 1)
+        with patch.object(archive, 'hash_file', side_effect=AssertionError('unchanged file re-read')):
+            cached = self.scan(mismatching, provider={relative: {'content_hash': '0' * 64}})
+        self.assertEqual(archive.crosswalk(cached, self.curation(first), self.checkout)['records'][0]['editionStatus'],
+                         'provider-hash-mismatch-hold')
+
+    def test_provider_hash_without_local_bytes_is_an_investigation(self):
+        first = self.scan()
+        relative = first['records'][0]['path']
+        with patch.object(archive, 'dataless', return_value=True), patch.object(archive, 'hash_file', side_effect=AssertionError('hydration')):
+            pending = self.scan(provider={relative: {'content_hash': '0' * 64}})
+        result = archive.crosswalk(pending, self.curation(first), self.checkout)
+        self.assertEqual(result['records'][0]['providerHashStatus'], 'local-bytes-unverified')
+        self.assertEqual(result['reviewQueue'][0]['disposition'], 'investigation-required')
+        self.assertEqual(result['summary']['sourceReviewsRequired'], 0)
+        self.assertEqual(result['summary']['investigationsRequired'], 1)
+
+    def test_provider_hash_export_rejects_malformed_values(self):
+        export = self.base / 'provider.json'
+        for value in ['', 'not-a-hash', 123, '0' * 63]:
+            export.write_text(json.dumps({'records': [{'path': str(self.file.relative_to(self.root)), 'content_hash': value}]}))
+            with self.assertRaises(ValueError):
+                archive.provider_records(export)
+        export.write_text(json.dumps({'records': [{'path': str(self.file.relative_to(self.root)), 'rev': 'revision'}]}))
+        self.assertEqual(len(archive.provider_records(export)), 1)
+
+    def test_changed_source_reports_exact_linked_lessons_without_mutating_sources(self):
+        first = self.scan()
+        curated = self.curation(first)
+        self.file.write_bytes(b'changed source edition')
+        changed = self.scan(first)
+        result = archive.crosswalk(changed, curated, self.checkout)
+        self.assertEqual(result['reviewQueue'][0]['reasons'], ['recorded-edition-mismatch', 'source-content-changed'])
+        self.assertEqual(result['reviewQueue'][0]['lessonIds'], ['stable'])
+        self.assertEqual(result['records'][0]['sourceObservation'], 'verified-current-bytes')
+        self.assertEqual(self.file.read_bytes(), b'changed source edition')
+        # An updated curation hash does not erase the observed source-change trigger.
+        curated['curated']['source_sha256'] = changed['records'][0]['sha256']
+        updated = archive.crosswalk(changed, curated, self.checkout)
+        self.assertEqual(updated['reviewQueue'][0]['reasons'], ['source-content-changed'])
+        self.assertEqual(updated['records'][0]['editionStatus'], 'hash-matches-recorded-edition')
+
+    def test_unchanged_cached_edition_and_metadata_changes_have_distinct_evidence(self):
+        first = self.scan()
+        unchanged = self.scan(first)
+        result = archive.crosswalk(unchanged, self.curation(first), self.checkout)
+        self.assertEqual(result['reviewQueue'], [])
+        self.assertEqual(result['records'][0]['sourceObservation'], 'cached-metadata-match')
+        os.utime(self.file, ns=(self.file.stat().st_atime_ns, self.file.stat().st_mtime_ns + 1000000))
+        deferred = self.scan(unchanged, budget=0)
+        pending = archive.crosswalk(deferred, self.curation(first), self.checkout)
+        self.assertEqual(pending['reviewQueue'][0]['reasons'], ['current-bytes-unverified'])
+        self.assertEqual(pending['reviewQueue'][0]['disposition'], 'investigation-required')
+
+    def test_missing_and_unmapped_sources_are_not_verified_curriculum_gaps(self):
+        first = self.scan()
+        curated = self.curation(first)
+        curated['similar-title'] = dict(curated['curated'])
+        self.file.unlink()
+        result = archive.crosswalk(self.scan(first), curated, self.checkout)
+        self.assertEqual(result['records'][0]['sourceObservation'], 'not-observed-locally')
+        self.assertEqual(result['summary']['sourceReviewsRequired'], 0)
+        self.assertEqual(result['summary']['investigationsRequired'], 2)
+        unmapped = next(r for r in result['reviewQueue'] if r['curationId'] == 'similar-title')
+        self.assertEqual(unmapped['lessonIds'], [])
+        self.assertIn('mapping-investigation-required', unmapped['reasons'])
+        self.assertTrue(all(r['publication'] == 'private-approval-is-not-public-permission' for r in result['records']))
+
+    def test_cli_writes_private_review_queue_and_preserves_lesson_records(self):
+        first = self.scan()
+        curated = {'record_id': 'curated', **self.curation(first)['curated']}
+        models = self.root / '08_WEB_LIBRARY_CURATION/06_CONTENT_MODELS'
+        models.mkdir(parents=True)
+        for name in ['guides.json', 'volumes.json', 'visual_assets.json']:
+            (models / name).write_text(json.dumps({'records': [curated] if name == 'guides.json' else []}))
+        approved = self.root / '08_WEB_LIBRARY_CURATION/03_APPROVED_PRIVATE_SITE'
+        approved.mkdir()
+        (approved / 'APPROVED_PRIVATE_SITE_MANIFEST.json').write_text('{"records": []}')
+        lesson_path = self.checkout / 'src/content/library-lessons.json'
+        original_lessons = lesson_path.read_bytes()
+        self.file.write_bytes(b'a different edition')
+        state = self.base / 'private-state'
+        output = io.StringIO()
+        with archive.contextlib.redirect_stdout(output):
+            status = archive.main([str(self.root), str(state), '--checkout', str(self.checkout)])
+        self.assertEqual(status, 0)
+        summary = json.loads(output.getvalue())
+        self.assertEqual(summary['sourceReview']['sourceReviewsRequired'], 1)
+        saved = Path(summary['run']) / 'crosswalk.json'
+        self.assertEqual(json.loads(saved.read_text())['reviewQueue'][0]['lessonIds'], ['stable'])
+        self.assertEqual(saved.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(lesson_path.read_bytes(), original_lessons)
+        self.assertEqual(self.file.read_bytes(), b'a different edition')
 
 
 if __name__ == '__main__':

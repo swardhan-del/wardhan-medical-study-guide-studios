@@ -136,8 +136,20 @@ def provider_records(path):
         relative = Path(row['path'])
         if relative.is_absolute() or '..' in relative.parts or str(relative) in result:
             raise ValueError('Provider paths must be unique archive-relative paths')
+        if 'content_hash' in row and (not isinstance(row['content_hash'], str) or
+                                      not re.fullmatch(r'[0-9a-f]{64}', row['content_hash'])):
+            raise ValueError('Provider content_hash must be a lowercase Dropbox content hash')
         result[str(relative)] = {k: row[k] for k in ['id', 'rev', 'content_hash', 'server_modified', 'client_modified'] if k in row}
     return result
+
+
+def provider_hash_status(row):
+    expected = row.get('provider', {}).get('content_hash')
+    if not expected:
+        return 'not-supplied'
+    if not row.get('dropboxContentHash'):
+        return 'local-bytes-unverified'
+    return 'matches-supplied-provider-hash' if row['dropboxContentHash'] == expected else 'provider-hash-mismatch'
 
 
 def inventory(root, previous, budget, metadata_only=False, rehash=False, provider=None, priority_paths=None):
@@ -223,6 +235,7 @@ def inventory(root, previous, budget, metadata_only=False, rehash=False, provide
                     row['change'] = ('new' if not old else 'content-changed' if row['sha256'] and prior_hash and row['sha256'] != prior_hash else
                                      'byte-identical' if row['sha256'] and row['sha256'] == prior_hash else 'first-byte-verification' if row['sha256'] else 'metadata-changed-unverified' if
                                      row['signature'] != old.get('signature') or row['provider'] != old.get('provider', {}) else 'unchanged-metadata-unverified')
+                    row['providerHashStatus'] = provider_hash_status(row)
                     rows.append(row)
                 except OSError as error:
                     incomplete.add(relative)
@@ -238,6 +251,7 @@ def inventory(root, previous, budget, metadata_only=False, rehash=False, provide
             'errors': errors, 'incompletePaths': sorted(incomplete), 'hashBytesRead': spent,
             'sameByteGroups': [ids for ids in hashes.values() if len(ids) > 1],
             'summary': {'files': len(rows), 'hashStatus': dict(collections.Counter(r['hashStatus'] for r in rows)),
+                        'providerHashStatus': dict(collections.Counter(r['providerHashStatus'] for r in rows)),
                         'changes': dict(collections.Counter(r['change'] for r in rows))}}
 
 
@@ -254,14 +268,40 @@ def crosswalk(snapshot, curation, checkout):
         declared = record.get('source_sha256')
         verified = bool(actual and actual.get('sha256') and actual['sha256'] == declared)
         links = by_id.get(key, [])
+        provider_status = provider_hash_status(actual or {})
+        edition_mismatch = bool(actual and actual.get('sha256') and declared and not verified)
+        reasons = []
+        if provider_status == 'provider-hash-mismatch':
+            reasons.append('provider-hash-mismatch')
+        if edition_mismatch:
+            reasons.append('recorded-edition-mismatch')
+        if actual and actual.get('change') == 'content-changed':
+            reasons.append('source-content-changed')
+        source_review = bool(reasons)
+        if not verified and not edition_mismatch:
+            reasons.append('current-bytes-unverified')
+        if not links:
+            reasons.append('mapping-investigation-required')
         rows.append({'curationId': key, 'sourcePath': source_path, 'declaredSha256': declared,
                      'currentSha256': actual.get('sha256') if actual else None,
-                     'editionStatus': 'hash-matches-recorded-edition' if verified else 'hash-mismatch-hold' if actual and actual.get('sha256') and declared else 'current-bytes-unverified',
+                     'editionStatus': 'provider-hash-mismatch-hold' if provider_status == 'provider-hash-mismatch' else
+                                      'hash-matches-recorded-edition' if verified else 'hash-mismatch-hold' if edition_mismatch else 'current-bytes-unverified',
+                     'sourceObservation': actual.get('hashStatus') if actual else 'not-observed-locally',
+                     'sourceChange': actual.get('change') if actual else None, 'providerHashStatus': provider_status,
+                     'reviewDisposition': 'source-review-required' if source_review else 'investigation-required' if reasons else 'no-new-source-trigger',
+                     'reviewReasons': reasons,
                      'privateCurationStatus': record.get('curation_status'), 'rightsPrivacyStatus': record.get('rights_privacy_status'),
                      'lessonIds': links, 'mappingBasis': 'exact-record-id' if links else 'unmapped-needs-editorial-reconciliation',
                      'publication': 'private-approval-is-not-public-permission'})
-    return {'version': 1, 'records': rows, 'unmatchedPublicSources': sorted(k for k, s in sources.items() if s.get('recordId') not in curation),
-            'limitation': 'Record identity links provenance, not coverage, current source verification, rights or approval. No title-only matches promoted.'}
+    return {'version': 2, 'generatedAt': snapshot.get('generatedAt'), 'records': rows,
+            'reviewQueue': [{'curationId': r['curationId'], 'lessonIds': r['lessonIds'],
+                             'disposition': r['reviewDisposition'], 'reasons': r['reviewReasons']}
+                            for r in rows if r['reviewReasons']],
+            'summary': {'curatedRecords': len(rows),
+                        'sourceReviewsRequired': sum(r['reviewDisposition'] == 'source-review-required' for r in rows),
+                        'investigationsRequired': sum(r['reviewDisposition'] == 'investigation-required' for r in rows)},
+            'unmatchedPublicSources': sorted(k for k, s in sources.items() if s.get('recordId') not in curation),
+            'limitation': 'Snapshot triggers only; an empty queue does not clear prior editorial holds. Record identity links provenance, not curriculum gaps, rights or approval. Provider matches refer only to supplied metadata, not current remote completeness. No title-only matches promoted.'}
 
 
 def report_fingerprint(checkout):
@@ -302,7 +342,8 @@ def main(argv=None):
         run = state / 'runs' / dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
         run.mkdir(parents=True, mode=0o700)
         atomic_json(run / 'inventory.json', snapshot)
-        atomic_json(run / 'crosswalk.json', crosswalk(snapshot, curated, checkout))
+        source_links = crosswalk(snapshot, curated, checkout)
+        atomic_json(run / 'crosswalk.json', source_links)
         if args.reports:
             fingerprint = report_fingerprint(checkout)
             prior_report = Path(previous.get('reportsRun', str(run)))
@@ -319,7 +360,8 @@ def main(argv=None):
         atomic_json(state / 'latest-run.json', {'run': str(run), 'generatedAt': snapshot['generatedAt']})
         if legacy_file:
             atomic_json(legacy_file, snapshot)
-        print(json.dumps({'run': str(run), **snapshot['summary'], 'errors': len(snapshot['errors']), 'curationErrors': len(snapshot['curationErrors']), 'release': 'no-publication-performed'}))
+        print(json.dumps({'run': str(run), **snapshot['summary'], 'sourceReview': source_links['summary'],
+                          'errors': len(snapshot['errors']), 'curationErrors': len(snapshot['curationErrors']), 'release': 'no-publication-performed'}))
         return 2 if snapshot['errors'] or snapshot['curationErrors'] else 0
 
 

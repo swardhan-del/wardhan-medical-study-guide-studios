@@ -6,6 +6,8 @@ The [audited development programme](PLATFORM_DEVELOPMENT_2027.md) and its covera
 
 All public learning is free for everyone. Lessons, interactive models, practice and local progress are open without an account.
 
+The December 2027 planning targets are 500–750 substantive lessons and up to 10,000 distinct, source-checked assessment questions, alongside topic-level matrices, illustrated resources, a reliable source-to-publication workflow and audience-measurement/custom-domain readiness. These are capacity-dependent targets, not numerical quotas or permission to publish thin lessons or repetitive questions. The [20 December audit](reports/2026-12-20-platform-audit.md) records the current baseline and dependencies.
+
 Aim for 500,000 cumulative human page views by year five and a growing audience that returns to study. Track page views, learners and return visits separately. The earlier 5,000-subscriber figure can serve as a planning target for free, optional study updates once signup is operational.
 
 ## Five-year milestones
