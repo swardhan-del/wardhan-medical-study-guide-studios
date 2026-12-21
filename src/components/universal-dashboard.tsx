@@ -56,6 +56,7 @@ export function UniversalDashboard({
         Private in this browser. These figures cover the available questions and
         cards, not completion of an entire academic syllabus.
       </p>
+      <p><Link href="/study#subject-strengths">Compare strengths and weaknesses across subjects</Link></p>
       <ul>
         <li>
           {attempted} of {questions.length} available questions attempted (

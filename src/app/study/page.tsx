@@ -5,6 +5,8 @@ import Link from "next/link";
 import { SavedLearning } from "@/components/saved-learning";
 import { publicCatalog } from "@/lib/catalog";
 import { StudyDashboard } from "@/components/study-dashboard";
+import { CrossSubjectEvidence } from "@/components/cross-subject-evidence";
+import { subjectEvidenceScopes } from "@/lib/subject-evidence-catalog";
 import { firstStudySessions } from "@/content/first-study-sessions";
 import { publicFigures } from "@/lib/figures";
 const reviewFigures = publicFigures.filter(figure => firstStudySessions.some(session => session.weeklyFigure === figure.id));
@@ -25,8 +27,9 @@ export default function StudyPage() {
       <section className="study-panel" aria-labelledby="adaptive-study-title">
         <h2 id="adaptive-study-title">Choose your next useful activity</h2>
         <p>Use your saved answers to find explanations, visual exercises and due practice across the subjects and body systems.</p>
-        <div className="action-row"><Link className="button button-primary" href="/study/session">Study flashcards and take an adaptive round</Link><Link className="button button-secondary" href="/study/session?mode=dashboard">Performance dashboard</Link><Link className="text-link" href="/study/adaptive">Open the visual teaching</Link></div>
+        <div className="action-row"><Link className="button button-primary" href="/study/session">Study flashcards and take an adaptive round</Link><Link className="button button-secondary" href="#subject-strengths">Performance dashboard</Link><Link className="text-link" href="/study/adaptive">Open the visual teaching</Link></div>
       </section>
+      <CrossSubjectEvidence scopes={subjectEvidenceScopes} />
       <section className="study-panel" aria-labelledby="study-map-title">
         <p className="eyebrow">The wider course</p>
         <h2 id="study-map-title">Explore the study map</h2>

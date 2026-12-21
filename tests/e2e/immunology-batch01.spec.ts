@@ -38,7 +38,8 @@ for(const id of ids){
  });
 }
 test('Immunology catalog, adaptive practice, recall and printable revision include the new lesson',async({page},info)=>{
- await page.goto('/subjects/immunology');await page.locator('a[href="/library/immune-response-to-infection"]').first().click();await expect(page).toHaveURL(/\/library\/immune-response-to-infection$/);
+ await page.goto('/subjects/immunology');const lessonCard=page.locator('.resource-card').filter({has:page.locator('a[href="/library/immune-response-to-infection"]')});
+ await expect(lessonCard).toHaveCount(1);await lessonCard.getByRole('link',{name:'Read lesson',exact:true}).click();await expect(page).toHaveURL(/\/library\/immune-response-to-infection$/);
  await page.goto('/library?subject=immunology&q=matching%20immune%20mechanisms');await expect(page.locator('a[href="/library/immune-response-to-infection"]').first()).toBeVisible();
  await page.goto('/library?subject=genetics&q=matching%20immune%20mechanisms');await expect(page.locator('a[href="/library/immune-response-to-infection"]')).toHaveCount(0);
  await page.goto('/study/adaptive?scope=immunology');await page.getByText('All available activities in this selection',{exact:false}).click();await expect(page.locator('a[href="/library/immune-response-to-infection"]').first()).toBeVisible();

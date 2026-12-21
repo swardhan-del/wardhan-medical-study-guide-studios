@@ -131,6 +131,14 @@
 .table {
   overflow-x: auto;
 }
+.evidenceTable {
+  min-width: 42rem;
+}
+.evidenceTable th,
+.evidenceTable td {
+  overflow-wrap: normal;
+  word-break: normal;
+}
 .printSheet {
   display: grid;
   grid-template-columns: 1fr 1fr;
