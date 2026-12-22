@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useLearning } from "./learning-store";
 import { summarizeSubjectEvidence, type SubjectEvidenceScope } from "@/lib/subject-evidence";
 import styles from "./universal-learning.module.css";
@@ -15,7 +14,16 @@ export function CrossSubjectEvidence({ scopes }: { scopes: SubjectEvidenceScope[
     <p>Your saved evidence stays private in this browser. Each subject covers its available
       practice; the question pools differ in size and difficulty.</p>
     {!ready ? <p role="status">Loading your subject evidence…</p> : <>
-      <div className={styles.table} tabIndex={0} role="region" aria-label="Evidence across subjects">
+      <p id="subject-table-help">On a narrow screen, scroll the table sideways or focus it
+        and use the left and right arrow keys.</p>
+      <div className={styles.table} tabIndex={0} role="region" aria-label="Evidence across subjects"
+        aria-describedby="subject-table-help" onKeyDown={event => {
+          if (event.target !== event.currentTarget || event.altKey || event.ctrlKey || event.metaKey ||
+              !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+          event.preventDefault();
+          event.currentTarget.scrollLeft += (event.key === "ArrowRight" ? 1 : -1) *
+            event.currentTarget.clientWidth * 0.8;
+        }}>
         <table className={`${styles.score} ${styles.evidenceTable}`}>
           <caption>Available practice and independent examination evidence</caption>
           <thead><tr>
@@ -24,7 +32,7 @@ export function CrossSubjectEvidence({ scopes }: { scopes: SubjectEvidenceScope[
             <th scope="col">Provisional range</th>
           </tr></thead>
           <tbody>{rows.map(row => <tr key={row.id} data-subject-evidence={row.id}>
-            <th scope="row"><Link href={"/study/session?" + new URLSearchParams({ scope: row.id, mode: "dashboard" })}>{row.title}</Link></th>
+            <th scope="row"><a href={"/study/session?" + new URLSearchParams({ scope: row.id, mode: "dashboard" })}>{row.title}</a></th>
             <td>{row.attempted} / {row.available}</td>
             <td>{row.range.count} over {row.range.days} days</td>
             <td>{row.range.accuracy === null ? "No evidence" : Math.round(row.range.accuracy) + "%"}</td>
@@ -38,12 +46,12 @@ export function CrossSubjectEvidence({ scopes }: { scopes: SubjectEvidenceScope[
         establish independent retention. These ranges do not confirm mastery or predict passing.</p>
       <h3>Provisional strengths</h3>
       {strengths.length ? <ul>{strengths.map(topic => <li key={topic.subject + topic.id}>
-        {topic.subject}: <Link href={topic.href}>{topic.title}</Link> — {Math.round(topic.range.accuracy!)}%
+        {topic.subject}: <a href={topic.href}>{topic.title}</a> — {Math.round(topic.range.accuracy!)}%
         {" "}across {topic.range.count} independent checks.
       </li>)}</ul> : <p>No topic has sufficient independent evidence at 80% or above yet.</p>}
       <h3>Topics needing reinforcement</h3>
       {weaknesses.length ? <ul>{weaknesses.map(topic => <li key={topic.subject + topic.id}>
-        {topic.subject}: <Link href={topic.href}>{topic.title}</Link> — {Math.round(topic.range.accuracy!)}%
+        {topic.subject}: <a href={topic.href}>{topic.title}</a> — {Math.round(topic.range.accuracy!)}%
         {" "}across {topic.range.count} independent checks. Revisit this topic before another independent round.
       </li>)}</ul> : <p>No topic has sufficient independent evidence below 65% yet.</p>}
       <details><summary>Evidence limits and authored assessment gaps</summary>

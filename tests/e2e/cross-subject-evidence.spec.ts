@@ -16,6 +16,8 @@ test('cross-subject dashboard keeps empty subjects unclassified and supports enl
  const table=panel.getByRole('region',{name:'Evidence across subjects',exact:true});
  await table.focus();await page.keyboard.press('ArrowRight');
  await expect.poll(()=>table.evaluate(element=>element.scrollLeft)).toBeGreaterThan(0);
+ await page.keyboard.press('ArrowLeft');
+ await expect.poll(()=>table.evaluate(element=>element.scrollLeft)).toBe(0);
  expect((await panel.locator('tbody th').first().boundingBox())!.width).toBeGreaterThan(100);
  await panel.screenshot({path:info.outputPath('cross-subject-empty-enlarged.png')});
 });
