@@ -1,4 +1,5 @@
 "use client";
+import { CourseObjectiveMap } from "./course-objective-map";
 import Link from "next/link";
 import { useLearning } from "./learning-store";
 import { performanceRange } from "@/lib/universal-exam";
@@ -55,6 +56,7 @@ export function UniversalDashboard({
         Private in this browser. These figures cover the available questions and
         cards, not completion of an entire academic syllabus.
       </p>
+      <p><Link href="/study#subject-strengths" prefetch={false}>Compare strengths and weaknesses across subjects</Link></p>
       <ul>
         <li>
           {attempted} of {questions.length} available questions attempted (
@@ -116,6 +118,7 @@ export function UniversalDashboard({
           ))}
         </ul>
       )}
+      <CourseObjectiveMap subject={modules[0]?.subject ?? ""} modules={modules} attempts={attempts} />
       <h3>Concept evidence and revision</h3>
       {concepts.length ? (
         <div

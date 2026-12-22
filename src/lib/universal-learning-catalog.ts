@@ -17,6 +17,7 @@ import { checkpointFor } from "./checkpoint-adapter.ts";
 import { systemStudySelection, adaptiveSubjects } from "./system-study.ts";
 import { activitiesForScope } from "./adaptive-catalog.ts";
 import type { AdaptiveActivity } from "./adaptive-study.ts";
+import pilotPortable from "../content/pilot-portable-questions.json" with { type: "json" };
 import library from "../content/library-lessons.json" with { type: "json" };
 import figures from "../content/public-figures.json" with { type: "json" };
 import { lymphaticEntryComparison } from "../content/lymphatic-entry-comparison.ts";
@@ -220,12 +221,15 @@ function moduleFor(
     "universal-anatomy-directions",
     "universal-dna-semiconservative",
     "universal-histology-nuclear-stain",
+    // Existing complete, self-contained questions: reuse their canonical keys.
+    "genetics-genome-foundations-knowledge-1",
+    "studio-apply-complement",
   ]);
   const portableQuestions =
     application || anatomy || renal
       ? questions
       : questions.filter(
-          (q) => q.id === "concept-" + lesson?.id || portableTyped.has(q.id) || portableImmunologyQuestions.has(q.id),
+          (q) => q.id === "concept-" + lesson?.id || portableTyped.has(q.id) || portableImmunologyQuestions.has(q.id) || pilotPortable.includes(q.id),
         );
   return {
     id: activity.id,

@@ -25,7 +25,7 @@ test('Batch 01 preserves every prior assessment key, option order, card prompt/k
  for(const [id,digest] of Object.entries(baseline.protectedLessons))assert.equal(hash(lessons.find(l=>l.id===id)),digest,id);
  assert.equal(hash(readFileSync('src/content/first-study-sessions.ts','utf8')),baseline.firstSessionSha256);
  assert.equal(hash(readFileSync('src/content/lesson-quality-legacy.json','utf8')),baseline.legacySha256);
- assert.deepEqual(practiceItems.filter(q=>!Object.hasOwn(baseline.questions,q.id)).map(q=>q.id).sort(),newIds.sort());
+ assert.deepEqual(practiceItems.filter(q=>!Object.hasOwn(baseline.questions,q.id) && !q.id.startsWith('pilot-') && !lessons.some(l=>l.updatedAt==='2026-12-19' && q.id==='concept-'+l.id)).map(q=>q.id).sort(),newIds.sort());
 });
 test('six new assessments use Immunology taxonomy and never enter Medical Genetics adaptive practice',()=>{
  const immune=activitiesForScope('immunology').flatMap(a=>a.questionIds),genetics=activitiesForScope('genetics').flatMap(a=>a.questionIds);

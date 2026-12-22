@@ -1,3 +1,4 @@
+import {courseSubjects,courseCoverage} from "../src/lib/course-objectives.ts";
 // Read-only aggregation of existing lesson, assessment and quality adapters.
 import { readFileSync, mkdirSync, writeFileSync, realpathSync, existsSync } from 'node:fs';
 import { dirname, resolve, relative, isAbsolute, parse } from 'node:path';
@@ -83,6 +84,7 @@ export function buildCoverage() {
     counts: { nativeLessons: library.length, qualityAdapterLessons: rows.length,
       registeredQuestionIds: registry.learningQuestionIds.length, subjects: subjects.length },
     subjects, lessons: rows,
+    objectiveCoverage: courseSubjects.map(course => { const r = courseCoverage(course.id, universalLearningModules.filter(m => m.subject === course.id)); return {subject:course.id, topics:r.topics.length, authoredObjectives:r.objectiveCount, explicitlyAssessedObjectives:r.assessedCount, officialObjectiveDenominator:null, independentReviewRecorded:false, completeness:"partial"}; }),
     // Shared controls already validate keys and types. Similarity is a triage signal, never deletion authority.
     nearDuplicateCandidates: nearDuplicateQuestions(unique(adapted.map(r => r.item.id)).map(id => adapted.find(r => r.item.id === id).item)),
     limitations: ['Counts describe registered resources, not full syllabus or scientific validation.',

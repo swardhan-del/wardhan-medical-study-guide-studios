@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "parts": [
     {
       "id": "physiology-membrane-foundations",
@@ -635,7 +635,17 @@
         "recessive-conditional-probability",
         "synonymous-variant-sequence-readout-scope",
         "allele-and-genotype-counts",
-        "genetic-drift-sampling-model"
+        "genetic-drift-sampling-model",
+        "cancer-somatic-and-germline-evidence",
+        "chromosome-dosage-and-rearrangement",
+        "epigenetic-parent-of-origin-evidence",
+        "genetic-screening-risk-and-confirmation",
+        "genome-environment-causal-evidence",
+        "nutrigenomic-claims-and-evidence",
+        "pharmacogenomic-evidence-and-limits",
+        "prenatal-screening-and-diagnostic-scope",
+        "sex-linked-transmission-models",
+        "variant-class-and-mechanism"
       ],
       "basis": "Website teaching sequence",
       "coverage": "Selected web adaptations; this is not the full source manuscript.",
@@ -652,7 +662,16 @@
         "complement",
         "immune-response-to-infection",
         "hypersensitivity-mechanisms",
-        "antibody-mutation-class-switch"
+        "antibody-mutation-class-switch",
+        "b-cell-activation-and-antibody-function",
+        "flow-cytometry-gating-denominators",
+        "immune-tolerance-and-autoimmunity",
+        "immunoassay-design-and-controls",
+        "immunodeficiency-mechanism-evidence",
+        "mucosal-memory-and-vaccination",
+        "receptor-rearrangement-and-selection",
+        "t-cell-selection-and-help",
+        "transplant-and-tumour-immune-recognition"
       ],
       "basis": "Website teaching sequence",
       "coverage": "Selected immunology explanations: barriers, recognition, antigen presentation, complement and matching effectors to infection location, with worked examples and explained practice. Not a complete curriculum; specialist review remains pending.",

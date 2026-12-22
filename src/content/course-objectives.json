@@ -1,0 +1,920 @@
+{
+  "version": 1,
+  "revision": "2026-12-19",
+  "subjects": [
+    {
+      "id": "immunology",
+      "title": "Immunology",
+      "mappingStatus": "provisional-navigation-only",
+      "officialObjectiveDenominator": null,
+      "independentReview": false,
+      "topicBasis": "Original international learning sequence; current spring university detail unavailable",
+      "topics": [
+        {
+          "id": "immunology-01",
+          "number": 1,
+          "title": "Immune organisation",
+          "lessonIds": [
+            "innate-adaptive",
+            "lymphoid-organs"
+          ],
+          "objectives": [
+            {
+              "id": "immunology-01-1",
+              "text": "Identify the dendritic-cell role in priming naive T cells.",
+              "questionIds": [
+                "concept-innate-adaptive"
+              ]
+            },
+            {
+              "id": "immunology-01-2",
+              "text": "Locate development, priming and response in appropriate tissues.",
+              "questionIds": []
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Full cell-lineage and trafficking practicals remain partial."
+          ]
+        },
+        {
+          "id": "immunology-02",
+          "number": 2,
+          "title": "Innate defence and inflammation",
+          "lessonIds": [
+            "innate-adaptive",
+            "immune-response-to-infection"
+          ],
+          "objectives": [
+            {
+              "id": "immunology-02-1",
+              "text": "Distinguish sterile-damage recognition from a microbial trigger.",
+              "questionIds": [
+                "immunology-b01-sterile-damage"
+              ]
+            },
+            {
+              "id": "immunology-02-2",
+              "text": "Predict a recruitment defect separately from a phagocytic killing defect.",
+              "questionIds": [
+                "immunology-b01-recruitment-versus-killing"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "PRR cascades, acute-phase synthesis and resolution need further assessment."
+          ]
+        },
+        {
+          "id": "immunology-03",
+          "number": 3,
+          "title": "Complement",
+          "lessonIds": [
+            "complement"
+          ],
+          "objectives": [
+            {
+              "id": "immunology-03-1",
+              "text": "Identify C3b as an opsonic complement output.",
+              "questionIds": [
+                "concept-complement"
+              ]
+            },
+            {
+              "id": "immunology-03-2",
+              "text": "Explain how different complement initiation routes converge on shared downstream components.",
+              "questionIds": [
+                "studio-apply-complement"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Detailed convertase, receptor, deficiency and laboratory-interpretation coverage remains incomplete."
+          ]
+        },
+        {
+          "id": "immunology-04",
+          "number": 4,
+          "title": "Antigen presentation",
+          "lessonIds": [
+            "antigen-presentation"
+          ],
+          "objectives": [
+            {
+              "id": "immunology-04-1",
+              "text": "Match conventional peptide–MHC II recognition to a CD4 T cell.",
+              "questionIds": [
+                "concept-antigen-presentation"
+              ]
+            },
+            {
+              "id": "immunology-04-2",
+              "text": "Explain cross-presentation without changing the conventional recognition rule.",
+              "questionIds": []
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "HLA polymorphism and clinical matching need further cases."
+          ]
+        },
+        {
+          "id": "immunology-05",
+          "number": 5,
+          "title": "Receptor generation",
+          "lessonIds": [
+            "receptor-rearrangement-and-selection"
+          ],
+          "objectives": [
+            {
+              "id": "immunology-05-1",
+              "text": "Explain receptor differences between clones through somatic assembly.",
+              "questionIds": [
+                "concept-receptor-rearrangement-and-selection"
+              ]
+            },
+            {
+              "id": "immunology-05-2",
+              "text": "Assign VDJ versus VJ segment use and distinguish later diversification events.",
+              "questionIds": [
+                "pilot-receptor-rearrangement-and-selection-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Full molecular recombination regulation remains partial."
+          ]
+        },
+        {
+          "id": "immunology-06",
+          "number": 6,
+          "title": "T-cell responses",
+          "lessonIds": [
+            "t-cell-selection-and-help"
+          ],
+          "objectives": [
+            {
+              "id": "immunology-06-1",
+              "text": "Explain why binding without required co-stimulation does not establish naive T-cell priming.",
+              "questionIds": [
+                "concept-t-cell-selection-and-help"
+              ]
+            },
+            {
+              "id": "immunology-06-2",
+              "text": "Match Th1-associated IFN-gamma and T follicular help to their effector functions.",
+              "questionIds": [
+                "pilot-t-cell-selection-and-help-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Detailed cytokine signalling and memory differentiation remain partial."
+          ]
+        },
+        {
+          "id": "immunology-07",
+          "number": 7,
+          "title": "B-cell responses",
+          "lessonIds": [
+            "b-cell-activation-and-antibody-function",
+            "antibody-mutation-class-switch"
+          ],
+          "objectives": [
+            {
+              "id": "immunology-07-1",
+              "text": "Distinguish antibody binding from demonstrated toxin neutralisation.",
+              "questionIds": [
+                "concept-b-cell-activation-and-antibody-function"
+              ]
+            },
+            {
+              "id": "immunology-07-2",
+              "text": "Identify antigen uptake and peptide–MHC II recognition in linked B-cell help.",
+              "questionIds": [
+                "pilot-b-cell-activation-and-antibody-function-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Complete isotype/Fc-receptor and plasma-cell survival coverage remains partial."
+          ]
+        },
+        {
+          "id": "immunology-08",
+          "number": 8,
+          "title": "Infection and immune injury",
+          "lessonIds": [
+            "immune-response-to-infection"
+          ],
+          "objectives": [
+            {
+              "id": "immunology-08-1",
+              "text": "Predict helper-driven macrophage activation for a stated vesicular target.",
+              "questionIds": [
+                "concept-immune-response-to-infection"
+              ]
+            },
+            {
+              "id": "immunology-08-2",
+              "text": "Distinguish pathogen control from host tissue injury.",
+              "questionIds": [
+                "immunology-b01-control-versus-injury"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Pathogen-specific and organ-specific clinical cases need further review."
+          ]
+        },
+        {
+          "id": "immunology-09",
+          "number": 9,
+          "title": "Mucosal defence and vaccination",
+          "lessonIds": [
+            "mucosal-memory-and-vaccination"
+          ],
+          "objectives": [
+            {
+              "id": "immunology-09-1",
+              "text": "Separate supplied passive antibody activity from recipient memory.",
+              "questionIds": [
+                "concept-mucosal-memory-and-vaccination"
+              ]
+            },
+            {
+              "id": "immunology-09-2",
+              "text": "Distinguish local secretory IgA function from a serum-only readout.",
+              "questionIds": [
+                "pilot-mucosal-memory-and-vaccination-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Individual vaccine platforms, adjuvants and pregnancy-related immunity remain partial."
+          ]
+        },
+        {
+          "id": "immunology-10",
+          "number": 10,
+          "title": "Tolerance and autoimmunity",
+          "lessonIds": [
+            "immune-tolerance-and-autoimmunity"
+          ],
+          "objectives": [
+            {
+              "id": "immunology-10-1",
+              "text": "Separate autoreactive antibody detection from demonstrated causal tissue injury.",
+              "questionIds": [
+                "concept-immune-tolerance-and-autoimmunity"
+              ]
+            },
+            {
+              "id": "immunology-10-2",
+              "text": "Identify receptor editing and peripheral regulatory T-cell restraint.",
+              "questionIds": [
+                "pilot-immune-tolerance-and-autoimmunity-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Disease-specific autoimmunity and regulatory pathways need further depth."
+          ]
+        },
+        {
+          "id": "immunology-11",
+          "number": 11,
+          "title": "Immune deficiency",
+          "lessonIds": [
+            "immunodeficiency-mechanism-evidence"
+          ],
+          "objectives": [
+            {
+              "id": "immunology-11-1",
+              "text": "Distinguish a preserved neutrophil count from reduced oxidative-burst function.",
+              "questionIds": [
+                "concept-immunodeficiency-mechanism-evidence"
+              ]
+            },
+            {
+              "id": "immunology-11-2",
+              "text": "Recognise acquired causes and distinguish cell enumeration from antibody measurement.",
+              "questionIds": [
+                "pilot-immunodeficiency-mechanism-evidence-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Full inborn-error, HIV and autoinflammation coverage remains partial."
+          ]
+        },
+        {
+          "id": "immunology-12",
+          "number": 12,
+          "title": "Hypersensitivity",
+          "lessonIds": [
+            "hypersensitivity-mechanisms"
+          ],
+          "objectives": [
+            {
+              "id": "immunology-12-1",
+              "text": "Distinguish fixed-target antibody injury from deposited immune-complex injury.",
+              "questionIds": [
+                "concept-hypersensitivity-mechanisms"
+              ]
+            },
+            {
+              "id": "immunology-12-2",
+              "text": "Use timing and tissue evidence without relying on timing alone.",
+              "questionIds": []
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Expanded clinical and laboratory cases remain partial."
+          ]
+        },
+        {
+          "id": "immunology-13",
+          "number": 13,
+          "title": "Immunoserology and immunoassays",
+          "lessonIds": [
+            "immunoassay-design-and-controls"
+          ],
+          "objectives": [
+            {
+              "id": "immunology-13-1",
+              "text": "Identify the scope of an indirect antibody-binding result.",
+              "questionIds": [
+                "concept-immunoassay-design-and-controls"
+              ]
+            },
+            {
+              "id": "immunology-13-2",
+              "text": "Use a blank and calibration within a validated immunoassay range.",
+              "questionIds": [
+                "pilot-immunoassay-design-and-controls-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Hybridoma, RIA/IRMA, agglutination and complement functional-assay comparisons remain incomplete."
+          ]
+        },
+        {
+          "id": "immunology-14",
+          "number": 14,
+          "title": "Flow cytometry",
+          "lessonIds": [
+            "flow-cytometry-gating-denominators"
+          ],
+          "objectives": [
+            {
+              "id": "immunology-14-1",
+              "text": "Calculate marker positivity using the stated gate denominator.",
+              "questionIds": [
+                "concept-flow-cytometry-gating-denominators"
+              ]
+            },
+            {
+              "id": "immunology-14-2",
+              "text": "Distinguish gate controls and marker phenotype from a functional measurement.",
+              "questionIds": [
+                "pilot-flow-cytometry-gating-denominators-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Interactive multicolour compensation and FMO-control practicals remain."
+          ]
+        },
+        {
+          "id": "immunology-15",
+          "number": 15,
+          "title": "Transplantation and tumour recognition",
+          "lessonIds": [
+            "transplant-and-tumour-immune-recognition"
+          ],
+          "objectives": [
+            {
+              "id": "immunology-15-1",
+              "text": "Identify donor-to-recipient graft-versus-host injury.",
+              "questionIds": [
+                "concept-transplant-and-tumour-immune-recognition"
+              ]
+            },
+            {
+              "id": "immunology-15-2",
+              "text": "Explain why matching or tumour recognition alone cannot guarantee an immune outcome.",
+              "questionIds": [
+                "pilot-transplant-and-tumour-immune-recognition-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Independent transplantation, pregnancy and immunotherapy sequences remain incomplete."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "genetics",
+      "title": "Medical Genetics",
+      "mappingStatus": "provisional-navigation-only",
+      "officialObjectiveDenominator": null,
+      "independentReview": false,
+      "topicBasis": "17-topic supplied study requirements cross-checked against the current 2026/27 public teaching schedule; detailed current examination boundaries not independently verified",
+      "topics": [
+        {
+          "id": "genetics-01",
+          "number": 1,
+          "title": "Introduction to Human Genetics",
+          "lessonIds": [
+            "genetics-genome-foundations"
+          ],
+          "objectives": [
+            {
+              "id": "genetics-01-1",
+              "text": "Distinguish a chromosome, gene and allele in a specified statement.",
+              "questionIds": [
+                "concept-genetics-genome-foundations"
+              ]
+            },
+            {
+              "id": "genetics-01-2",
+              "text": "Identify transcription as RNA synthesis using a DNA template.",
+              "questionIds": [
+                "genetics-genome-foundations-knowledge-1"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Genome programmes, mobile elements and reference/pangenome comparison need further assessed depth."
+          ]
+        },
+        {
+          "id": "genetics-02",
+          "number": 2,
+          "title": "Errors in Mitosis and Meiosis",
+          "lessonIds": [
+            "meiosis"
+          ],
+          "objectives": [
+            {
+              "id": "genetics-02-1",
+              "text": "Identify homologue separation in meiosis I.",
+              "questionIds": [
+                "concept-meiosis"
+              ]
+            },
+            {
+              "id": "genetics-02-2",
+              "text": "Distinguish meiotic nondisjunction from postzygotic mosaicism.",
+              "questionIds": []
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Complete stage-level practical identification and endomitosis exercises remain."
+          ]
+        },
+        {
+          "id": "genetics-03",
+          "number": 3,
+          "title": "Genetic Variants",
+          "lessonIds": [
+            "variant-class-and-mechanism",
+            "synonymous-variant-sequence-readout-scope",
+            "dna-repair"
+          ],
+          "objectives": [
+            {
+              "id": "genetics-03-1",
+              "text": "Recognise dominant-negative interference in an altered-subunit model.",
+              "questionIds": [
+                "concept-variant-class-and-mechanism"
+              ]
+            },
+            {
+              "id": "genetics-03-2",
+              "text": "Distinguish synonymous coding labels from RNA effects and dosage insufficiency.",
+              "questionIds": [
+                "pilot-variant-class-and-mechanism-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Repeat expansions, transposition and the complete repair-disease list need dedicated assessment."
+          ]
+        },
+        {
+          "id": "genetics-04",
+          "number": 4,
+          "title": "Cytogenetics",
+          "lessonIds": [
+            "chromosome-dosage-and-rearrangement",
+            "genetic-testing"
+          ],
+          "objectives": [
+            {
+              "id": "genetics-04-1",
+              "text": "Recognise why a dosage assay cannot exclude a balanced chromosome exchange.",
+              "questionIds": [
+                "concept-chromosome-dosage-and-rearrangement"
+              ]
+            },
+            {
+              "id": "genetics-04-2",
+              "text": "Explain how chromosome count and sampled tissue constrain interpretation.",
+              "questionIds": [
+                "pilot-chromosome-dosage-and-rearrangement-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "ISCN notation, OGM and the full named-disorder set remain incomplete."
+          ]
+        },
+        {
+          "id": "genetics-05",
+          "number": 5,
+          "title": "Epigenetics",
+          "lessonIds": [
+            "epigenetic-parent-of-origin-evidence",
+            "chromatin-access-and-topology"
+          ],
+          "objectives": [
+            {
+              "id": "genetics-05-1",
+              "text": "Identify uniparental disomy when both copies originate from one parent.",
+              "questionIds": [
+                "concept-epigenetic-parent-of-origin-evidence"
+              ]
+            },
+            {
+              "id": "genetics-05-2",
+              "text": "Separate locus-specific epigenetic measurements from complete sequence or inheritance claims.",
+              "questionIds": [
+                "pilot-epigenetic-parent-of-origin-evidence-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Histone enzymes, XIST, clocks and specific editing systems need further depth."
+          ]
+        },
+        {
+          "id": "genetics-06",
+          "number": 6,
+          "title": "Autosomal Inheritance",
+          "lessonIds": [
+            "inheritance"
+          ],
+          "objectives": [
+            {
+              "id": "genetics-06-1",
+              "text": "Identify reduced penetrance without equating genotype and phenotype.",
+              "questionIds": [
+                "concept-inheritance"
+              ]
+            },
+            {
+              "id": "genetics-06-2",
+              "text": "State assumptions before predicting a Mendelian phenotype.",
+              "questionIds": []
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Disease-specific exceptions and additional pedigree variants remain."
+          ]
+        },
+        {
+          "id": "genetics-07",
+          "number": 7,
+          "title": "Pedigree Analysis",
+          "lessonIds": [
+            "recessive-conditional-probability",
+            "inheritance"
+          ],
+          "objectives": [
+            {
+              "id": "genetics-07-1",
+              "text": "Update a carrier probability after an unaffected-child observation under a defined model.",
+              "questionIds": [
+                "concept-recessive-conditional-probability"
+              ]
+            },
+            {
+              "id": "genetics-07-2",
+              "text": "State conditional denominators and model limits.",
+              "questionIds": []
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Interactive pedigree construction and the full practical specimen set remain."
+          ]
+        },
+        {
+          "id": "genetics-08",
+          "number": 8,
+          "title": "Molecular Genetic Methods",
+          "lessonIds": [
+            "genetic-testing",
+            "pcr"
+          ],
+          "objectives": [
+            {
+              "id": "genetics-08-1",
+              "text": "Recognise a balanced rearrangement as a limitation of a standard copy-number assay.",
+              "questionIds": [
+                "concept-genetic-testing"
+              ]
+            },
+            {
+              "id": "genetics-08-2",
+              "text": "Explain why a negative result has a limited scope.",
+              "questionIds": []
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Detailed laboratory controls and all course-specific method comparisons remain."
+          ]
+        },
+        {
+          "id": "genetics-09",
+          "number": 9,
+          "title": "The Role of Sex in Inheritance",
+          "lessonIds": [
+            "sex-linked-transmission-models"
+          ],
+          "objectives": [
+            {
+              "id": "genetics-09-1",
+              "text": "Calculate X-variant transmission conditional on the child being a son.",
+              "questionIds": [
+                "concept-sex-linked-transmission-models"
+              ]
+            },
+            {
+              "id": "genetics-09-2",
+              "text": "Trace paternal X and Y transmission in the simplified model.",
+              "questionIds": [
+                "pilot-sex-linked-transmission-models-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Sex-development mechanisms, pseudoautosomal exceptions and Y-marker interpretation need broader depth."
+          ]
+        },
+        {
+          "id": "genetics-10",
+          "number": 10,
+          "title": "Complex Traits and Population Genetics",
+          "lessonIds": [
+            "allele-and-genotype-counts",
+            "genetic-drift-sampling-model"
+          ],
+          "objectives": [
+            {
+              "id": "genetics-10-1",
+              "text": "Interpret allele frequency using the allele-copy denominator.",
+              "questionIds": [
+                "concept-allele-and-genotype-counts"
+              ]
+            },
+            {
+              "id": "genetics-10-2",
+              "text": "Reject a fitness-advantage inference from the stated neutral sampling model.",
+              "questionIds": [
+                "concept-genetic-drift-sampling-model"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Heritability, linkage and broader complex-trait prediction remain partial."
+          ]
+        },
+        {
+          "id": "genetics-11",
+          "number": 11,
+          "title": "Oncogenetics",
+          "lessonIds": [
+            "cancer-somatic-and-germline-evidence",
+            "dna-repair"
+          ],
+          "objectives": [
+            {
+              "id": "genetics-11-1",
+              "text": "Reconcile family-level dominant predisposition with a somatic second hit.",
+              "questionIds": [
+                "concept-cancer-somatic-and-germline-evidence"
+              ]
+            },
+            {
+              "id": "genetics-11-2",
+              "text": "Distinguish oncogene activation and the inheritance limits of tumour-only evidence.",
+              "questionIds": [
+                "pilot-cancer-somatic-and-germline-evidence-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Named cancer syndromes and full oncogenic pathways need further cases."
+          ]
+        },
+        {
+          "id": "genetics-12",
+          "number": 12,
+          "title": "Genome, Environment and Evolution",
+          "lessonIds": [
+            "genome-environment-causal-evidence",
+            "genetic-drift-sampling-model"
+          ],
+          "objectives": [
+            {
+              "id": "genetics-12-1",
+              "text": "Recognise population structure as a possible confounder of an association.",
+              "questionIds": [
+                "concept-genome-environment-causal-evidence"
+              ]
+            },
+            {
+              "id": "genetics-12-2",
+              "text": "Specify exposure, outcome and scale for a gene–environment interaction claim.",
+              "questionIds": [
+                "pilot-genome-environment-causal-evidence-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Evolutionary mechanisms and exposure-specific experiments remain partial."
+          ]
+        },
+        {
+          "id": "genetics-13",
+          "number": 13,
+          "title": "Genomics and Genetic Screening",
+          "lessonIds": [
+            "genetic-screening-risk-and-confirmation",
+            "genetic-testing"
+          ],
+          "objectives": [
+            {
+              "id": "genetics-13-1",
+              "text": "Calculate positive predictive value from synthetic counts.",
+              "questionIds": [
+                "concept-genetic-screening-risk-and-confirmation"
+              ]
+            },
+            {
+              "id": "genetics-13-2",
+              "text": "Distinguish sensitivity denominators and programme benefit from a positive screen.",
+              "questionIds": [
+                "pilot-genetic-screening-risk-and-confirmation-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Whole-genome analysis, incidental findings and programme-specific criteria need further depth."
+          ]
+        },
+        {
+          "id": "genetics-14",
+          "number": 14,
+          "title": "Genetic Therapy",
+          "lessonIds": [
+            "genetic-therapy-delivery"
+          ],
+          "objectives": [
+            {
+              "id": "genetics-14-1",
+              "text": "Distinguish ex-vivo cell modification from in-vivo gene delivery.",
+              "questionIds": [
+                "concept-genetic-therapy-delivery"
+              ]
+            },
+            {
+              "id": "genetics-14-2",
+              "text": "Separate molecular correction from demonstrated clinical benefit.",
+              "questionIds": []
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Current indication-specific technologies and safety evidence require specialist review."
+          ]
+        },
+        {
+          "id": "genetics-15",
+          "number": 15,
+          "title": "Pharmacogenomics",
+          "lessonIds": [
+            "pharmacogenomic-evidence-and-limits"
+          ],
+          "objectives": [
+            {
+              "id": "genetics-15-1",
+              "text": "Predict the direction of a stated prodrug activation change.",
+              "questionIds": [
+                "concept-pharmacogenomic-evidence-and-limits"
+              ]
+            },
+            {
+              "id": "genetics-15-2",
+              "text": "Explain why co-medication, organ function and adherence constrain genotype-only predictions.",
+              "questionIds": [
+                "pilot-pharmacogenomic-evidence-and-limits-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Gene–drug guidance, named alleles and validated interpretation tables are not complete."
+          ]
+        },
+        {
+          "id": "genetics-16",
+          "number": 16,
+          "title": "Nutrigenomics",
+          "lessonIds": [
+            "nutrigenomic-claims-and-evidence"
+          ],
+          "objectives": [
+            {
+              "id": "genetics-16-1",
+              "text": "Separate a cell-expression readout from a human health outcome.",
+              "questionIds": [
+                "concept-nutrigenomic-claims-and-evidence"
+              ]
+            },
+            {
+              "id": "genetics-16-2",
+              "text": "Identify the human outcome, dose, confounding and safety evidence needed for a dietary claim.",
+              "questionIds": [
+                "pilot-nutrigenomic-claims-and-evidence-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Specific nutrient-responsive pathways and independently reviewed human evidence remain incomplete."
+          ]
+        },
+        {
+          "id": "genetics-17",
+          "number": 17,
+          "title": "Gametogenesis and Prenatal Genetic Testing",
+          "lessonIds": [
+            "prenatal-screening-and-diagnostic-scope",
+            "meiosis"
+          ],
+          "objectives": [
+            {
+              "id": "genetics-17-1",
+              "text": "Distinguish a prenatal screening likelihood from diagnosis.",
+              "questionIds": [
+                "concept-prenatal-screening-and-diagnostic-scope"
+              ]
+            },
+            {
+              "id": "genetics-17-2",
+              "text": "Explain why specimen origin and assay range constrain a prenatal result.",
+              "questionIds": [
+                "pilot-prenatal-screening-and-diagnostic-scope-statements"
+              ]
+            }
+          ],
+          "coverage": "partial",
+          "remaining": [
+            "Detailed gametogenesis, procedure-specific counselling and practical cases remain partial."
+          ]
+        }
+      ]
+    }
+  ]
+}

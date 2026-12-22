@@ -7303,6 +7303,884 @@
         "compare": [],
         "next": []
       }
+    },
+    {
+      "lessonId": "t-cell-selection-and-help",
+      "title": "T-cell selection: recognition, permission and effector help",
+      "subject": "genetics",
+      "topic": "T-cell selection: recognition, permission and effector help",
+      "slug": "t-cell-selection-and-help",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Distinguish thymic selection, peripheral activation and helper-cell effector functions."
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Microbiology §18.3, T-cell maturation, activation and helper subsets",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://openstax.org/books/microbiology/pages/18-3-t-lymphocytes-and-cellular-immunity",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "antigen-presentation",
+          "innate-adaptive"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "b-cell-activation-and-antibody-function",
+      "title": "B-cell activation: linked recognition and antibody function",
+      "subject": "genetics",
+      "topic": "B-cell activation: linked recognition and antibody function",
+      "slug": "b-cell-activation-and-antibody-function",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Explain linked recognition and separate antibody binding, secretion and effector action."
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Microbiology §18.4, B-cell activation and responses",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://openstax.org/books/microbiology/pages/18-4-b-lymphocytes-and-humoral-immunity",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "antibody-mutation-class-switch",
+          "antigen-presentation"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "receptor-rearrangement-and-selection",
+      "title": "Receptor diversity: generate first, select afterwards",
+      "subject": "genetics",
+      "topic": "Receptor diversity: generate first, select afterwards",
+      "slug": "receptor-rearrangement-and-selection",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Distinguish V(D)J rearrangement from selection, class switching and inherited variation."
+      ],
+      "sources": [
+        {
+          "title": "Janeway et al., Immunobiology 5th ed., The generation of diversity in immunoglobulins",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK27140/",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        },
+        {
+          "title": "OpenStax Microbiology §18.3: T-cell receptor diversity and selection",
+          "publisherOrAuthor": "OpenStax Microbiology §18.3",
+          "url": "https://openstax.org/books/microbiology/pages/18-3-t-lymphocytes-and-cellular-immunity",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "antibody-mutation-class-switch",
+          "meiosis"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "mucosal-memory-and-vaccination",
+      "title": "Mucosal defence, memory and vaccination",
+      "subject": "genetics",
+      "topic": "Mucosal defence, memory and vaccination",
+      "slug": "mucosal-memory-and-vaccination",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Separate site-specific barrier defence from measured memory and protection."
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Microbiology §18.5, active and passive immunisation",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://openstax.org/books/microbiology/pages/18-5-vaccines",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        },
+        {
+          "title": "OpenStax Microbiology §18.1: antibody classes and functions",
+          "publisherOrAuthor": "OpenStax Microbiology §18.1",
+          "url": "https://openstax.org/books/microbiology/pages/18-1-overview-of-specific-adaptive-immunity",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "immune-response-to-infection",
+          "b-cell-activation-and-antibody-function"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "immune-tolerance-and-autoimmunity",
+      "title": "Tolerance: central selection and peripheral restraint",
+      "subject": "genetics",
+      "topic": "Tolerance: central selection and peripheral restraint",
+      "slug": "immune-tolerance-and-autoimmunity",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Explain why self-reactive recognition is not equivalent to autoimmune tissue injury."
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Microbiology §19.2, tolerance and autoimmune mechanisms",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://openstax.org/books/microbiology/pages/19-2-autoimmune-disorders",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "t-cell-selection-and-help",
+          "hypersensitivity-mechanisms"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "immunodeficiency-mechanism-evidence",
+      "title": "Immunodeficiency: cell counts and function are different evidence",
+      "subject": "genetics",
+      "topic": "Immunodeficiency: cell counts and function are different evidence",
+      "slug": "immunodeficiency-mechanism-evidence",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Localise a possible immune defect without turning a pattern into a diagnosis."
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Microbiology §19.4, immune deficiency and phagocyte function",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://openstax.org/books/microbiology/pages/19-4-immunodeficiency",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "innate-adaptive",
+          "immune-response-to-infection"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "immunoassay-design-and-controls",
+      "title": "Immunoassays: know what generates the signal",
+      "subject": "genetics",
+      "topic": "Immunoassays: know what generates the signal",
+      "slug": "immunoassay-design-and-controls",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Interpret antigen and antibody assays using format-specific controls and limitations."
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Microbiology §20.4, enzyme immunoassay formats",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://openstax.org/books/microbiology/pages/20-4-eias-and-elisas",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "b-cell-activation-and-antibody-function",
+          "genetic-testing"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "flow-cytometry-gating-denominators",
+      "title": "Flow cytometry: gates, controls and denominators",
+      "subject": "genetics",
+      "topic": "Flow cytometry: gates, controls and denominators",
+      "slug": "flow-cytometry-gating-denominators",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Calculate a gated proportion and distinguish phenotype from cell function."
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Microbiology §20.5, flow cytometry and labelled cell subsets",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://openstax.org/books/microbiology/pages/20-5-fluorescent-antibody-techniques",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "immunoassay-design-and-controls",
+          "lymphoid-organs"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "transplant-and-tumour-immune-recognition",
+      "title": "Transplantation and tumours: recognition, direction and escape",
+      "subject": "genetics",
+      "topic": "Transplantation and tumours: recognition, direction and escape",
+      "slug": "transplant-and-tumour-immune-recognition",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Distinguish host-versus-graft, graft-versus-host and tumour recognition."
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Microbiology §19.3, graft rejection and graft-versus-host disease",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://openstax.org/books/microbiology/pages/19-3-organ-transplantation-and-rejection",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        },
+        {
+          "title": "National Cancer Institute: Immunotherapy to Treat Cancer, recognition and escape",
+          "publisherOrAuthor": "National Cancer Institute",
+          "url": "https://www.cancer.gov/about-cancer/treatment/types/immunotherapy",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "antigen-presentation",
+          "t-cell-selection-and-help"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "variant-class-and-mechanism",
+      "title": "Variant class is not a verdict on function",
+      "subject": "genetics",
+      "topic": "Variant class is not a verdict on function",
+      "slug": "variant-class-and-mechanism",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Distinguish sequence consequence, molecular mechanism and clinical interpretation."
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus Genetics, gene variant types and possible consequences",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://medlineplus.gov/genetics/understanding/mutationsanddisorders/possiblemutations/",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        },
+        {
+          "title": "GeneReviews Glossary: dominant-negative and haploinsufficiency",
+          "publisherOrAuthor": "GeneReviews Glossary",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK5191/",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "synonymous-variant-sequence-readout-scope",
+          "inheritance"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "chromosome-dosage-and-rearrangement",
+      "title": "Chromosomes: dosage, structure and assay resolution",
+      "subject": "genetics",
+      "topic": "Chromosomes: dosage, structure and assay resolution",
+      "slug": "chromosome-dosage-and-rearrangement",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Explain why balanced structure, copy number and chromosome count are separate observations."
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus Genetics, structural chromosome changes",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://medlineplus.gov/genetics/understanding/mutationsanddisorders/structuralchanges/",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "meiosis",
+          "genetic-testing"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "epigenetic-parent-of-origin-evidence",
+      "title": "Epigenetics and parent of origin: sequence is not expression",
+      "subject": "genetics",
+      "topic": "Epigenetics and parent of origin: sequence is not expression",
+      "slug": "epigenetic-parent-of-origin-evidence",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Distinguish allele origin, DNA sequence and epigenetic regulation."
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus Genetics, genomic imprinting and uniparental disomy",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://medlineplus.gov/genetics/understanding/inheritance/updimprinting/",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        },
+        {
+          "title": "MedlinePlus Genetics: What is epigenetics?",
+          "publisherOrAuthor": "MedlinePlus Genetics",
+          "url": "https://medlineplus.gov/genetics/understanding/howgeneswork/epigenome/",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "genetic-testing",
+          "chromatin-access-and-topology"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "sex-linked-transmission-models",
+      "title": "Sex-linked inheritance: transmit the chromosome first",
+      "subject": "genetics",
+      "topic": "Sex-linked inheritance: transmit the chromosome first",
+      "slug": "sex-linked-transmission-models",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Trace X-linked transmission under explicit Mendelian assumptions."
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus Genetics, inheritance patterns",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://medlineplus.gov/genetics/understanding/inheritance/inheritancepatterns/",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "inheritance",
+          "recessive-conditional-probability"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "cancer-somatic-and-germline-evidence",
+      "title": "Cancer genetics: sample origin and two-hit reasoning",
+      "subject": "genetics",
+      "topic": "Cancer genetics: sample origin and two-hit reasoning",
+      "slug": "cancer-somatic-and-germline-evidence",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Distinguish a tumour finding from an inherited cancer predisposition."
+      ],
+      "sources": [
+        {
+          "title": "National Cancer Institute, The Genetics of Cancer",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://www.cancer.gov/about-cancer/causes-prevention/genetics",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "inheritance",
+          "dna-repair"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "genome-environment-causal-evidence",
+      "title": "Genome and environment: association, interaction and evolution",
+      "subject": "genetics",
+      "topic": "Genome and environment: association, interaction and evolution",
+      "slug": "genome-environment-causal-evidence",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Distinguish an association from a demonstrated gene–environment mechanism."
+      ],
+      "sources": [
+        {
+          "title": "NHGRI Genetics Glossary, Gene–Environment Interaction",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://www.genome.gov/genetics-glossary/Gene-Environment-Interaction",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "genetic-drift-sampling-model",
+          "allele-and-genotype-counts"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "genetic-screening-risk-and-confirmation",
+      "title": "Genetic screening: risk estimates need confirmation",
+      "subject": "genetics",
+      "topic": "Genetic screening: risk estimates need confirmation",
+      "slug": "genetic-screening-risk-and-confirmation",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Calculate a predictive value from synthetic counts and separate screening from diagnosis."
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus Genetics, uses of genetic testing and screening",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://medlineplus.gov/genetics/understanding/testing/uses/",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "genetic-testing",
+          "cohort-case-control-denominators"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "pharmacogenomic-evidence-and-limits",
+      "title": "Pharmacogenomics: genotype, exposure and drug response",
+      "subject": "genetics",
+      "topic": "Pharmacogenomics: genotype, exposure and drug response",
+      "slug": "pharmacogenomic-evidence-and-limits",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Distinguish a pharmacogenetic result from an individual treatment recommendation."
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus Genetics, Pharmacogenomics",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://medlineplus.gov/genetics/understanding/genomicresearch/pharmacogenomics/",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        },
+        {
+          "title": "NHGRI: Pharmacogenomics fact sheet, metabolism and activation",
+          "publisherOrAuthor": "NHGRI",
+          "url": "https://www.genome.gov/about-genomics/educational-resources/fact-sheets/pharmacogenomics",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "genetic-testing",
+          "enzyme-kinetics"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "nutrigenomic-claims-and-evidence",
+      "title": "Nutrigenomics: distinguish a mechanism from a diet claim",
+      "subject": "genetics",
+      "topic": "Nutrigenomics: distinguish a mechanism from a diet claim",
+      "slug": "nutrigenomic-claims-and-evidence",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Evaluate genotype-related nutrition claims without inferring an unsupported personalised diet."
+      ],
+      "sources": [
+        {
+          "title": "Nutritional Genomics and Direct-to-Consumer Genetic Testing: An Overview (2018), definitions and evidence limitations",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5916428/",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "genome-environment-causal-evidence",
+          "energy-balance"
+        ],
+        "compare": [],
+        "next": []
+      }
+    },
+    {
+      "lessonId": "prenatal-screening-and-diagnostic-scope",
+      "title": "Prenatal genetics: specimen, screening and diagnostic scope",
+      "subject": "genetics",
+      "topic": "Prenatal genetics: specimen, screening and diagnostic scope",
+      "slug": "prenatal-screening-and-diagnostic-scope",
+      "learnerLevel": "International preclinical medicine; optional university mapping provisional",
+      "objectives": [
+        "Distinguish cell-free DNA screening from specimen-based diagnosis and its limits."
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus Medical Tests, Prenatal Cell-Free DNA Screening",
+          "publisherOrAuthor": "Public scientific reference; see source title",
+          "url": "https://medlineplus.gov/lab-tests/prenatal-cell-free-dna-screening/",
+          "accessedAt": "2026-12-19",
+          "sourceType": "educational-reference"
+        }
+      ],
+      "contentStatus": "draft",
+      "visualStatus": "planned",
+      "visualRequired": true,
+      "visualNotes": "Original AI-assisted semantic comparison. Text labels and stacked mobile equivalent; no third-party artwork. Exact-version academic and human accessibility review pending.",
+      "assessmentStatus": "explanations-complete",
+      "accessibilityStatus": "pending",
+      "readabilityStatus": "pending",
+      "indexStatus": "noindex-pending-review",
+      "lastReviewedAt": null,
+      "nextReviewAt": null,
+      "limitations": [
+        "Original AI-assisted development material; independent scientific, assessment, editorial and human accessibility review pending.",
+        "Introductory objective coverage is not comprehensive examination preparation. University boundaries remain provisional."
+      ],
+      "reviewEvidenceIds": [],
+      "links": {
+        "prerequisite": [],
+        "related": [
+          "meiosis",
+          "genetic-testing"
+        ],
+        "compare": [],
+        "next": []
+      }
     }
   ]
 }
