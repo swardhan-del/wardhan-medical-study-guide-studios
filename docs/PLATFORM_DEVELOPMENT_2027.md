@@ -27,6 +27,12 @@ The private scanner now compares its Dropbox block hash with supplied provider m
 
 Use the existing inventory command and optional `--provider-metadata <private-export.json>` argument. Supplied `content_hash` values must be lowercase 64-character hexadecimal Dropbox content hashes. No export means provider verification is explicitly `not-supplied`. The derived queue is saved inside the same protected, dated crosswalk; it is not another content database or review ledger. Consume triggers into the existing private continuity/editorial register. An empty later snapshot never clears earlier review or publication holds. Missing current bytes and unmapped records are investigations, not verified curriculum gaps. Existing source-rights, independent review and publication decisions remain separate.
 
+## 25 December assessment-reporting increment
+
+The [assessment coverage report](reports/2026-12-25-assessment-coverage.md) separates objective-scored choice/numeric controls, exact-term checks, written self-review and contextual activities by canonical ID, using one classifier in the curriculum and conceptual adapters. Native renal-prefixed lessons retain their existing topic mappings. This is a reporting correction, not question-bank growth or academic review. The branch depends on unmerged #123 and #120; these tools are not yet on main.
+
+PR #122's exact head `444002b6d367ca1cc2569b663bdd56e727bc6359` now has successful [CI](https://github.com/swardhan-del/wardhan-medical-study-guide-studios/actions/runs/50931922080), superseding the earlier failed-CI checkpoint above. The named assessment patch is still inaccessible in the latest monitor record; its intended questions and outstanding mappings remain blocked. Held teaching, source-rights, independent review and publication decisions are unchanged.
+
 ## Phase 1 consolidated gap analysis
 
 Audited main: `dbb55b06455aa03e64370d0f47a597f1d4b46186`. [Main validation](https://github.com/swardhan-del/wardhan-medical-study-guide-studios/actions/runs/50257634358) succeeded. The production alias resolved to READY deployment `dpl_cizSMAoSpAEo8gJAUYKYuA7vrNGJ`, matching that commit. Production was inspected, not changed by this programme.

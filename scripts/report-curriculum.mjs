@@ -9,6 +9,7 @@ import { practiceItems } from '../src/content/practice-registry.ts';
 import { checkpointFor } from '../src/lib/checkpoint-adapter.ts';
 import { universalLearningModules } from '../src/lib/universal-learning-catalog.ts';
 import { nearDuplicateQuestions } from './question-similarity.mjs';
+import { summarizeAssessments } from './assessment-evidence.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = path => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
 const scope = read('scripts/curriculum-scope.json');
@@ -20,7 +21,10 @@ const library = read('src/content/library-lessons.json').lessons;
 const sourceRegistry = read('src/content/library-sources.json');
 const registry = read('src/content/learning-registry.json');
 const unique = values => [...new Set(values)];
-const topicId = id => id.startsWith('renal-') ? id.slice(6) : id;
+// Only the dedicated renal-course adapter prefixes its lesson ID. Native
+// library lessons such as renal-histology already use their canonical topic ID.
+const lessonTopics = new Map(qualityLessons.map(l => [l.id, l.href.startsWith('/learn/renal/') ? l.slug : l.id]));
+const topicId = id => lessonTopics.get(id) ?? id;
 
 export function curriculumSubjects(lessons = qualityLessons, definition = scope, nodes = taxonomy.nodes) {
   return definition.subjects.map(subject => {
@@ -46,7 +50,7 @@ export function buildCoverage() {
       .map(type => [type, checkpoints.filter(r => r.checkpoint?.type === type).length]));
     const linkedFigures = figures.filter(f => f.resourceIds.includes(lesson.id)).map(f => f.id);
     const linkedVisuals = visuals.filter(v => v.lessonIds.includes(lesson.id)).map(v => v.id);
-    const sourceReferences = references[lesson.id] ?? [];
+    const sourceReferences = references[lesson.id]?.supportingReferences ?? [];
     const gaps = [
       ...(!lesson.objectives.length ? ['learning-objectives-missing'] : []),
       ...(!explainedQuestions(lesson) ? ['explained-practice-incomplete'] : []),
@@ -61,6 +65,7 @@ export function buildCoverage() {
       sourceId: native?.source ?? null, sourceIdentityMapped: Boolean(native && sourceRegistry[native.source]),
       supportingReferences: sourceReferences.length, explicitQualitySources: quality?.sources.length ?? 0,
       assessmentTypes: types, contextualActivities: checkpoints.filter(r => !r.checkpoint).length,
+      assessmentEvidence: summarizeAssessments(checkpoints),
       questionIds: unique(checkpoints.map(r => r.item.id)), flashcardIds: cards,
       figures: linkedFigures, visuals: linkedVisuals, oralPrompts: lesson.prompts.length,
       hasRevisionChecklist: Boolean(native?.summaryChecklist?.length), hasWorkedExample: Boolean(native?.workedExample),
@@ -71,6 +76,7 @@ export function buildCoverage() {
   const subjects = curriculumSubjects().map(({ lessons, ...subject }) => {
     const ids = lessons.map(l => l.id), selected = rows.filter(r => ids.includes(r.id));
     return { ...subject, mappedLessonIds: ids, mappedLessons: ids.length,
+      assessmentEvidence: summarizeAssessments(adapted.filter(({ item }) => ids.some(id => item.topic === topicId(id)))),
       assessmentTypes: unique(selected.flatMap(r => Object.keys(r.assessmentTypes))).sort(),
       uniqueQuestionIds: unique(selected.flatMap(r => r.questionIds)).length,
       uniqueFlashcardIds: unique(selected.flatMap(r => r.flashcardIds)).length,
@@ -82,10 +88,14 @@ export function buildCoverage() {
   return { version: 1, generatedAt: new Date().toISOString(), scope: scope.scope,
     counts: { nativeLessons: library.length, qualityAdapterLessons: rows.length,
       registeredQuestionIds: registry.learningQuestionIds.length, subjects: subjects.length },
+    assessmentEvidence: summarizeAssessments(adapted),
     subjects, lessons: rows,
     // Shared controls already validate keys and types. Similarity is a triage signal, never deletion authority.
     nearDuplicateCandidates: nearDuplicateQuestions(unique(adapted.map(r => r.item.id)).map(id => adapted.find(r => r.item.id === id).item)),
     limitations: ['Counts describe registered resources, not full syllabus or scientific validation.',
+      'Objective-scored choice/numeric controls, exact-term checks, written self-review and contextual activities are counted separately by canonical ID. Unknown checkpoint types remain unclassified.',
+      'Exact-term checks can accept listed equivalents; other wording remains unassessed. Scoring capability is not independent retention, question originality or academic review.',
+      'Subject assessment counts cover mapped native lessons only and may overlap; the global assessment summary includes unmapped activities. Do not sum subject counts to obtain the platform total.',
       'Embedded models, clinical applications and diagram labelling may require their native context; inspect before labelling them missing.',
       'Embryology reuses existing anatomy/histology lessons; immunology uses the current taxonomy. Counts overlap across subjects.',
       'References and explained answer keys are structural evidence. Automated checks cannot establish scientific truth.',
@@ -105,5 +115,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     mkdirSync(dirname(destination), { recursive: true, mode: 0o700 });
     writeFileSync(destination, JSON.stringify(report, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
   }
-  console.log(JSON.stringify({ counts: report.counts, subjects: report.subjects.map(s => ({ id: s.id, lessons: s.mappedLessons, questions: s.uniqueQuestionIds, coverage: s.coverage })), nearDuplicateCandidates: report.nearDuplicateCandidates.length }));
+  console.log(JSON.stringify({ counts: report.counts, assessmentEvidence: report.assessmentEvidence, subjects: report.subjects.map(s => ({ id: s.id, lessons: s.mappedLessons, questions: s.uniqueQuestionIds, assessmentEvidence: s.assessmentEvidence, coverage: s.coverage })), nearDuplicateCandidates: report.nearDuplicateCandidates.length }));
 }
